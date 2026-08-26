@@ -46,7 +46,7 @@ For Basic Ros2 Intigration [live-pose-ros](https://github.com/Kaivalya192/live-p
 
 1. **Build**:
     ```sh
-    CMAKE_PREFIX_PATH=$CONDA_PREFIX/lib/python3.9/site-packages/pybind11/share/cmake/pybind11 bash build.bash
+    bash build.bash
     ```
 ### Running the Model
 

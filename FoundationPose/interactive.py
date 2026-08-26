@@ -1,6 +1,7 @@
 import pyrealsense2 as rs
 from estimater import *
 from FoundationPose.mask import *
+import os
 import tkinter as tk
 from tkinter import filedialog
 
@@ -8,6 +9,7 @@ parser = argparse.ArgumentParser()
 code_dir = os.path.dirname(os.path.realpath(__file__))
 parser.add_argument('--est_refine_iter', type=int, default=4)
 parser.add_argument('--track_refine_iter', type=int, default=2)
+parser.add_argument('--camera_serial', default=os.environ.get('REALSENSE_SERIAL'))
 args = parser.parse_args()
 
 set_logging_format()
@@ -20,7 +22,8 @@ mesh_path = filedialog.askopenfilename()
 if not mesh_path:
     print("No mesh file selected")
     exit(0)
-mask_file_path = create_mask()
+camera_serial = select_camera_serial(args.camera_serial)
+mask_file_path = create_mask(camera_serial)
 mesh = trimesh.load(mesh_path)
 to_origin, extents = trimesh.bounds.oriented_bounds(mesh)
 bbox = np.stack([-extents/2, extents/2], axis=0).reshape(2,3)
@@ -30,6 +33,7 @@ glctx = dr.RasterizeCudaContext()
 est = FoundationPose(model_pts=mesh.vertices, model_normals=mesh.vertex_normals, mesh=mesh, scorer=scorer, refiner=refiner,glctx=glctx)
 pipeline = rs.pipeline()
 config = rs.config()
+config.enable_device(camera_serial)
 pipeline_wrapper = rs.pipeline_wrapper(pipeline)
 pipeline_profile = config.resolve(pipeline_wrapper)
 device = pipeline_profile.get_device()
