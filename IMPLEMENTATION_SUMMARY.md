@@ -14,6 +14,12 @@
 - Kept `center_pose` only for visualization and exported the raw `T_camera_object` pose.
 - Added JSONL pose output with timestamps, object identity, camera frame, status, position, and quaternion.
 - Added `TRACKING` and `LOST` records; lost poses are stored as `null`.
+- Added local UDP-to-ROS 2 transport with stale, timestamp, frame, category,
+  quaternion, workspace, and jump validation.
+- Added multi-object camera-frame and `fr3_link0` pose topics, object TF frames,
+  durable validity topics, and three-frame confirmation before robot use.
+- Completed and validated eye-on-base calibration using a filtered ArUco pose.
+- Added robot-side object registry and optional MoveIt collision-mesh messages.
 - Moved the mug and bowl meshes into `FoundationPose/models/ycb/` and updated their configuration.
 - Added a neutral-color fallback when model texture images are missing.
 - Fixed CUDA float/double crop-transform errors and deprecated PyTorch tensor behavior.
@@ -48,10 +54,10 @@ cd /home/yuanlf/dev/foundation-pose-live
 bash run_live.sh --camera_serial 024122061301 --pose_stdout
 ```
 
-## Still Required for Franka
+## Still Required for Franka Motion
 
-- Hand-eye calibration to obtain `T_fr3_link0_camera`.
-- Transformation from camera-frame poses to `fr3_link0`.
-- Live ROS 2 communication between the vision and robot computers.
-- Stronger tracking-confidence, stale-pose, and workspace-safety checks.
-- Robot-side collision-object and motion-planning integration.
+- Validate the live mug and bowl positions in RViz at known physical locations.
+- Tune workspace and jump limits for the real table layout.
+- Define grasp/tool offsets and approach/retreat poses for each object.
+- Connect the validated pose topics to a MoveIt planning/execution application.
+- Keep motion disabled whenever the corresponding `/valid` topic is false.

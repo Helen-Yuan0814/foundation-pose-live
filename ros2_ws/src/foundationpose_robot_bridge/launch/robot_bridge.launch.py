@@ -20,7 +20,16 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "calibration_file", default_value=default_calibration
             ),
+            DeclareLaunchArgument("enable_pose_relay", default_value="true"),
             DeclareLaunchArgument("enable_collision_scene", default_value="false"),
+            Node(
+                package="foundationpose_robot_bridge",
+                executable="pose_relay",
+                name="foundationpose_pose_relay",
+                output="screen",
+                condition=IfCondition(LaunchConfiguration("enable_pose_relay")),
+                parameters=[parameters, {"object_registry": registry}],
+            ),
             Node(
                 package="foundationpose_robot_bridge",
                 executable="static_calibration_publisher",

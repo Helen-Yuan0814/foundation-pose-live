@@ -6,6 +6,7 @@ import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseStamped
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import Bool
 
 from .pose_receiver import load_registry
@@ -19,6 +20,7 @@ class PoseRelay(Node):
         self.declare_parameter("bind_host", "127.0.0.1")
         self.declare_parameter("udp_port", 5005)
         self.declare_parameter("object_registry", "")
+        self.declare_parameter("expected_camera_frame", "camera_color_optical_frame")
         self.declare_parameter("max_pose_age_sec", 0.35)
         self.declare_parameter("max_future_sec", 0.10)
         self.declare_parameter("stale_timeout_sec", 0.50)
@@ -27,6 +29,11 @@ class PoseRelay(Node):
         if not registry_path:
             raise ValueError("object_registry ROS parameter is required")
         self.objects = load_registry(registry_path)
+        self.expected_camera_frame = str(
+            self.get_parameter("expected_camera_frame").value
+        )
+        if not self.expected_camera_frame:
+            raise ValueError("expected_camera_frame cannot be empty")
         self.max_pose_age_ns = int(
             self.get_parameter("max_pose_age_sec").value * 1_000_000_000
         )
@@ -37,18 +44,23 @@ class PoseRelay(Node):
 
         self.pose_publishers = {}
         self.valid_publishers = {}
+        validity_qos = QoSProfile(
+            depth=1,
+            reliability=ReliabilityPolicy.RELIABLE,
+            durability=DurabilityPolicy.TRANSIENT_LOCAL,
+        )
         for object_id in self.objects:
             prefix = f"foundationpose/objects/{object_id}"
             self.pose_publishers[object_id] = self.create_publisher(
                 PoseStamped, f"{prefix}/pose_camera", 10
             )
             self.valid_publishers[object_id] = self.create_publisher(
-                Bool, f"{prefix}/valid_vision", 10
+                Bool, f"{prefix}/valid_vision", validity_qos
             )
 
         self.last_frame_number = {}
         self.last_receive_monotonic = {}
-        self.valid_state = {object_id: False for object_id in self.objects}
+        self.valid_state = {object_id: None for object_id in self.objects}
 
         bind_host = self.get_parameter("bind_host").value
         udp_port = int(self.get_parameter("udp_port").value)
@@ -61,6 +73,8 @@ class PoseRelay(Node):
         self.get_logger().info(
             f"Relaying local FoundationPose UDP {bind_host}:{udp_port} onto ROS 2"
         )
+        for object_id in self.objects:
+            self.publish_valid(object_id, False)
 
     def publish_valid(self, object_id, valid):
         if self.valid_state.get(object_id) == valid:
@@ -101,6 +115,18 @@ class PoseRelay(Node):
             self.reject(object_id, record.get("validation_reason", "vision reported LOST"))
             return
 
+        expected_category = str(self.objects[object_id].get("category", ""))
+        if str(record.get("category", "")) != expected_category:
+            self.reject(object_id, "category does not match the robot registry")
+            return
+        camera_frame = str(record.get("camera_frame", ""))
+        if camera_frame != self.expected_camera_frame:
+            self.reject(
+                object_id,
+                f"unexpected camera frame '{camera_frame}'",
+            )
+            return
+
         timestamp_ns = int(record["timestamp"])
         age_ns = time.time_ns() - timestamp_ns
         if age_ns > self.max_pose_age_ns:
@@ -112,8 +138,16 @@ class PoseRelay(Node):
 
         frame_number = int(record["frame_number"])
         if frame_number <= self.last_frame_number.get(object_id, -1):
-            self.reject(object_id, "duplicate or out-of-order frame")
-            return
+            last_received = self.last_receive_monotonic.get(object_id)
+            if (
+                last_received is None
+                or time.monotonic() - last_received <= self.stale_timeout_sec
+            ):
+                self.reject(object_id, "duplicate or out-of-order frame")
+                return
+            self.get_logger().info(
+                f"Accepting restarted FoundationPose frame sequence for {object_id}"
+            )
 
         position = np.asarray(record["pose"]["position"], dtype=np.float64)
         quaternion = np.asarray(record["pose"]["quaternion"], dtype=np.float64)
@@ -128,7 +162,7 @@ class PoseRelay(Node):
             return
 
         message = PoseStamped()
-        message.header.frame_id = str(record["camera_frame"])
+        message.header.frame_id = self.expected_camera_frame
         message.header.stamp.sec = timestamp_ns // 1_000_000_000
         message.header.stamp.nanosec = timestamp_ns % 1_000_000_000
         message.pose.position.x = float(position[0])
@@ -164,5 +198,12 @@ def main(args=None):
         pass
     finally:
         if node is not None:
-            node.destroy_node()
-        rclpy.shutdown()
+            try:
+                node.destroy_node()
+            except KeyboardInterrupt:
+                pass
+        if rclpy.ok():
+            try:
+                rclpy.shutdown()
+            except KeyboardInterrupt:
+                pass

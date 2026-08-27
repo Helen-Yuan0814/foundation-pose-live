@@ -2,6 +2,7 @@ foundationpose_pose_relay:
   ros__parameters:
     bind_host: 127.0.0.1
     udp_port: 5005
+    expected_camera_frame: camera_color_optical_frame
     max_pose_age_sec: 0.35
     max_future_sec: 0.10
     stale_timeout_sec: 0.50
@@ -9,6 +10,8 @@ foundationpose_pose_relay:
 foundationpose_pose_receiver:
   ros__parameters:
     base_frame: fr3_link0
+    expected_camera_frame: camera_color_optical_frame
+    required_consecutive_valid: 3
     max_pose_age_sec: 0.35
     max_future_sec: 0.10
     stale_timeout_sec: 0.50

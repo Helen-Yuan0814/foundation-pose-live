@@ -8,6 +8,7 @@ import yaml
 from geometry_msgs.msg import PoseStamped, TransformStamped
 from rclpy.duration import Duration
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import Bool
 from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
 
@@ -36,7 +37,9 @@ class PoseReceiver(Node):
     def __init__(self):
         super().__init__("foundationpose_pose_receiver")
         self.declare_parameter("base_frame", "fr3_link0")
+        self.declare_parameter("expected_camera_frame", "camera_color_optical_frame")
         self.declare_parameter("object_registry", "")
+        self.declare_parameter("required_consecutive_valid", 3)
         self.declare_parameter("max_pose_age_sec", 0.35)
         self.declare_parameter("max_future_sec", 0.10)
         self.declare_parameter("stale_timeout_sec", 0.50)
@@ -46,6 +49,16 @@ class PoseReceiver(Node):
         self.declare_parameter("max_rotation_jump_deg", 75.0)
 
         self.base_frame = self.get_parameter("base_frame").value
+        self.expected_camera_frame = str(
+            self.get_parameter("expected_camera_frame").value
+        )
+        self.required_consecutive_valid = int(
+            self.get_parameter("required_consecutive_valid").value
+        )
+        if not self.expected_camera_frame:
+            raise ValueError("expected_camera_frame cannot be empty")
+        if self.required_consecutive_valid < 1:
+            raise ValueError("required_consecutive_valid must be at least 1")
         registry_path = self.get_parameter("object_registry").value
         if not registry_path:
             raise ValueError("object_registry ROS parameter is required")
@@ -79,13 +92,18 @@ class PoseReceiver(Node):
         self.valid_publishers = {}
         self.pose_subscriptions = []
         self.valid_subscriptions = []
+        validity_qos = QoSProfile(
+            depth=1,
+            reliability=ReliabilityPolicy.RELIABLE,
+            durability=DurabilityPolicy.TRANSIENT_LOCAL,
+        )
         for object_id in self.objects:
             prefix = f"foundationpose/objects/{object_id}"
             self.base_publishers[object_id] = self.create_publisher(
                 PoseStamped, f"{prefix}/pose_base", 10
             )
             self.valid_publishers[object_id] = self.create_publisher(
-                Bool, f"{prefix}/valid", 10
+                Bool, f"{prefix}/valid", validity_qos
             )
             self.pose_subscriptions.append(
                 self.create_subscription(
@@ -100,19 +118,22 @@ class PoseReceiver(Node):
                     Bool,
                     f"{prefix}/valid_vision",
                     lambda message, oid=object_id: self.process_vision_valid(oid, message),
-                    10,
+                    validity_qos,
                 )
             )
 
         self.last_timestamp_ns = {}
         self.last_base_pose = {}
         self.last_receive_monotonic = {}
-        self.valid_state = {object_id: False for object_id in self.objects}
+        self.valid_state = {object_id: None for object_id in self.objects}
         self.vision_valid = {object_id: False for object_id in self.objects}
+        self.consecutive_valid = {object_id: 0 for object_id in self.objects}
         self.create_timer(0.05, self.check_stale_objects)
         self.get_logger().info(
             f"Validating ROS 2 FoundationPose topics in target frame {self.base_frame}"
         )
+        for object_id in self.objects:
+            self.publish_valid(object_id, False)
 
     def publish_valid(self, object_id, valid):
         if self.valid_state.get(object_id) == valid:
@@ -123,15 +144,23 @@ class PoseReceiver(Node):
         self.valid_publishers[object_id].publish(message)
 
     def reject(self, object_id, reason):
+        self.consecutive_valid[object_id] = 0
         self.publish_valid(object_id, False)
         self.get_logger().warning(f"Rejected {object_id} pose: {reason}")
 
     def process_vision_valid(self, object_id, message):
         self.vision_valid[object_id] = bool(message.data)
         if not message.data:
+            self.consecutive_valid[object_id] = 0
             self.publish_valid(object_id, False)
 
     def process_pose(self, object_id, camera_pose):
+        if camera_pose.header.frame_id != self.expected_camera_frame:
+            self.reject(
+                object_id,
+                f"unexpected camera frame '{camera_pose.header.frame_id}'",
+            )
+            return
         timestamp_ns = (
             int(camera_pose.header.stamp.sec) * 1_000_000_000
             + int(camera_pose.header.stamp.nanosec)
@@ -193,12 +222,17 @@ class PoseReceiver(Node):
                 self.reject(object_id, f"rotation jump {rotation_jump:.1f} deg")
                 return
 
-        self.base_publishers[object_id].publish(base_pose)
-        self.publish_object_tf(object_id, base_pose)
-        self.publish_valid(object_id, True)
         self.last_timestamp_ns[object_id] = timestamp_ns
         self.last_base_pose[object_id] = (position, rotation)
         self.last_receive_monotonic[object_id] = time.monotonic()
+        self.consecutive_valid[object_id] += 1
+        if self.consecutive_valid[object_id] < self.required_consecutive_valid:
+            self.publish_valid(object_id, False)
+            return
+
+        self.base_publishers[object_id].publish(base_pose)
+        self.publish_object_tf(object_id, base_pose)
+        self.publish_valid(object_id, True)
 
     def publish_object_tf(self, object_id, pose):
         transform = TransformStamped()
@@ -217,6 +251,7 @@ class PoseReceiver(Node):
         now = time.monotonic()
         for object_id, received_at in list(self.last_receive_monotonic.items()):
             if now - received_at > self.stale_timeout_sec:
+                self.consecutive_valid[object_id] = 0
                 self.publish_valid(object_id, False)
 
 
@@ -230,5 +265,12 @@ def main(args=None):
         pass
     finally:
         if node is not None:
-            node.destroy_node()
-        rclpy.shutdown()
+            try:
+                node.destroy_node()
+            except KeyboardInterrupt:
+                pass
+        if rclpy.ok():
+            try:
+                rclpy.shutdown()
+            except KeyboardInterrupt:
+                pass

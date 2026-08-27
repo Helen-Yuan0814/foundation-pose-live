@@ -32,12 +32,28 @@ def generate_launch_description():
                         "marker_size": 0.04,
                         "marker_dict": "4X4_50",
                         "publish_tf": True,
-                        "pose_selector.strategy": "PLANE_NORMAL_PARALLEL",
+                        "pose_selector.strategy": "REPROJECTION_ERROR",
                     }
                 ],
                 remappings=[
                     ("/camera/camera_info", "/camera/camera/color/camera_info"),
                     ("/camera/image_raw", "/camera/camera/color/image_raw"),
+                ],
+            ),
+            Node(
+                package="foundationpose_robot_bridge",
+                executable="stable_marker_tf",
+                name="stable_marker_tf",
+                output="screen",
+                parameters=[
+                    {
+                        "camera_frame": "camera_color_optical_frame",
+                        "source_marker_frame": "marker_0",
+                        "filtered_marker_frame": "marker_0_filtered",
+                        "window_size": 15,
+                        "max_translation_std_m": 0.005,
+                        "max_rotation_deviation_deg": 2.0,
+                    }
                 ],
             ),
         ]

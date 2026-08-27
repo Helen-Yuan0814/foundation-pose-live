@@ -1,5 +1,6 @@
 import os
 
+import numpy as np
 import rclpy
 import yaml
 from geometry_msgs.msg import TransformStamped
@@ -29,6 +30,17 @@ class StaticCalibrationPublisher(Node):
         quaternion = calibration["quaternion_xyzw"]
         if len(translation) != 3 or len(quaternion) != 4:
             raise ValueError("Calibration translation/quaternion dimensions are invalid")
+        translation = np.asarray(translation, dtype=np.float64)
+        quaternion = np.asarray(quaternion, dtype=np.float64)
+        if not np.isfinite(translation).all() or not np.isfinite(quaternion).all():
+            raise ValueError("Calibration contains non-finite values")
+        quaternion_norm = float(np.linalg.norm(quaternion))
+        if not 0.999 <= quaternion_norm <= 1.001:
+            raise ValueError(
+                f"Calibration quaternion is not normalized (norm={quaternion_norm:.6f})"
+            )
+        if calibration["parent_frame"] == calibration["child_frame"]:
+            raise ValueError("Calibration parent and child frames must differ")
 
         transform = TransformStamped()
         transform.header.stamp = self.get_clock().now().to_msg()
@@ -60,5 +72,12 @@ def main(args=None):
         pass
     finally:
         if node is not None:
-            node.destroy_node()
-        rclpy.shutdown()
+            try:
+                node.destroy_node()
+            except KeyboardInterrupt:
+                pass
+        if rclpy.ok():
+            try:
+                rclpy.shutdown()
+            except KeyboardInterrupt:
+                pass

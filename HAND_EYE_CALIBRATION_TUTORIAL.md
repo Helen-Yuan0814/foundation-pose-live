@@ -19,7 +19,8 @@ The camera is stationary beside the robot, and ArUco marker `0` is rigidly attac
 | Robot base frame | `fr3_link0` |
 | Robot marker mount frame | `fr3_hand_tcp` |
 | Camera frame | `camera_color_optical_frame` |
-| ArUco frame | `marker_0` |
+| Physical ArUco frame | `marker_0` |
+| Filtered calibration frame | `marker_0_filtered` |
 | ArUco dictionary | `DICT_4X4_50` |
 | Marker black-square size | `0.04 m` |
 | RealSense serial | `024122061301` |
@@ -113,7 +114,7 @@ ros2 run tf2_ros tf2_echo fr3_link0 fr3_hand_tcp
 After transforms appear, stop it with `Ctrl+C`. Then verify marker tracking:
 
 ```bash
-ros2 run tf2_ros tf2_echo camera_color_optical_frame marker_0
+ros2 run tf2_ros tf2_echo camera_color_optical_frame marker_0_filtered
 ```
 
 Do not start calibration unless both commands work on the vision computer. The marker transform should remain reasonably stable while the robot is stationary.
@@ -152,10 +153,13 @@ The calibration window should open. The launch terminal should confirm both tran
 
 ```text
 Robot transform: fr3_link0 -> fr3_hand_tcp
-Tracking transform: camera_color_optical_frame -> marker_0
+Tracking transform: camera_color_optical_frame -> marker_0_filtered
 ```
 
-The launch also publishes a temporary dummy `fr3_link0 -> camera_color_optical_frame` transform. This is expected during calibration; it is not the final result.
+The camera launch selects the ArUco PnP solution by reprojection error and
+averages 15 stable detections into `marker_0_filtered`. The calibration launch
+also publishes a temporary dummy `fr3_link0 -> camera_color_optical_frame`
+transform. This is expected during calibration; it is not the final result.
 
 ## 7. Collect Calibration Samples
 
@@ -163,11 +167,11 @@ For each sample:
 
 1. Move the robot slowly to a new pose using gravity compensation.
 2. Keep marker `0` completely visible in the camera.
-3. Stop the robot and wait about one second for the transforms to stabilize.
+3. Stop the robot and wait until `marker_0_filtered` is available and stable.
 4. Click **Take Sample**.
 5. Confirm that the sample count increases.
 
-Collect approximately 15–25 samples. Prioritize varied gripper rotations around multiple axes, in both directions. Use translations as needed to keep the marker visible, but do not collect many nearly identical poses.
+Collect approximately 10–20 samples. Prioritize varied gripper rotations around multiple axes, in both directions. Use translations as needed to keep the marker visible, but do not collect many nearly identical poses.
 
 Recommended conditions:
 
@@ -222,6 +226,7 @@ method: easy_handeye2_eye_on_base
 marker_dictionary: DICT_4X4_50
 marker_id: 0
 marker_size_m: 0.04
+tracking_marker_frame: marker_0_filtered
 robot_effector_frame: fr3_hand_tcp
 ```
 

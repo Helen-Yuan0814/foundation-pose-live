@@ -1,13 +1,16 @@
-# Replace the transform below with the accepted easy_handeye2 eye-on-base result.
-# Keep calibrated false until the result has been verified in RViz.
-calibrated: false
+# Accepted 2026-08-27 after 13 filtered-marker samples and validation at
+# multiple robot poses. T_fr3_link0_camera_color_optical_frame.
+calibrated: true
 parent_frame: fr3_link0
 child_frame: camera_color_optical_frame
-translation: [0.0, 0.0, 0.0]
-quaternion_xyzw: [0.0, 0.0, 0.0, 1.0]
+translation: [-0.48735487283555706, -0.9902793191167109, 0.5920384783568079]
+quaternion_xyzw: [-0.7312224686289175, 0.2959591783057107, -0.23874174041630392, 0.5663252135759405]
 
 method: easy_handeye2_eye_on_base
 marker_dictionary: DICT_4X4_50
-marker_id: null  # Set this to the physically verified marker ID.
+marker_id: 0
 marker_size_m: 0.04
+tracking_marker_frame: marker_0_filtered
 robot_effector_frame: fr3_hand_tcp
+validation_translation_rms_m: 0.008
+validation_rotation_rms_deg: 1.08

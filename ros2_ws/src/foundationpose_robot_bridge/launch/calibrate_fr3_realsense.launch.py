@@ -31,6 +31,7 @@ def generate_launch_description():
                     "tracking_marker_frame": [
                         "marker_",
                         LaunchConfiguration("marker_id"),
+                        "_filtered",
                     ],
                     "freehand_robot_movement": "true",
                 }.items(),

@@ -28,6 +28,7 @@ setup(
             "pose_receiver = foundationpose_robot_bridge.pose_receiver:main",
             "collision_scene = foundationpose_robot_bridge.collision_scene:main",
             "static_calibration_publisher = foundationpose_robot_bridge.static_calibration_publisher:main",
+            "stable_marker_tf = foundationpose_robot_bridge.stable_marker_tf:main",
         ],
     },
 )

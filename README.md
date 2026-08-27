@@ -80,6 +80,10 @@ For Basic Ros2 Intigration [live-pose-ros](https://github.com/Kaivalya192/live-p
 
     Press `Q`, `Esc`, or `Enter` in the tracking window to stop.
 
+    For the calibrated ROS 2 transfer from FoundationPose to the FR3 computer,
+    including the mug/bowl topics and safety-validity checks, follow
+    [`FOUNDATIONPOSE_ROBOT_TRANSFER.md`](FOUNDATIONPOSE_ROBOT_TRANSFER.md).
+
     note: To run on windows install `Cygwin` and execute `./run_live.sh`
    
 3. **Locate the .obj file**:
