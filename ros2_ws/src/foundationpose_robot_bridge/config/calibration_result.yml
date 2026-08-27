@@ -1,0 +1,13 @@
+# Replace the transform below with the accepted easy_handeye2 eye-on-base result.
+# Keep calibrated false until the result has been verified in RViz.
+calibrated: false
+parent_frame: fr3_link0
+child_frame: camera_color_optical_frame
+translation: [0.0, 0.0, 0.0]
+quaternion_xyzw: [0.0, 0.0, 0.0, 1.0]
+
+method: easy_handeye2_eye_on_base
+marker_dictionary: DICT_4X4_50
+marker_id: null  # Set this to the physically verified marker ID.
+marker_size_m: 0.04
+robot_effector_frame: fr3_hand_tcp

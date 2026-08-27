@@ -1,0 +1,18 @@
+foundationpose_pose_relay:
+  ros__parameters:
+    bind_host: 127.0.0.1
+    udp_port: 5005
+    max_pose_age_sec: 0.35
+    max_future_sec: 0.10
+    stale_timeout_sec: 0.50
+
+foundationpose_pose_receiver:
+  ros__parameters:
+    base_frame: fr3_link0
+    max_pose_age_sec: 0.35
+    max_future_sec: 0.10
+    stale_timeout_sec: 0.50
+    workspace_min: [-1.0, -1.0, -0.05]
+    workspace_max: [1.0, 1.0, 1.5]
+    max_translation_jump_m: 0.20
+    max_rotation_jump_deg: 75.0

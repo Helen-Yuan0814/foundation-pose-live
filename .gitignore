@@ -159,6 +159,11 @@ FoundationPose/output/
 FoundationPose/mask.png
 FoundationPose/weights/
 
+# Local ROS 2 build/runtime output
+/log/
+/ros2_ws/install/
+/ros2_ws/log/
+
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore

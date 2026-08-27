@@ -1,0 +1,44 @@
+import os
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    realsense_launch = os.path.join(
+        get_package_share_directory("realsense2_camera"), "launch", "rs_launch.py"
+    )
+    return LaunchDescription(
+        [
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(realsense_launch),
+                launch_arguments={
+                    "serial_no": "_024122061301",
+                    "enable_color": "true",
+                    "enable_depth": "false",
+                    "rgb_camera.color_profile": "1280,720,30",
+                }.items(),
+            ),
+            Node(
+                package="aruco_opencv",
+                executable="aruco_tracker_autostart",
+                name="fr3_gripper_aruco_tracker",
+                output="screen",
+                parameters=[
+                    {
+                        "marker_size": 0.04,
+                        "marker_dict": "4X4_50",
+                        "publish_tf": True,
+                        "pose_selector.strategy": "PLANE_NORMAL_PARALLEL",
+                    }
+                ],
+                remappings=[
+                    ("/camera/camera_info", "/camera/camera/color/camera_info"),
+                    ("/camera/image_raw", "/camera/camera/color/image_raw"),
+                ],
+            ),
+        ]
+    )

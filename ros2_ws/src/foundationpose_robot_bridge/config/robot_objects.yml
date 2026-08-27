@@ -1,0 +1,12 @@
+objects:
+  mug_1:
+    category: mug
+    tf_frame: tracked_mug_1
+    collision_mesh: ${FOUNDATIONPOSE_REPO}/FoundationPose/models/ycb/mug/mug.obj
+    mesh_scale: [1.0, 1.0, 1.0]
+
+  bowl_1:
+    category: bowl
+    tf_frame: tracked_bowl_1
+    collision_mesh: ${FOUNDATIONPOSE_REPO}/FoundationPose/models/ycb/bowl/bowl.obj
+    mesh_scale: [1.0, 1.0, 1.0]
