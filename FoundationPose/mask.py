@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 import pyrealsense2 as rs
 import time
+import os
 
 def select_camera_serial(requested_serial=None):
     devices = list(rs.context().query_devices())
@@ -41,21 +42,74 @@ def select_camera_serial(requested_serial=None):
     return serial
 
 
-def create_mask(camera_serial=None):
+def create_mask_from_image(image_rgb, object_id="object", output_path=None):
+    """Interactively select an object mask on an already captured RGB frame."""
     points = []
-    mask_path = './mask.png'
+    window_name = f"Mask: {object_id}"
+    image_display = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2BGR)
+    original_display = image_display.copy()
 
     def select_points(event, x, y, flags, param):
         if event == cv2.EVENT_LBUTTONDOWN:
             points.append((x, y))
             cv2.circle(image_display, (x, y), 3, (0, 255, 0), -1)
-            cv2.imshow("Image", image_display)
+            if len(points) > 1:
+                cv2.line(image_display, points[-2], points[-1], (0, 255, 0), 1)
+            cv2.imshow(window_name, image_display)
 
     def generate_mask(image, points):
         mask = np.zeros(image.shape[:2], dtype=np.uint8)
         points_array = np.array(points, dtype=np.int32)
         cv2.fillPoly(mask, [points_array], 255)
         return mask
+
+    cv2.putText(
+        image_display,
+        f"Select {object_id}: left click polygon, R reset, Enter finish, Esc cancel",
+        (10, 25),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.5,
+        (0, 255, 0),
+        1,
+        cv2.LINE_AA,
+    )
+    original_display = image_display.copy()
+    cv2.namedWindow(window_name)
+    cv2.setMouseCallback(window_name, select_points)
+
+    print(
+        f"Select mask for {object_id}: left click at least three polygon points, "
+        "then press Enter. Press R to reset or Esc to cancel."
+    )
+
+    try:
+        while True:
+            cv2.imshow(window_name, image_display)
+            key = cv2.waitKey(20) & 0xFF
+            if key in (ord("r"), ord("R")):
+                points.clear()
+                image_display[:] = original_display
+            elif key in (10, 13):
+                if len(points) >= 3:
+                    break
+                print(f"{object_id}: select at least three points before pressing Enter")
+            elif key == 27:
+                raise RuntimeError(f"Mask selection cancelled for {object_id}")
+    finally:
+        cv2.destroyWindow(window_name)
+
+    mask = generate_mask(image_rgb, points)
+    if output_path:
+        output_path = os.path.abspath(os.path.expanduser(output_path))
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        if not cv2.imwrite(output_path, mask):
+            raise RuntimeError(f"Failed to save mask to {output_path}")
+    return mask
+
+
+def create_mask(camera_serial=None):
+    """Backward-compatible single-camera mask capture helper."""
+    mask_path = './mask.png'
 
     # Configure depth and color streams
     pipeline = rs.pipeline()
@@ -79,25 +133,8 @@ def create_mask(camera_serial=None):
 
         # Convert image to numpy array
         image = np.asanyarray(color_frame.get_data())
-        image_display = image.copy()
-
-        cv2.namedWindow("Image")
-        cv2.setMouseCallback("Image", select_points)
-
-        print("Click on the image to select points. Press Enter when done.")
-
-        while True:
-            cv2.imshow("Image", image_display)
-            key = cv2.waitKey(1) & 0xFF
-            if key == 13:  # Enter key
-                break
-
-        mask = generate_mask(image, points)
-
-        # Save the mask image
-        cv2.imwrite(mask_path, mask)
-        cv2.destroyAllWindows()
-
+        image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        create_mask_from_image(image_rgb, output_path=mask_path)
         return mask_path
 
     finally:

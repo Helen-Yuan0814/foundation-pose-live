@@ -54,6 +54,32 @@ For Basic Ros2 Intigration [live-pose-ros](https://github.com/Kaivalya192/live-p
     ```sh
     bash run_live.sh
     ```
+    The included configuration tracks YCB `025_mug` and `024_bowl` using one
+    RealSense RGB-D stream. Keep both objects still while selecting their
+    polygon masks and while their initial poses are registered.
+
+    The tracker gets the color intrinsics from the active RealSense profile
+    and writes newline-delimited JSON pose records to:
+    ```text
+    FoundationPose/output/poses.jsonl
+    ```
+    Each record contains the raw `T_camera_object` returned by FoundationPose,
+    expressed as position plus quaternion in `camera_color_optical_frame`.
+    The quaternion order is `[x, y, z, w]`. The centered bounding-box transform
+    is used only by the visualization and is never published.
+
+    To see pose records in the terminal as well, add:
+    ```sh
+    bash run_live.sh --pose_stdout
+    ```
+
+    Edit `FoundationPose/config/ycb_mug_bowl.yml` to change object IDs, mesh
+    paths, the selected camera serial, or output locations. Relative mesh paths
+    are resolved from the configuration file directory. Environment variables
+    such as `${YCB_VIDEO_DIR}` are also supported for external model paths.
+
+    Press `Q`, `Esc`, or `Enter` in the tracking window to stop.
+
     note: To run on windows install `Cygwin` and execute `./run_live.sh`
    
 3. **Locate the .obj file**:

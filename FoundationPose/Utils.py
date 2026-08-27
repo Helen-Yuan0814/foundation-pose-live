@@ -103,8 +103,14 @@ set_logging_format()
 
 def make_mesh_tensors(mesh, device='cuda', max_tex_size=None):
   mesh_tensors = {}
-  if isinstance(mesh.visual, trimesh.visual.texture.TextureVisuals):
-    img = np.array(mesh.visual.material.image.convert('RGB'))
+  is_textured = isinstance(mesh.visual, trimesh.visual.texture.TextureVisuals)
+  material = getattr(mesh.visual, 'material', None)
+  material_image = getattr(material, 'image', None)
+  texture_uv = getattr(mesh.visual, 'uv', None)
+  has_texture = is_textured and material_image is not None and texture_uv is not None
+
+  if has_texture:
+    img = np.array(material_image.convert('RGB'))
     img = img[...,:3]
     if max_tex_size is not None:
       max_size = max(img.shape[0], img.shape[1])
@@ -113,14 +119,29 @@ def make_mesh_tensors(mesh, device='cuda', max_tex_size=None):
         img = cv2.resize(img, fx=scale, fy=scale, dsize=None)
     mesh_tensors['tex'] = torch.as_tensor(img, device=device, dtype=torch.float)[None]/255.0
     mesh_tensors['uv_idx']  = torch.as_tensor(mesh.faces, device=device, dtype=torch.int)
-    uv = torch.as_tensor(mesh.visual.uv, device=device, dtype=torch.float)
+    uv = torch.as_tensor(texture_uv, device=device, dtype=torch.float)
     uv[:,1] = 1 - uv[:,1]
     mesh_tensors['uv']  = uv
   else:
-    if mesh.visual.vertex_colors is None:
-      logging.info(f"WARN: mesh doesn't have vertex_colors, assigning a pure color")
-      mesh.visual.vertex_colors = np.tile(np.array([128,128,128]).reshape(1,3), (len(mesh.vertices), 1))
-    mesh_tensors['vertex_color'] = torch.as_tensor(mesh.visual.vertex_colors[...,:3], device=device, dtype=torch.float)/255.0
+    if is_textured:
+      logging.warning(
+        "Mesh material has no loaded texture image; using a neutral vertex color. "
+        "Place the image referenced by map_Kd beside the OBJ/MTL to enable textures."
+      )
+    vertex_colors = None
+    try:
+      vertex_colors = np.asarray(mesh.visual.to_color().vertex_colors)
+    except Exception:
+      pass
+    if vertex_colors is None or len(vertex_colors) != len(mesh.vertices):
+      logging.warning("Mesh has no usable vertex colors; assigning neutral gray")
+      vertex_colors = np.tile(
+        np.array([128, 128, 128, 255], dtype=np.uint8),
+        (len(mesh.vertices), 1),
+      )
+    mesh_tensors['vertex_color'] = torch.as_tensor(
+      vertex_colors[..., :3], device=device, dtype=torch.float
+    ) / 255.0
 
   mesh_tensors.update({
     'pos': torch.tensor(mesh.vertices, device=device, dtype=torch.float),
@@ -581,6 +602,11 @@ def compute_crop_window_tf_batch(pts=None, H=None, W=None, poses=None, K=None, c
   @min_box: min_box/min_circle
   @scale: scale to apply to the tightly enclosing roi
   '''
+  if not torch.is_tensor(poses):
+    poses = torch.as_tensor(poses, dtype=torch.float, device='cuda')
+  pose_device = poses.device
+  pose_dtype = poses.dtype
+
   def compute_tf_batch(left, right, top, bottom):
     B = len(left)
     left = left.round()
@@ -588,26 +614,25 @@ def compute_crop_window_tf_batch(pts=None, H=None, W=None, poses=None, K=None, c
     top = top.round()
     bottom = bottom.round()
 
-    tf = torch.eye(3)[None].expand(B,-1,-1).contiguous()
+    tf = torch.eye(3, device=pose_device, dtype=pose_dtype)[None].expand(B,-1,-1).contiguous()
     tf[:,0,2] = -left
     tf[:,1,2] = -top
-    new_tf = torch.eye(3)[None].expand(B,-1,-1).contiguous()
+    new_tf = torch.eye(3, device=pose_device, dtype=pose_dtype)[None].expand(B,-1,-1).contiguous()
     new_tf[:,0,0] = out_size[0]/(right-left)
     new_tf[:,1,1] = out_size[1]/(bottom-top)
     tf = new_tf@tf
     return tf
 
   B = len(poses)
-  torch.set_default_tensor_type('torch.cuda.FloatTensor')
   if method=='box_3d':
     radius = mesh_diameter*crop_ratio/2
     offsets = torch.tensor([0,0,0,
                         radius,0,0,
                         -radius,0,0,
                         0,radius,0,
-                        0,-radius,0]).reshape(-1,3)
+                        0,-radius,0], device=pose_device, dtype=pose_dtype).reshape(-1,3)
     pts = poses[:,:3,3].reshape(-1,1,3)+offsets.reshape(1,-1,3)
-    K = torch.as_tensor(K)
+    K = torch.as_tensor(K, device=pose_device, dtype=pose_dtype)
     projected = (K@pts.reshape(-1,3).T).T
     uvs = projected[:,:2]/projected[:,2:3]
     uvs = uvs.reshape(B, -1, 2)

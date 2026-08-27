@@ -1,0 +1,13 @@
+camera_serial: "024122061301"
+camera_frame: camera_color_optical_frame
+pose_output: output/poses.jsonl
+mask_dir: output/masks
+
+objects:
+  - id: mug_1
+    category: mug
+    mesh: ../models/ycb/mug/mug.obj
+
+  - id: bowl_1
+    category: bowl
+    mesh: ../models/ycb/bowl/bowl.obj
