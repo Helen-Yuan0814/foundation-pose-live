@@ -7,7 +7,11 @@ over ROS 2.
 The current configuration tracks two YCB objects from one camera stream:
 
 - `mug_1`, using `FoundationPose/models/ycb/mug/mug.obj`
-- `bowl_1`, using `FoundationPose/models/ycb/bowl/bowl.obj`
+- `meat_can_1`, using `FoundationPose/models/ycb/meat_can/meat_can.obj`
+
+The meat can is YCB `010_potted_meat_can`. See
+[robot-PC migration instructions](MUG_MEAT_CAN_SETUP.md). Bowl assets are retained
+for reference but are no longer selected by the tracking configs or bridge.
 
 FoundationPose reports `T_camera_object`. The ROS 2 bridge applies the saved
 eye-to-hand calibration and publishes `T_fr3_link0_object` for robot-side
@@ -110,6 +114,55 @@ source ros2_ws/install/setup.bash
 
 ## Quick Start
 
+### Dual-camera tracking (recommended for robot occlusion)
+
+The dual-camera configuration uses RealSense `024122061301` as `primary` and
+`810512060304` as `table`. Each camera is transformed with its own calibration.
+Both streams use 640x480 at 15 FPS. This profile was verified for continuous
+dual-camera capture after both calibrated cameras negotiated USB 3.2.
+Stable, agreeing poses are stability-weighted; a stale or unstable camera is
+excluded; when stable estimates disagree, the lower-jitter camera wins. The
+robot-facing `/pose_base` and `/valid` topics do not change.
+
+On the vision computer, start the dual bridge:
+
+```bash
+cd ~/dev/foundation-pose-live
+source /opt/ros/humble/setup.bash
+source ros2_ws/install/setup.bash
+
+export ROS_DOMAIN_ID=42
+export ROS_IP=192.168.1.11
+export ROS_LOCALHOST_ONLY=0
+export FOUNDATIONPOSE_REPO=$PWD
+
+ros2 launch foundationpose_robot_bridge dual_camera_robot_bridge.launch.py \
+  enable_collision_scene:=false
+```
+
+Then start the existing Docker container. Inside it, omit `--camera_serial` so
+both configured cameras are opened:
+
+```bash
+cd /home/yuanlf/dev/foundation-pose-live
+bash run_live.sh \
+  --config FoundationPose/config/dual_camera_mug_meat_can.yml \
+  --enable_udp
+```
+
+You will select four initial masks: mug and meat can in the `primary` view, then
+mug and meat can in the `table` view. Keep the objects still until all four masks
+are registered. Monitor the current decision with:
+
+```bash
+ros2 topic echo /foundationpose/objects/mug_1/fusion_source
+ros2 topic echo /foundationpose/objects/mug_1/valid
+```
+
+The source value is `primary`, `table`, or `fused:primary+table`. Fusion tuning
+is in
+[`dual_camera_bridge_params.yml`](ros2_ws/src/foundationpose_robot_bridge/config/dual_camera_bridge_params.yml).
+
 ### 1. Start the ROS 2 bridge on the vision computer
 
 ```bash
@@ -171,14 +224,14 @@ ros2 topic echo /foundationpose/objects/mug_1/valid
 ros2 topic echo /foundationpose/objects/mug_1/pose_base
 ```
 
-For the bowl, replace `mug_1` with `bowl_1`.
+For the meat can, replace `mug_1` with `meat_can_1`.
 
 ## Robot-Facing ROS 2 Interface
 
 | Object | Validity topic | Calibrated pose topic | TF child frame |
 |---|---|---|---|
 | Mug | `/foundationpose/objects/mug_1/valid` | `/foundationpose/objects/mug_1/pose_base` | `tracked_mug_1` |
-| Bowl | `/foundationpose/objects/bowl_1/valid` | `/foundationpose/objects/bowl_1/pose_base` | `tracked_bowl_1` |
+| Meat can | `/foundationpose/objects/meat_can_1/valid` | `/foundationpose/objects/meat_can_1/pose_base` | `tracked_meat_can_1` |
 
 `pose_base` uses `geometry_msgs/msg/PoseStamped` in frame `fr3_link0`.
 Quaternion order is `x, y, z, w`. A robot program must consume a pose only
@@ -192,7 +245,7 @@ that every estimated pose is geometrically accurate.
 ## Configuration
 
 - Tracking objects, camera serial, mesh paths, and UDP settings:
-  [`ycb_mug_bowl.yml`](FoundationPose/config/ycb_mug_bowl.yml)
+  [`ycb_mug_meat_can.yml`](FoundationPose/config/ycb_mug_meat_can.yml)
 - Robot object registry and collision mesh mapping:
   [`robot_objects.yml`](ros2_ws/src/foundationpose_robot_bridge/config/robot_objects.yml)
 - Pose validation thresholds:

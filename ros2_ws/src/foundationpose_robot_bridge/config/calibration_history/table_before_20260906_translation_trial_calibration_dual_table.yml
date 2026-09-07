@@ -1,0 +1,36 @@
+# Historical snapshot before the user-requested 2026-09-06 translation trial.
+# Trial calibration for RealSense D415 810512060304, with a unique child frame
+# for simultaneous dual-camera operation. The measured result is retained in
+# measured_translation below; translation includes the 2026-09-05 tabletop
+# alignment trial of +20 mm base-x and -10 mm base-y (base-z unchanged),
+# followed by the cross-camera alignment documented below.
+calibrated: true
+parent_frame: fr3_link0
+child_frame: camera_810512060304_color_optical_frame
+translation: [0.9606664236633314, 0.7692346199359306, 0.4993024841291679]
+quaternion_xyzw: [-0.3012738659167602, -0.8080196348151332, 0.4847464750968875, 0.14614780993888082]
+
+measured_translation: [0.7890281657174951, 0.8963905202646776, 0.5010463141291679]
+manual_base_translation_offset_m: [0.02, -0.01, 0.0]
+manual_adjustment_basis: observed_robot_to_object_xy_error
+
+# T_new_base_camera = T_cross_camera_alignment * T_previous_base_camera.
+# Fitted 2026-09-05 from 300 synchronized samples each of mug_1 and bowl_1,
+# using the accepted primary camera as reference. Median post-fit positional
+# disagreement was below 7 mm for both objects.
+pre_cross_camera_alignment_translation: [0.8090281657174951, 0.8863905202646776, 0.5010463141291679]
+pre_cross_camera_alignment_quaternion_xyzw: [-0.267296217393402, -0.8198868243229611, 0.4904224439802151, 0.1257940933003659]
+cross_camera_alignment_base_yaw_deg: -4.782813467692588
+cross_camera_alignment_translation_m: [0.08054907, -0.04661351, -0.00174383]
+cross_camera_alignment_reference_serial: "024122061301"
+
+method: easy_handeye2_eye_on_base
+calibration_name: fr3_realsense_table_calib
+camera_serial: "810512060304"
+marker_dictionary: DICT_4X4_50
+marker_id: 0
+marker_size_m: 0.04
+tracking_marker_frame: marker_0_filtered
+robot_effector_frame: fr3_hand_tcp
+validation_translation_rms_m: 0.011956
+validation_rotation_rms_deg: 1.995

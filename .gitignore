@@ -163,6 +163,8 @@ FoundationPose/weights/
 /log/
 /ros2_ws/install/
 /ros2_ws/log/
+/install/
+/FoundationPose/FoundationPose/output/
 
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can

@@ -20,10 +20,15 @@ def generate_launch_description():
                 default_value="0",
                 description="Physically verified DICT_4X4_50 marker ID",
             ),
+            DeclareLaunchArgument(
+                "calibration_name",
+                default_value="fr3_realsense_calib",
+                description="Unique easy_handeye2 calibration/result name",
+            ),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(calibration_launch),
                 launch_arguments={
-                    "name": "fr3_realsense_calib",
+                    "name": LaunchConfiguration("calibration_name"),
                     "calibration_type": "eye_on_base",
                     "robot_base_frame": "fr3_link0",
                     "robot_effector_frame": "fr3_hand_tcp",

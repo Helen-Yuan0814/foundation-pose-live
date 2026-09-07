@@ -14,6 +14,7 @@ setup(
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
         (os.path.join("share", package_name, "config"), glob("config/*.yml")),
+        (os.path.join("share", package_name, "config"), glob("config/*.rviz")),
         (os.path.join("share", package_name, "launch"), glob("launch/*.launch.py")),
     ],
     install_requires=["setuptools"],
@@ -22,6 +23,7 @@ setup(
     maintainer_email="yuanlf@example.com",
     description="FoundationPose ROS 2 robot bridge and eye-to-hand calibration",
     license="MIT",
+    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             "pose_relay = foundationpose_robot_bridge.pose_relay:main",

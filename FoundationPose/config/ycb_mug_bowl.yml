@@ -1,3 +1,4 @@
+# Legacy filename retained for existing commands; now tracks meat_can_1, not bowl_1.
 camera_serial: "024122061301"
 camera_frame: camera_color_optical_frame
 pose_output: output/poses.jsonl
@@ -22,6 +23,6 @@ objects:
     category: mug
     mesh: ../models/ycb/mug/mug.obj
 
-  - id: bowl_1
-    category: bowl
-    mesh: ../models/ycb/bowl/bowl.obj
+  - id: meat_can_1
+    category: meat_can
+    mesh: ../models/ycb/meat_can/meat_can.obj

@@ -1,0 +1,44 @@
+foundationpose_pose_relay:
+  ros__parameters:
+    bind_host: 127.0.0.1
+    udp_port: 5005
+    camera_source_names: [primary, table]
+    camera_frames:
+      - camera_024122061301_color_optical_frame
+      - camera_810512060304_color_optical_frame
+    max_pose_age_sec: 0.75
+    max_future_sec: 0.10
+    stale_timeout_sec: 0.80
+
+foundationpose_pose_receiver:
+  ros__parameters:
+    base_frame: fr3_link0
+    camera_source_names: [primary, table]
+    camera_frames:
+      - camera_024122061301_color_optical_frame
+      - camera_810512060304_color_optical_frame
+    required_consecutive_valid: 3
+    max_pose_age_sec: 0.75
+    max_future_sec: 0.10
+    stale_timeout_sec: 0.80
+    workspace_min: [-1.0, -1.0, -0.05]
+    workspace_max: [1.0, 1.0, 1.5]
+    max_translation_jump_m: 0.20
+    max_rotation_jump_deg: 75.0
+
+    # Short-horizon motion prediction residual (not displacement) EMA score.
+    stability_translation_scale_m: 0.01
+    stability_rotation_scale_deg: 5.0
+    stability_ema_alpha: 0.25
+    max_stability_score: 3.0
+
+    # Agreeing cameras are stability-weighted. If disagreement exceeds either
+    # limit, only the camera with the lower temporal-jitter score is used.
+    fusion_translation_agreement_m: 0.02
+    fusion_rotation_agreement_deg: 10.0
+    fusion_weight_floor: 0.05
+
+    # Never jump to another camera merely because its jitter score changes.
+    # A source handoff is allowed only after the calibrated poses agree.
+    source_switch_translation_m: 0.03
+    source_switch_rotation_deg: 20.0

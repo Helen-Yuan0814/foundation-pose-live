@@ -1,0 +1,26 @@
+# Historical record only; not selected by the bridge launch files.
+# Previous primary calibration, before applying fr3_primary_recalib_20260906.calib.
+# Both primary config files had this same transform and manual correction.
+recorded_on: "2026-09-06"
+camera_serial: "024122061301"
+original_config_files:
+  - calibration_result.yml
+  - calibration_dual_primary.yml
+parent_frame: fr3_link0
+single_camera_child_frame: camera_color_optical_frame
+dual_camera_child_frame: camera_024122061301_color_optical_frame
+translation: [-0.522354872835557, -0.9402793191167109, 0.5920384783568079]
+quaternion_xyzw: [-0.7312224686289175, 0.2959591783057107, -0.23874174041630392, 0.5663252135759405]
+pre_manual_base_translation: [-0.48735487283555706, -0.9902793191167109, 0.5920384783568079]
+manual_base_translation_offset_m: [-0.035, 0.05, 0.0]
+manual_adjustment_basis: observed_object_pose_too_far_in_positive_base_x_and_negative_base_y
+method: easy_handeye2_eye_on_base
+marker_dictionary: DICT_4X4_50
+marker_id: 0
+marker_size_m: 0.04
+tracking_marker_frame: marker_0_filtered
+robot_effector_frame: fr3_hand_tcp
+# Metadata copied from the old configuration, not revalidated on this date.
+previous_validation_translation_rms_m: 0.008
+previous_validation_rotation_rms_deg: 1.08
+superseded_by: fr3_primary_recalib_20260906.calib

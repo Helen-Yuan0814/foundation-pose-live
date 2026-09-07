@@ -1,0 +1,31 @@
+camera_serial: "024122061301"
+camera_frame: camera_color_optical_frame
+pose_output: output/poses.jsonl
+mask_dir: output/masks
+
+validation:
+  min_depth_m: 0.15
+  max_depth_m: 2.0
+  max_translation_jump_m: 0.15
+  max_rotation_jump_deg: 60.0
+  max_rotation_orthogonality_error: 0.05
+
+transport:
+  udp:
+    # Local ROS 2 pose_relay forwards these packets over DDS to the robot PC.
+    enabled: true
+    host: 127.0.0.1
+    port: 5005
+
+objects:
+  - id: drawer_handle_1
+    category: drawer_handle
+    mesh: ../models/drawer/horizontal_handle.obj
+
+  - id: meat_can_1
+    category: meat_can
+    mesh: ../models/ycb/meat_can/meat_can.obj
+
+  - id: mug_1
+    category: mug
+    mesh: ../models/ycb/mug/mug.obj

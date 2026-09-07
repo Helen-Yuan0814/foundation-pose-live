@@ -64,3 +64,26 @@ def rotation_distance_degrees(first, second):
     relative = np.asarray(first).reshape(3, 3).T @ np.asarray(second).reshape(3, 3)
     cosine = np.clip((np.trace(relative) - 1.0) / 2.0, -1.0, 1.0)
     return math.degrees(math.acos(cosine))
+
+
+def axial_z_rotation_distance_degrees(first, second):
+    """Rotation difference ignoring symmetry about the object's local z-axis."""
+    first_axis = np.asarray(first, dtype=np.float64).reshape(3, 3)[:, 2]
+    second_axis = np.asarray(second, dtype=np.float64).reshape(3, 3)[:, 2]
+    cosine = np.clip(np.dot(first_axis, second_axis), -1.0, 1.0)
+    return math.degrees(math.acos(cosine))
+
+
+def align_axial_z_rotation_to_reference(rotation, reference):
+    """Choose the symmetry-equivalent local-z yaw closest to a reference."""
+    rotation = np.asarray(rotation, dtype=np.float64).reshape(3, 3)
+    reference = np.asarray(reference, dtype=np.float64).reshape(3, 3)
+    relative = rotation.T @ reference
+    yaw = math.atan2(relative[1, 0], relative[0, 0])
+    cosine = math.cos(yaw)
+    sine = math.sin(yaw)
+    yaw_rotation = np.array(
+        [[cosine, -sine, 0.0], [sine, cosine, 0.0], [0.0, 0.0, 1.0]],
+        dtype=np.float64,
+    )
+    return rotation @ yaw_rotation

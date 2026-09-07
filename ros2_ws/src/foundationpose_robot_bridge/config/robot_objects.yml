@@ -1,12 +1,15 @@
 objects:
   mug_1:
     category: mug
+    trusted_source: primary
     tf_frame: tracked_mug_1
     collision_mesh: ${FOUNDATIONPOSE_REPO}/FoundationPose/models/ycb/mug/mug.obj
     mesh_scale: [1.0, 1.0, 1.0]
 
-  bowl_1:
-    category: bowl
-    tf_frame: tracked_bowl_1
-    collision_mesh: ${FOUNDATIONPOSE_REPO}/FoundationPose/models/ycb/bowl/bowl.obj
+  meat_can_1:
+    category: meat_can
+    trusted_source: primary
+    rotation_symmetry: none
+    tf_frame: tracked_meat_can_1
+    collision_mesh: ${FOUNDATIONPOSE_REPO}/FoundationPose/models/ycb/meat_can/meat_can.obj
     mesh_scale: [1.0, 1.0, 1.0]

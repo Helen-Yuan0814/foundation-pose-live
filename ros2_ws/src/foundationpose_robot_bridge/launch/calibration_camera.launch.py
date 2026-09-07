@@ -2,8 +2,9 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 
@@ -13,10 +14,17 @@ def generate_launch_description():
     )
     return LaunchDescription(
         [
+            DeclareLaunchArgument(
+                "camera_serial",
+                default_value="024122061301",
+                description="RealSense serial number used for calibration",
+            ),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(realsense_launch),
                 launch_arguments={
-                    "serial_no": "_024122061301",
+                    # The leading underscore forces this all-digit serial to be
+                    # treated as a string by realsense2_camera.
+                    "serial_no": ["_", LaunchConfiguration("camera_serial")],
                     "enable_color": "true",
                     "enable_depth": "false",
                     "rgb_camera.color_profile": "1280,720,30",

@@ -18,6 +18,23 @@ class ObjectSpec:
     mesh_path: str
 
 
+@dataclass(frozen=True)
+class CameraSpec:
+    name: str
+    serial: str
+    frame: str
+    width: int = 640
+    height: int = 480
+    fps: int = 30
+
+
+def should_track_camera(is_preferred, preferred_healthy, stride_cycle):
+    """Choose full-rate or keep-warm tracking for an adaptive camera cycle."""
+    if is_preferred:
+        return True  # Recovery must not starve the primary or its other objects.
+    return bool(not preferred_healthy or stride_cycle)
+
+
 def _expand_path(path, base_dir):
     expanded = os.path.expanduser(os.path.expandvars(str(path)))
     if "$" in expanded:
@@ -68,22 +85,73 @@ def load_pose_source_config(config_path):
             )
         specs.append(ObjectSpec(object_id, category, mesh_path))
 
-    camera_frame = str(
-        config.get("camera_frame", "camera_color_optical_frame")
-    ).strip()
-    if not camera_frame:
-        raise ValueError("camera_frame cannot be empty")
+    camera_items = config.get("cameras")
+    if camera_items is None:
+        camera_items = [
+            {
+                "name": "camera",
+                "serial": config.get("camera_serial"),
+                "frame": config.get(
+                    "camera_frame", "camera_color_optical_frame"
+                ),
+            }
+        ]
+    if not isinstance(camera_items, list) or not camera_items:
+        raise ValueError("'cameras' must be a non-empty list")
+
+    cameras = []
+    seen_camera_names = set()
+    seen_camera_serials = set()
+    seen_camera_frames = set()
+    for index, item in enumerate(camera_items):
+        if not isinstance(item, dict):
+            raise ValueError(f"cameras[{index}] must be a mapping")
+        name = str(item.get("name", "")).strip()
+        serial_value = item.get("serial")
+        serial = str(serial_value).strip() if serial_value is not None else ""
+        frame = str(item.get("frame", "")).strip()
+        width = int(item.get("width", 640))
+        height = int(item.get("height", 480))
+        fps = int(item.get("fps", 30))
+        if not name or not frame:
+            raise ValueError(f"cameras[{index}] requires non-empty name and frame")
+        if width <= 0 or height <= 0 or fps <= 0:
+            raise ValueError(
+                f"cameras[{index}] width, height, and fps must be positive"
+            )
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", name):
+            raise ValueError(
+                f"Camera name '{name}' may only contain letters, numbers, '.', '_', and '-'"
+            )
+        if name in seen_camera_names:
+            raise ValueError(f"Duplicate camera name '{name}'")
+        if serial and serial in seen_camera_serials:
+            raise ValueError(f"Duplicate camera serial '{serial}'")
+        if frame in seen_camera_frames:
+            raise ValueError(f"Duplicate camera frame '{frame}'")
+        seen_camera_names.add(name)
+        if serial:
+            seen_camera_serials.add(serial)
+        seen_camera_frames.add(frame)
+        cameras.append(
+            CameraSpec(
+                name=name,
+                serial=serial,
+                frame=frame,
+                width=width,
+                height=height,
+                fps=fps,
+            )
+        )
 
     validation = config.get("validation", {}) or {}
     udp = (config.get("transport", {}) or {}).get("udp", {}) or {}
 
     return {
-        "camera_serial": (
-            str(config["camera_serial"]).strip()
-            if config.get("camera_serial") is not None
-            else None
-        ),
-        "camera_frame": camera_frame,
+        # Keep the singular keys for callers using the original one-camera schema.
+        "camera_serial": cameras[0].serial or None,
+        "camera_frame": cameras[0].frame,
+        "cameras": cameras,
         "pose_output": config.get("pose_output", "output/poses.jsonl"),
         "mask_dir": config.get("mask_dir", "output/masks"),
         "objects": specs,
@@ -114,6 +182,7 @@ def pose_record(
     camera_timestamp_ms,
     frame_number,
     camera_frame,
+    camera_name=None,
     spec,
     transform,
     tracking_status="TRACKING",
@@ -130,6 +199,8 @@ def pose_record(
         "mesh": spec.mesh_path,
         "tracking_status": tracking_status,
     }
+    if camera_name:
+        record["camera_name"] = str(camera_name)
     if validation_reason:
         record["validation_reason"] = str(validation_reason)
     if transform is None:
@@ -232,6 +303,7 @@ class PoseValidator:
         max_translation_jump_m,
         max_rotation_jump_deg,
         max_rotation_orthogonality_error,
+        rotation_symmetry="none",
     ):
         if not 0 <= min_depth_m < max_depth_m:
             raise ValueError("Validation depth range is invalid")
@@ -243,6 +315,9 @@ class PoseValidator:
         self.max_rotation_jump_rad = math.radians(max_rotation_jump_deg)
         self.max_rotation_orthogonality_error = max_rotation_orthogonality_error
         self.last_accepted_pose = None
+        if rotation_symmetry not in ("none", "axial_z"):
+            raise ValueError("Unsupported pose rotation symmetry")
+        self.rotation_symmetry = rotation_symmetry
 
     def validate(self, transform):
         try:
@@ -276,7 +351,11 @@ class PoseValidator:
                 return False, "translation_jump"
 
             relative_rotation = self.last_accepted_pose[:3, :3].T @ rotation
-            cosine = np.clip((np.trace(relative_rotation) - 1.0) / 2.0, -1.0, 1.0)
+            if self.rotation_symmetry == "axial_z":
+                # Yaw of a round bowl is unobservable, but tilt still matters.
+                cosine = np.clip(relative_rotation[2, 2], -1.0, 1.0)
+            else:
+                cosine = np.clip((np.trace(relative_rotation) - 1.0) / 2.0, -1.0, 1.0)
             if math.acos(cosine) > self.max_rotation_jump_rad:
                 return False, "rotation_jump"
 
