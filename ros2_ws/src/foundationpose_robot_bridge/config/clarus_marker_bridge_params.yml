@@ -1,0 +1,19 @@
+# Marker-only overrides, loaded after dual_camera_bridge_params.yml.
+# User accepts the observed 3–6 cm camera disagreement for fallback continuity.
+# This is a handoff tolerance, not a calibration correction or accuracy claim.
+foundationpose_pose_receiver:
+  ros__parameters:
+    # Current pen estimates reach Z=-0.055 m after the manual camera correction.
+    # Perception acceptance only; this does not change robot collision/motion limits.
+    workspace_min: [-1.0, -1.0, -0.07]
+    source_switch_translation_m: 0.06
+    # Directed nib-axis difference; longitudinal roll is ignored by the registry.
+    source_switch_rotation_deg: 20.0
+    # After a held pen moves out of view, its pre-lift pose is no longer a
+    # useful jump reference. Require fresh stationary evidence before recovery.
+    # Primary is preferred; table can recover when primary is ineligible.
+    reacquire_after_sec: 1.0
+    reacquire_min_samples: 5
+    reacquire_min_span_sec: 0.5
+    reacquire_translation_m: 0.01
+    reacquire_rotation_deg: 10.0

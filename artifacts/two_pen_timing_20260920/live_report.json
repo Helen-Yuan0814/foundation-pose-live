@@ -1,0 +1,133 @@
+{
+  "duration_s": 18.005411060999904,
+  "streams": {
+    "primary/clarus_marker_1": {
+      "count": 124,
+      "hz": 6.900532142807557,
+      "age_ms_p50_p95_max": [
+        31.348543,
+        36.052203,
+        44.979709
+      ],
+      "stamp_gap_ms_p50_p95_max": [
+        144.336748,
+        151.41340799999998,
+        161.044722
+      ],
+      "duplicates_or_reverse": 0
+    },
+    "table/clarus_marker_1": {
+      "count": 109,
+      "hz": 6.0521138116066195,
+      "age_ms_p50_p95_max": [
+        31.418758,
+        37.08043779999999,
+        44.647605
+      ],
+      "stamp_gap_ms_p50_p95_max": [
+        159.1238705,
+        188.1955447,
+        193.937745
+      ],
+      "duplicates_or_reverse": 0
+    },
+    "base/clarus_marker_1": {
+      "count": 124,
+      "hz": 6.900156872756945,
+      "age_ms_p50_p95_max": [
+        32.600243,
+        37.781474949999996,
+        45.798028
+      ],
+      "stamp_gap_ms_p50_p95_max": [
+        144.336748,
+        151.41340799999998,
+        161.044722
+      ],
+      "duplicates_or_reverse": 0
+    },
+    "valid/clarus_marker_1": {
+      "True": 125
+    },
+    "fusion_source/clarus_marker_1": {
+      "primary": 124
+    },
+    "primary/clarus_marker_2": {
+      "count": 124,
+      "hz": 6.900454058169974,
+      "age_ms_p50_p95_max": [
+        52.714235,
+        59.784399,
+        70.098228
+      ],
+      "stamp_gap_ms_p50_p95_max": [
+        144.336748,
+        151.41340799999998,
+        161.044722
+      ],
+      "duplicates_or_reverse": 0
+    },
+    "table/clarus_marker_2": {
+      "count": 109,
+      "hz": 6.0532340024505595,
+      "age_ms_p50_p95_max": [
+        53.214559,
+        61.3327142,
+        65.885819
+      ],
+      "stamp_gap_ms_p50_p95_max": [
+        159.1238705,
+        188.1955447,
+        193.937745
+      ],
+      "duplicates_or_reverse": 0
+    },
+    "base/clarus_marker_2": {
+      "count": 124,
+      "hz": 6.9004063406502825,
+      "age_ms_p50_p95_max": [
+        53.591134499999995,
+        60.52385865,
+        70.980874
+      ],
+      "stamp_gap_ms_p50_p95_max": [
+        144.336748,
+        151.41340799999998,
+        161.044722
+      ],
+      "duplicates_or_reverse": 0
+    },
+    "valid/clarus_marker_2": {
+      "True": 125
+    },
+    "fusion_source/clarus_marker_2": {
+      "primary": 124
+    }
+  },
+  "publishers": {
+    "clarus_marker_1": [
+      {
+        "node_name": "foundationpose_pose_receiver",
+        "namespace": "/"
+      }
+    ],
+    "clarus_marker_2": [
+      {
+        "node_name": "foundationpose_pose_receiver",
+        "namespace": "/"
+      }
+    ]
+  },
+  "latest_pen_span_ms_p50_p95_max": [
+    0.0,
+    149.9419462,
+    161.044722
+  ],
+  "latest_pen_span_over_150ms_fraction": 0.05263157894736842,
+  "pen_and_joint_span_ms_p50_p95_max": [
+    138.855501,
+    157.1329943,
+    162.394646
+  ],
+  "joint_messages": 550
+}

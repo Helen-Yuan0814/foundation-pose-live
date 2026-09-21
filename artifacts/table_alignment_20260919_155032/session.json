@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-09-19T15:50:32.404051+00:00",
+  "primary_calibration_sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+  "object_id": "meat_can_1",
+  "method": "single_pose_full_se3_robust_alignment",
+  "status": "stopped_after_alignment",
+  "primary_mask_selected": true,
+  "tracking_process_running": false,
+  "calibration_applied": true,
+  "usb_connection": {
+    "primary": "3.2",
+    "table": "3.2"
+  },
+  "rgbd_test_frame_counts": {
+    "primary": 141,
+    "table": 141
+  },
+  "restart_utc": "2026-09-19T16:10:37.554377+00:00",
+  "pose_output": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_alignment_20260919_155032/poses_depth_fixed.jsonl",
+  "primary_stream": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "depth_laser_power": 360
+  },
+  "diagnostics": "depth_diagnostics/pose_report.json",
+  "tracker_log": "tracker_depth_fixed.log",
+  "tracking_ready_file": "tracking_depth_fixed.ready",
+  "calibration_history": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260919",
+  "fresh_validation_passed": true,
+  "multi_position_validation_completed": false,
+  "standalone_calibration_publishers_running": false
+}

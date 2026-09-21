@@ -1,0 +1,24 @@
+calibrated: true
+parent_frame: fr3_link0
+child_frame: camera_810512060304_color_optical_frame
+camera_serial: '810512060304'
+translation:
+- 0.3872642095232584
+- 0.8480003798693747
+- 0.5483870121449355
+quaternion_xyzw:
+- 0.18570889691515052
+- 0.8945499162689244
+- -0.4063242791239773
+- 0.013900831061434799
+method: single_pose_full_se3_robust_alignment
+reference_camera_serial: '024122061301'
+reference_calibration_sha256: 35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd
+calibration_object_id: meat_can_1
+calibration_report: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260919/robust_report.json
+independent_validation_completed: false
+multi_position_validation_completed: false
+calibration_placement_count: 1
+calibration_status: single_pose_alignment_temporally_validated
+alignment_validation_position_p95_m: 0.017258178293208346
+alignment_validation_rotation_p95_deg: 3.132898542121036

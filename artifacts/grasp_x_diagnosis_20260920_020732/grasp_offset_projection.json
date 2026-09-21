@@ -1,0 +1,24 @@
+{
+  "source_of_grasp_offset": "User-pasted earlier robot config; not verified as current on panda01",
+  "object_from_tcp_position_m": [
+    -0.0235,
+    0.0,
+    -0.03
+  ],
+  "rotated_offset_base_m": [
+    -0.03147367815394744,
+    0.006726989395038337,
+    0.020408403319659527
+  ],
+  "published_center_base_m": [
+    0.32176741192896086,
+    -0.4417631448774796,
+    0.0185156386285098
+  ],
+  "composed_tcp_position_m": [
+    0.2903877589472982,
+    -0.4350530471437301,
+    0.03897419338080932
+  ],
+  "does_not_include_other_robot_side_adjustments": true
+}

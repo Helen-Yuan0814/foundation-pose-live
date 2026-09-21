@@ -1,0 +1,691 @@
+{
+  "alone_original": {
+    "frames": [
+      {
+        "frame_depth_fraction": 0.13084309895833332,
+        "can_depth_fraction": 0.3262316910785619,
+        "can_depth_percentiles_m": [
+          1.1510000228881836,
+          1.1670000553131104,
+          1.3221000313758848
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.136123046875,
+        "can_depth_fraction": 0.31491344873502,
+        "can_depth_percentiles_m": [
+          1.1630001068115234,
+          1.2080000638961792,
+          1.2370001077651978
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.10874674479166667,
+        "can_depth_fraction": 0.3159121171770972,
+        "can_depth_percentiles_m": [
+          1.152999997138977,
+          1.186000108718872,
+          1.2890000343322754
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.11947916666666666,
+        "can_depth_fraction": 0.11118508655126498,
+        "can_depth_percentiles_m": [
+          1.145650053024292,
+          1.1730000972747803,
+          1.1920000314712524
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.10210286458333333,
+        "can_depth_fraction": 0.32822902796271636,
+        "can_depth_percentiles_m": [
+          1.2120000123977661,
+          1.249000072479248,
+          1.3010001182556152
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.12042317708333333,
+        "can_depth_fraction": 0.042942743009320904,
+        "can_depth_percentiles_m": [
+          1.1214000701904296,
+          1.152999997138977,
+          1.2080000638961792
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.11490559895833333,
+        "can_depth_fraction": 0.23635153129161118,
+        "can_depth_percentiles_m": [
+          1.205450063943863,
+          1.246000051498413,
+          1.287000060081482
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.13883138020833333,
+        "can_depth_fraction": 0.09986684420772303,
+        "can_depth_percentiles_m": [
+          1.1160000562667847,
+          1.1600000858306885,
+          1.2230000495910645
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.12459309895833333,
+        "can_depth_fraction": 0.16577896138482023,
+        "can_depth_percentiles_m": [
+          1.2120000123977661,
+          1.2590000629425049,
+          1.343000054359436
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.13683919270833333,
+        "can_depth_fraction": 0.22536617842876164,
+        "can_depth_percentiles_m": [
+          1.1490000486373901,
+          1.2080000638961792,
+          1.2630000114440918
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.15069986979166666,
+        "can_depth_fraction": 0.47536617842876167,
+        "can_depth_percentiles_m": [
+          1.152999997138977,
+          1.2090001106262207,
+          1.2610000371932983
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.13745442708333333,
+        "can_depth_fraction": 0.21937416777629826,
+        "can_depth_percentiles_m": [
+          1.1160000562667847,
+          1.2570000886917114,
+          1.290000081062317
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.12803059895833332,
+        "can_depth_fraction": 0.34320905459387485,
+        "can_depth_percentiles_m": [
+          1.196000099182129,
+          1.2540000677108765,
+          1.3000000715255737
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.14369791666666668,
+        "can_depth_fraction": 0.29360852197070575,
+        "can_depth_percentiles_m": [
+          1.152999997138977,
+          1.2170000672340393,
+          1.284000039100647
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.10689127604166666,
+        "can_depth_fraction": 0.0,
+        "can_depth_percentiles_m": []
+      },
+      {
+        "frame_depth_fraction": 0.10457682291666667,
+        "can_depth_fraction": 0.23302263648468707,
+        "can_depth_percentiles_m": [
+          1.1770000457763672,
+          1.2660000324249268,
+          1.290000081062317
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.12517252604166668,
+        "can_depth_fraction": 0.17609853528628494,
+        "can_depth_percentiles_m": [
+          1.099000096321106,
+          1.2080000638961792,
+          1.2350000143051147
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.14162109375,
+        "can_depth_fraction": 0.33022636484687085,
+        "can_depth_percentiles_m": [
+          1.1800000667572021,
+          1.2630000114440918,
+          1.309000015258789
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.120380859375,
+        "can_depth_fraction": 0.20805592543275633,
+        "can_depth_percentiles_m": [
+          1.1510000228881836,
+          1.1890000104904175,
+          1.2510000467300415
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.13771158854166668,
+        "can_depth_fraction": 0.10952063914780293,
+        "can_depth_percentiles_m": [
+          1.1340000629425049,
+          1.255000114440918,
+          1.3000000715255737
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.138173828125,
+        "can_depth_fraction": 0.3645139813581891,
+        "can_depth_percentiles_m": [
+          1.1850000619888306,
+          1.2320001125335693,
+          1.2630000114440918
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.11902994791666667,
+        "can_depth_fraction": 0.2000665778961385,
+        "can_depth_percentiles_m": [
+          1.1920000314712524,
+          1.2300000190734863,
+          1.2600001096725464
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.142138671875,
+        "can_depth_fraction": 0.07123834886817576,
+        "can_depth_percentiles_m": [
+          1.2090001106262207,
+          1.2320001125335693,
+          1.3060001134872437
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.10955403645833334,
+        "can_depth_fraction": 0.29127829560585883,
+        "can_depth_percentiles_m": [
+          1.2300000190734863,
+          1.2580000162124634,
+          1.2890000343322754
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.13489908854166666,
+        "can_depth_fraction": 0.29227696404793607,
+        "can_depth_percentiles_m": [
+          1.1996500849723817,
+          1.2510000467300415,
+          1.2860000133514404
+        ]
+      }
+    ],
+    "exposure": 8500.0,
+    "gain": 16.0
+  },
+  "alone_laser360": {
+    "frames": [
+      {
+        "frame_depth_fraction": 0.37215494791666665,
+        "can_depth_fraction": 0.3099201065246338,
+        "can_depth_percentiles_m": [
+          1.1740000247955322,
+          1.2080000638961792,
+          1.2690000534057617
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.38132161458333336,
+        "can_depth_fraction": 0.3415446071904128,
+        "can_depth_percentiles_m": [
+          1.1890000104904175,
+          1.2540000677108765,
+          1.2860000133514404
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.38525390625,
+        "can_depth_fraction": 0.40379494007989347,
+        "can_depth_percentiles_m": [
+          1.2016000509262086,
+          1.2290000915527344,
+          1.308000087738037
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.38092122395833333,
+        "can_depth_fraction": 0.525965379494008,
+        "can_depth_percentiles_m": [
+          1.1820000410079956,
+          1.2110000848770142,
+          1.2370001077651978
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.389130859375,
+        "can_depth_fraction": 0.5565912117177098,
+        "can_depth_percentiles_m": [
+          1.186000108718872,
+          1.2230000495910645,
+          1.2750000953674316
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.355283203125,
+        "can_depth_fraction": 0.44507323568575236,
+        "can_depth_percentiles_m": [
+          1.1850000619888306,
+          1.2200000286102295,
+          1.255000114440918
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3584928385416667,
+        "can_depth_fraction": 0.5725699067909454,
+        "can_depth_percentiles_m": [
+          1.1770000457763672,
+          1.2130000591278076,
+          1.252000093460083
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3712337239583333,
+        "can_depth_fraction": 0.2719707057256991,
+        "can_depth_percentiles_m": [
+          1.196000099182129,
+          1.2300000190734863,
+          1.2670000791549683
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3857649739583333,
+        "can_depth_fraction": 0.3052596537949401,
+        "can_depth_percentiles_m": [
+          1.125,
+          1.1820000410079956,
+          1.2600001096725464
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.36908203125,
+        "can_depth_fraction": 0.570572569906791,
+        "can_depth_percentiles_m": [
+          1.1970000267028809,
+          1.249000072479248,
+          1.3000000715255737
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.374453125,
+        "can_depth_fraction": 0.49134487350199735,
+        "can_depth_percentiles_m": [
+          1.162000060081482,
+          1.2255000472068787,
+          1.2660000324249268
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.35709309895833335,
+        "can_depth_fraction": 0.362849533954727,
+        "can_depth_percentiles_m": [
+          1.1500000953674316,
+          1.2020000219345093,
+          1.2660000324249268
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.352568359375,
+        "can_depth_fraction": 0.3641810918774967,
+        "can_depth_percentiles_m": [
+          1.1850000619888306,
+          1.2230000495910645,
+          1.2790000438690186
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.37294596354166665,
+        "can_depth_fraction": 0.45772303595206393,
+        "can_depth_percentiles_m": [
+          1.156000018119812,
+          1.2080000638961792,
+          1.2750000953674316
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3865625,
+        "can_depth_fraction": 0.5679094540612517,
+        "can_depth_percentiles_m": [
+          1.1430000066757202,
+          1.2000000476837158,
+          1.249000072479248
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3506087239583333,
+        "can_depth_fraction": 0.6897470039946738,
+        "can_depth_percentiles_m": [
+          1.1810001134872437,
+          1.2120000123977661,
+          1.2860000133514404
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.37339192708333335,
+        "can_depth_fraction": 0.3968042609853529,
+        "can_depth_percentiles_m": [
+          1.1611000716686248,
+          1.2090001106262207,
+          1.2570000886917114
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.386337890625,
+        "can_depth_fraction": 0.48501997336884156,
+        "can_depth_percentiles_m": [
+          1.1920000314712524,
+          1.2300000190734863,
+          1.281000018119812
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3656640625,
+        "can_depth_fraction": 0.24533954727030627,
+        "can_depth_percentiles_m": [
+          1.152999997138977,
+          1.2360000610351562,
+          1.3060001134872437
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.35419921875,
+        "can_depth_fraction": 0.3022636484687084,
+        "can_depth_percentiles_m": [
+          1.192350047826767,
+          1.2260000705718994,
+          1.252000093460083
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.36927408854166666,
+        "can_depth_fraction": 0.5246338215712384,
+        "can_depth_percentiles_m": [
+          1.200750082731247,
+          1.2320001125335693,
+          1.2760000228881836
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3762662760416667,
+        "can_depth_fraction": 0.546271637816245,
+        "can_depth_percentiles_m": [
+          1.1700000762939453,
+          1.1970000267028809,
+          1.252000093460083
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.3744759114583333,
+        "can_depth_fraction": 0.35652463382157124,
+        "can_depth_percentiles_m": [
+          1.171000063419342,
+          1.2420001029968262,
+          1.2630000114440918
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.37388020833333335,
+        "can_depth_fraction": 0.37616511318242346,
+        "can_depth_percentiles_m": [
+          1.158000111579895,
+          1.227000117301941,
+          1.2700001001358032
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.368515625,
+        "can_depth_fraction": 0.5732356857523302,
+        "can_depth_percentiles_m": [
+          1.2000000476837158,
+          1.225000023841858,
+          1.2750000953674316
+        ]
+      }
+    ],
+    "exposure": 8500.0,
+    "gain": 16.0
+  },
+  "alone_exposure33000_laser360": {
+    "frames": [
+      {
+        "frame_depth_fraction": 0.28409505208333335,
+        "can_depth_fraction": 0.30059920106524635,
+        "can_depth_percentiles_m": [
+          1.1820000410079956,
+          1.2660000324249268,
+          1.2860000133514404
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.28409505208333335,
+        "can_depth_fraction": 0.30059920106524635,
+        "can_depth_percentiles_m": [
+          1.1820000410079956,
+          1.2660000324249268,
+          1.2860000133514404
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.27818359375,
+        "can_depth_fraction": 0.327896138482024,
+        "can_depth_percentiles_m": [
+          1.154200053215027,
+          1.2510000467300415,
+          1.281000018119812
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.27818359375,
+        "can_depth_fraction": 0.327896138482024,
+        "can_depth_percentiles_m": [
+          1.154200053215027,
+          1.2510000467300415,
+          1.281000018119812
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.30226236979166665,
+        "can_depth_fraction": 0.349866844207723,
+        "can_depth_percentiles_m": [
+          1.125,
+          1.2090001106262207,
+          1.2730000019073486
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.30226236979166665,
+        "can_depth_fraction": 0.349866844207723,
+        "can_depth_percentiles_m": [
+          1.125,
+          1.2090001106262207,
+          1.2730000019073486
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.286396484375,
+        "can_depth_fraction": 0.28462050599201066,
+        "can_depth_percentiles_m": [
+          1.1730000972747803,
+          1.215000033378601,
+          1.284000039100647
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.286396484375,
+        "can_depth_fraction": 0.28462050599201066,
+        "can_depth_percentiles_m": [
+          1.1730000972747803,
+          1.215000033378601,
+          1.284000039100647
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.292216796875,
+        "can_depth_fraction": 0.30126498002663116,
+        "can_depth_percentiles_m": [
+          1.1400001049041748,
+          1.2660000324249268,
+          1.287000060081482
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.292216796875,
+        "can_depth_fraction": 0.30126498002663116,
+        "can_depth_percentiles_m": [
+          1.1400001049041748,
+          1.2660000324249268,
+          1.287000060081482
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.28682291666666665,
+        "can_depth_fraction": 0.47203728362183756,
+        "can_depth_percentiles_m": [
+          1.1780000925064087,
+          1.2130000591278076,
+          1.2860000133514404
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.28682291666666665,
+        "can_depth_fraction": 0.47203728362183756,
+        "can_depth_percentiles_m": [
+          1.1780000925064087,
+          1.2130000591278076,
+          1.2860000133514404
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.2674381510416667,
+        "can_depth_fraction": 0.37982689747003995,
+        "can_depth_percentiles_m": [
+          1.1759999990463257,
+          1.2130000591278076,
+          1.2660000324249268
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.2674381510416667,
+        "can_depth_fraction": 0.37982689747003995,
+        "can_depth_percentiles_m": [
+          1.1759999990463257,
+          1.2130000591278076,
+          1.2660000324249268
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.2901529947916667,
+        "can_depth_fraction": 0.2809587217043941,
+        "can_depth_percentiles_m": [
+          1.1190000772476196,
+          1.1600000858306885,
+          1.409000039100647
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.2901529947916667,
+        "can_depth_fraction": 0.2809587217043941,
+        "can_depth_percentiles_m": [
+          1.1190000772476196,
+          1.1600000858306885,
+          1.409000039100647
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.28604817708333335,
+        "can_depth_fraction": 0.31657789613848203,
+        "can_depth_percentiles_m": [
+          1.196000099182129,
+          1.2480000257492065,
+          1.3010001182556152
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.28604817708333335,
+        "can_depth_fraction": 0.31657789613848203,
+        "can_depth_percentiles_m": [
+          1.196000099182129,
+          1.2480000257492065,
+          1.3010001182556152
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.28173828125,
+        "can_depth_fraction": 0.18641810918774968,
+        "can_depth_percentiles_m": [
+          1.2510000467300415,
+          1.2580000162124634,
+          1.3010001182556152
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.28173828125,
+        "can_depth_fraction": 0.18641810918774968,
+        "can_depth_percentiles_m": [
+          1.2510000467300415,
+          1.2580000162124634,
+          1.3010001182556152
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.2598470052083333,
+        "can_depth_fraction": 0.06790945406125166,
+        "can_depth_percentiles_m": [
+          1.197150033712387,
+          1.2730000019073486,
+          1.433000087738037
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.2598470052083333,
+        "can_depth_fraction": 0.06790945406125166,
+        "can_depth_percentiles_m": [
+          1.197150033712387,
+          1.2730000019073486,
+          1.433000087738037
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.29326171875,
+        "can_depth_fraction": 0.14547270306258323,
+        "can_depth_percentiles_m": [
+          1.194000005722046,
+          1.2080000638961792,
+          1.2890000343322754
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.29326171875,
+        "can_depth_fraction": 0.14547270306258323,
+        "can_depth_percentiles_m": [
+          1.194000005722046,
+          1.2080000638961792,
+          1.2890000343322754
+        ]
+      },
+      {
+        "frame_depth_fraction": 0.2697526041666667,
+        "can_depth_fraction": 0.3155792276964048,
+        "can_depth_percentiles_m": [
+          1.165000081062317,
+          1.2200000286102295,
+          1.287000060081482
+        ]
+      }
+    ],
+    "exposure": 33000.0,
+    "gain": 16.0
+  }
+}

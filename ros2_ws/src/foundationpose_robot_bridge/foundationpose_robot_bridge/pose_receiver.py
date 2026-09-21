@@ -1,5 +1,6 @@
 import os
 import time
+from collections import deque
 
 import numpy as np
 import rclpy
@@ -66,6 +67,13 @@ class PoseReceiver(Node):
         self.declare_parameter("fusion_weight_floor", 0.05)
         self.declare_parameter("source_switch_translation_m", 0.03)
         self.declare_parameter("source_switch_rotation_deg", 20.0)
+        # Disabled by default; dual-camera deployments explicitly allow a new
+        # stable observation after an extended gap in accepted output.
+        self.declare_parameter("reacquire_after_sec", 0.0)
+        self.declare_parameter("reacquire_min_samples", 5)
+        self.declare_parameter("reacquire_min_span_sec", 0.5)
+        self.declare_parameter("reacquire_translation_m", 0.01)
+        self.declare_parameter("reacquire_rotation_deg", 10.0)
 
         self.base_frame = self.get_parameter("base_frame").value
         expected_camera_frame = str(self.get_parameter("expected_camera_frame").value)
@@ -166,6 +174,11 @@ class PoseReceiver(Node):
         self.source_switch_rotation_deg = float(
             self.get_parameter("source_switch_rotation_deg").value
         )
+        self.reacquire_after_sec = float(self.get_parameter("reacquire_after_sec").value)
+        self.reacquire_min_samples = int(self.get_parameter("reacquire_min_samples").value)
+        self.reacquire_min_span_sec = float(self.get_parameter("reacquire_min_span_sec").value)
+        self.reacquire_translation_m = float(self.get_parameter("reacquire_translation_m").value)
+        self.reacquire_rotation_deg = float(self.get_parameter("reacquire_rotation_deg").value)
         if self.workspace_min.shape != (3,) or self.workspace_max.shape != (3,):
             raise ValueError("workspace_min and workspace_max must each contain 3 values")
         if self.stability_translation_scale_m <= 0.0:
@@ -186,6 +199,15 @@ class PoseReceiver(Node):
             raise ValueError("source_switch_translation_m must be non-negative")
         if self.source_switch_rotation_deg < 0.0:
             raise ValueError("source_switch_rotation_deg must be non-negative")
+        if not np.isfinite(self.reacquire_after_sec) or self.reacquire_after_sec < 0:
+            raise ValueError("reacquire_after_sec must be finite and non-negative")
+        if self.reacquire_after_sec and self.reacquire_after_sec < self.stale_timeout_sec:
+            raise ValueError("reacquire_after_sec must be at least stale_timeout_sec")
+        if self.reacquire_min_samples < 3:
+            raise ValueError("reacquire_min_samples must be at least 3")
+        for name in ("reacquire_min_span_sec", "reacquire_translation_m", "reacquire_rotation_deg"):
+            if not np.isfinite(getattr(self, name)) or getattr(self, name) <= 0:
+                raise ValueError(f"{name} must be finite and positive")
 
         self.tf_buffer = Buffer(node=self)
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -250,8 +272,10 @@ class PoseReceiver(Node):
         self.vision_valid = {key: False for key in keys}
         self.consecutive_valid = {key: 0 for key in keys}
         self.stability_scores = {key: 0.0 for key in keys}
+        self.reacquisition_samples = {key: deque(maxlen=120) for key in keys}
         self.last_fused_pose = {}
         self.last_fused_timestamp_ns = {}
+        self.last_fused_receive_monotonic = {}
         self.last_fused_source = {}
         self.fused_motion_history = {}
         self.valid_state = {object_id: None for object_id in self.objects}
@@ -278,6 +302,7 @@ class PoseReceiver(Node):
         self.consecutive_valid[key] = 0
         self.source_poses[key] = None
         self.previous_source_poses[key] = None
+        self.reacquisition_samples[key].clear()
         self.get_logger().warning(f"Rejected {source_name}/{object_id} pose: {reason}")
         self.publish_fused(object_id)
 
@@ -294,6 +319,7 @@ class PoseReceiver(Node):
             self.consecutive_valid[key] = 0
             self.source_poses[key] = None
             self.previous_source_poses[key] = None
+            self.reacquisition_samples[key].clear()
             self.publish_fused(object_id)
 
     def process_pose(self, source_name, object_id, camera_pose):
@@ -369,6 +395,15 @@ class PoseReceiver(Node):
 
         quaternion = quaternion / quaternion_norm
         rotation = quaternion_xyzw_to_matrix(quaternion)
+        received_at = time.monotonic()
+        last_received = self.last_receive_monotonic[key]
+        if last_received is not None and received_at - last_received > self.stale_timeout_sec:
+            # Expire here as well as in the timer: a returning camera callback
+            # can run before the stale timer after an occlusion or slow frame.
+            self.source_poses[key] = None
+            self.previous_source_poses[key] = None
+            self.consecutive_valid[key] = 0
+            self.reacquisition_samples[key].clear()
         previous = self.source_poses[key]
         if previous is not None:
             translation_jump = np.linalg.norm(position - previous["position"])
@@ -408,7 +443,7 @@ class PoseReceiver(Node):
             self.stability_scores[key] = 0.0
 
         self.last_timestamp_ns[key] = timestamp_ns
-        self.last_receive_monotonic[key] = time.monotonic()
+        self.last_receive_monotonic[key] = received_at
         self.previous_source_poses[key] = previous
         if previous is not None and self.objects[object_id].get("rotation_symmetry") == "axial_z":
             rotation = align_axial_z_rotation_to_reference(rotation, previous["rotation"])
@@ -420,7 +455,50 @@ class PoseReceiver(Node):
             "timestamp_ns": timestamp_ns,
         }
         self.consecutive_valid[key] += 1
+        if self.reacquire_after_sec:
+            samples = self.reacquisition_samples[key]
+            # Bound memory/time and require a stationary cluster, rather than
+            # accepting smooth but wrong motion just because its EMA is low.
+            window_sec = max(self.stale_timeout_sec, 2 * self.reacquire_min_span_sec)
+            while samples and received_at - samples[0]["received_at"] > window_sec:
+                samples.popleft()
+            if any(
+                np.linalg.norm(position - sample["position"]) > self.reacquire_translation_m
+                or self.rotation_distance(object_id, sample["rotation"], rotation)
+                > self.reacquire_rotation_deg
+                for sample in samples
+            ):
+                samples.clear()
+            samples.append(dict(self.source_poses[key], received_at=received_at))
         self.publish_fused(object_id)
+
+    def can_reacquire(self, object_id, selected_sources):
+        """Require a fresh stationary window before replacing an old reference.
+
+        This never publishes a prediction or authorizes a stale sample. Normal
+        handoff checks still apply while accepted output is recent. Keep the
+        last timestamp watermark even when the spatial reference is replaced.
+        """
+        if not self.reacquire_after_sec:
+            return False
+        last_received = self.last_fused_receive_monotonic.get(object_id)
+        if last_received is None or time.monotonic() - last_received < self.reacquire_after_sec:
+            return False
+        watermark = self.last_fused_timestamp_ns[object_id]
+        for source in selected_sources:
+            samples = [sample for sample in self.reacquisition_samples[(source, object_id)]
+                       if sample["timestamp_ns"] > watermark
+                       and sample["received_at"] > last_received]
+            if len(samples) < self.reacquire_min_samples:
+                return False
+            age_ns = time.time_ns() - samples[-1]["timestamp_ns"]
+            if age_ns > self.max_pose_age_ns or age_ns < -self.max_future_ns:
+                return False
+            if (samples[-1]["timestamp_ns"] - samples[0]["timestamp_ns"]) / 1e9 < self.reacquire_min_span_sec:
+                return False
+            if samples[-1]["received_at"] - samples[0]["received_at"] < self.reacquire_min_span_sec:
+                return False
+        return True
 
     def eligible_sources(self, object_id):
         now = time.monotonic()
@@ -438,6 +516,35 @@ class PoseReceiver(Node):
             ):
                 eligible.append(source_name)
         return eligible
+
+    def continuity_rejection(self, object_id, source_label, position, rotation, timestamp_ns):
+        """Explain a jump/handoff rejection against the last accepted output."""
+        previous = self.last_fused_pose.get(object_id)
+        if previous is None:
+            return None
+        translation_jump = np.linalg.norm(position - previous[0])
+        rotation_jump = self.rotation_distance(object_id, previous[1], rotation)
+        previous_source = self.last_fused_source.get(object_id)
+        if previous_source is not None and source_label != previous_source:
+            distance, angle = translation_jump, rotation_jump
+            history = self.fused_motion_history.get(object_id, [])
+            prediction = predict_pose(*history, timestamp_ns) if len(history) == 2 else None
+            # Measured agreement wins over a noisy extrapolation. Prediction
+            # only checks continuity; it is never published as an observation.
+            if prediction is not None and (
+                distance > self.source_switch_translation_m
+                or angle > self.source_switch_rotation_deg
+            ):
+                distance = np.linalg.norm(position - prediction[0])
+                angle = self.rotation_distance(object_id, prediction[1], rotation)
+            if distance > self.source_switch_translation_m or angle > self.source_switch_rotation_deg:
+                return (f"Blocked {object_id} source switch {previous_source} -> "
+                        f"{source_label}: handoff reference differs by "
+                        f"{distance:.3f} m and {angle:.1f} deg")
+        if translation_jump > self.max_translation_jump_m or rotation_jump > self.max_rotation_jump_deg:
+            return (f"Rejected fused {object_id} pose: translation jump "
+                    f"{translation_jump:.3f} m, rotation jump {rotation_jump:.1f} deg")
+        return None
 
     def publish_fused(self, object_id):
         candidates = self.eligible_sources(object_id)
@@ -467,11 +574,24 @@ class PoseReceiver(Node):
                         throttle_duration_sec=2.0,
                     )
         if self.multi_source:
-            candidates = prioritize_trusted_source(
-                candidates,
-                trusted_source,
-                self.last_fused_source.get(object_id) is not None,
-            )
+            active_source = self.last_fused_source.get(object_id)
+            keep_active = False
+            if trusted_source in candidates and active_source in candidates and active_source != trusted_source:
+                preferred = self.source_poses[(trusted_source, object_id)]
+                active = self.source_poses[(active_source, object_id)]
+                preferred_rejection = self.continuity_rejection(
+                    object_id, trusted_source, preferred["position"],
+                    preferred["rotation"], preferred["timestamp_ns"])
+                keep_active = bool(preferred_rejection) and self.continuity_rejection(
+                    object_id, active_source, active["position"],
+                    active["rotation"], active["timestamp_ns"]) is None
+                if keep_active:
+                    self.get_logger().warning(
+                        f"{preferred_rejection}; continuing fresh {active_source} observations",
+                        throttle_duration_sec=2.0,
+                    )
+            candidates = [active_source] if keep_active else prioritize_trusted_source(
+                candidates, trusted_source, active_source is not None)
         if not candidates:
             # Establish the initial reference pose from the configured trusted
             # camera. Otherwise whichever camera reaches the consecutive-valid
@@ -520,50 +640,25 @@ class PoseReceiver(Node):
             return
         rotation = quaternion_xyzw_to_matrix(quaternion)
         previous = self.last_fused_pose.get(object_id)
+        reacquired = previous is not None and self.can_reacquire(object_id, selected_sources)
+        if reacquired:
+            self.get_logger().warning(
+                f"Reacquired {object_id} from {source_label} after a gap in accepted poses; "
+                "fresh stable measurements replace the old position/orientation reference"
+            )
+            previous = None
         if previous is not None:
             if self.objects[object_id].get("rotation_symmetry") == "axial_z":
                 rotation = align_axial_z_rotation_to_reference(
                     rotation, previous[1]
                 )
                 quaternion = matrix_to_quaternion_xyzw(rotation)
-            translation_jump = np.linalg.norm(position - previous[0])
-            rotation_jump = self.rotation_distance(object_id, previous[1], rotation)
-            previous_source = self.last_fused_source.get(object_id)
-            switch_translation = translation_jump
-            switch_rotation = rotation_jump
-            if previous_source is not None and source_label != previous_source:
-                history = self.fused_motion_history.get(object_id, [])
-                prediction = predict_pose(*history, timestamp_ns) if len(history) == 2 else None
-                # Predict only for the handoff comparison. Never transmit the
-                # prediction or relax the 3 cm / 20 degree agreement bounds.
-                if prediction is not None:
-                    switch_translation = np.linalg.norm(position - prediction[0])
-                    switch_rotation = self.rotation_distance(object_id, prediction[1], rotation)
-            if (
-                previous_source is not None
-                and source_label != previous_source
-                and (
-                    switch_translation > self.source_switch_translation_m
-                    or switch_rotation > self.source_switch_rotation_deg
-                )
-            ):
+            rejection = self.continuity_rejection(
+                object_id, source_label, position, rotation, timestamp_ns)
+            if rejection:
                 self.publish_valid(object_id, False)
                 self.get_logger().warning(
-                    f"Blocked {object_id} source switch {previous_source} -> "
-                    f"{source_label}: handoff reference differs by "
-                    f"{switch_translation:.3f} m and {switch_rotation:.1f} deg",
-                    throttle_duration_sec=2.0,
-                )
-                return
-            if (
-                translation_jump > self.max_translation_jump_m
-                or rotation_jump > self.max_rotation_jump_deg
-            ):
-                self.publish_valid(object_id, False)
-                self.get_logger().warning(
-                    f"Rejected fused {object_id} pose: translation jump "
-                    f"{translation_jump:.3f} m, rotation jump {rotation_jump:.1f} deg",
-                    throttle_duration_sec=2.0,
+                    rejection, throttle_duration_sec=2.0,
                 )
                 return
 
@@ -585,13 +680,14 @@ class PoseReceiver(Node):
         source_message.data = source_label
         self.source_publishers[object_id].publish(source_message)
         history = self.fused_motion_history.setdefault(object_id, [])
-        if self.last_fused_source.get(object_id) != source_label:
+        if reacquired or self.last_fused_source.get(object_id) != source_label:
             history.clear()
         history.append({"position": position.copy(), "rotation": rotation.copy(),
                         "timestamp_ns": timestamp_ns})
         self.fused_motion_history[object_id] = history[-2:]
         self.last_fused_pose[object_id] = (position.copy(), rotation.copy())
         self.last_fused_timestamp_ns[object_id] = timestamp_ns
+        self.last_fused_receive_monotonic[object_id] = time.monotonic()
         self.last_fused_source[object_id] = source_label
         self.publish_valid(object_id, True)
 
@@ -617,6 +713,7 @@ class PoseReceiver(Node):
                     self.source_poses[key] = None
                     self.previous_source_poses[key] = None
                     self.consecutive_valid[key] = 0
+                    self.reacquisition_samples[key].clear()
                     affected_objects.add(key[1])
         for object_id in affected_objects:
             self.publish_fused(object_id)

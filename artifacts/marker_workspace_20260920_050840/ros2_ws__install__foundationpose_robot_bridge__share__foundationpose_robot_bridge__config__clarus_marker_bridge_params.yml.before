@@ -1,0 +1,8 @@
+# Marker-only overrides, loaded after dual_camera_bridge_params.yml.
+# User accepts the observed 3–6 cm camera disagreement for fallback continuity.
+# This is a handoff tolerance, not a calibration correction or accuracy claim.
+foundationpose_pose_receiver:
+  ros__parameters:
+    source_switch_translation_m: 0.06
+    # Directed nib-axis difference; longitudinal roll is ignored by the registry.
+    source_switch_rotation_deg: 20.0

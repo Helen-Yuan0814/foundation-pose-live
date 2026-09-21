@@ -1,0 +1,40 @@
+# Uncapped marker only. Mesh coordinates are in meters.
+# User measurements: length = 127 mm; circumference = 54 mm (diameter ~17.19 mm).
+# Local profile details are photo-estimated; live tracking is not yet verified.
+cameras:
+  - name: primary
+    serial: "024122061301"
+    frame: camera_024122061301_color_optical_frame
+    width: 640
+    height: 480
+    fps: 30
+
+pose_output: output/poses_clarus_marker.jsonl
+mask_dir: output/masks_clarus_marker
+
+recovery:
+  auto_reselect_on_loss: true
+  lost_seconds: 2.0
+  rearm_seconds: 5.0
+  cooldown_seconds: 30.0
+
+validation:
+  min_depth_m: 0.15
+  max_depth_m: 2.0
+  max_translation_jump_m: 0.15
+  max_rotation_jump_deg: 60.0
+  max_rotation_orthogonality_error: 0.05
+
+transport:
+  udp:
+    enabled: false
+    host: 127.0.0.1
+    port: 5005
+
+objects:
+  - id: clarus_marker_1
+    category: marker
+    # Local +Z points toward the nib; roll around it is irrelevant.
+    rotation_symmetry: axial_z
+    depth_check_max_width: 1280
+    mesh: ../models/clarus_marker/clarus_marker_uncapped.obj

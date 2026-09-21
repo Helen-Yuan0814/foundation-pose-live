@@ -1,0 +1,45 @@
+{
+  "mesh": "clarus_marker_uncapped.obj",
+  "units": "meters",
+  "draft": false,
+  "overall_dimensions_supplied": true,
+  "dimension_sources": {
+    "length": "supplied",
+    "barrel_diameter": "derived from supplied circumference"
+  },
+  "supplied_barrel_circumference_mm": 54.0,
+  "accuracy": "No metric accuracy established; local profile estimated from uncalibrated photos.",
+  "length_mm": 127.0,
+  "barrel_diameter_mm": 17.188733853924695,
+  "maximum_diameter_mm": 17.670018401834586,
+  "vertices_before_uv_splitting": 26690,
+  "triangles": 53376,
+  "frame": {
+    "origin": "Midpoint between rear end and nib tip",
+    "axis": "+Z toward nib",
+    "logo": "+X"
+  },
+  "tip_in_object_m": [
+    0,
+    0,
+    0.0635
+  ],
+  "rear_in_object_m": [
+    0,
+    0,
+    -0.0635
+  ],
+  "texture_source": {
+    "file": "IMG_8816.jpeg",
+    "sha256": "dcbe21d920fd470d9ef0cec6dd8f852b266df8d8a50c79de8517635149c2d0fc",
+    "method": "Cylindrical projection of logo pixels with local lighting normalization"
+  },
+  "assumptions": [
+    "Circular cross sections and a straight, constant-diameter barrel.",
+    "Rounded bullet nib; individual felt fibers and damage are not reconstructed.",
+    "The rear face is not shown; it is closed with a shallow rounded surface.",
+    "The black nib in IMG_8817/8818 is the default appearance. IMG_8816 supplies the clearer logo.",
+    "The nearby keyboard is not a calibrated size reference; overall scale comes from supplied dimensions."
+  ],
+  "profile_sha256": "1821315d1767d709c61a2dcd56fad18485c5370c0c753053b3a1d01a3a880982"
+}

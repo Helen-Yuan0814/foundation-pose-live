@@ -1,0 +1,98 @@
+{
+  "duration_s": 40.01942393199715,
+  "sources": {
+    "primary": {
+      "fresh_poses": 530,
+      "hz": 13.27253953199171,
+      "max_gap_ms": 90.07843699873774,
+      "age_ms_p50_p95_max": [
+        28.966346,
+        34.40917715,
+        147.874286
+      ],
+      "duplicates": 0
+    },
+    "table": {
+      "fresh_poses": 434,
+      "hz": 10.862634254923162,
+      "max_gap_ms": 111.64134899809142,
+      "age_ms_p50_p95_max": [
+        30.732706999999998,
+        37.535406699999996,
+        139.989931
+      ],
+      "duplicates": 0
+    },
+    "base": {
+      "fresh_poses": 533,
+      "hz": 13.310236206541529,
+      "max_gap_ms": 104.78615399915725,
+      "age_ms_p50_p95_max": [
+        29.842232,
+        36.0923708,
+        99.836303
+      ],
+      "duplicates": 0
+    }
+  },
+  "fusion_source_messages": {
+    "primary": 500,
+    "table": 33
+  },
+  "validity_message_counts": {
+    "primary": {
+      "True": 1
+    },
+    "table": {
+      "True": 1
+    },
+    "base": {
+      "True": 534,
+      "False": 2
+    }
+  },
+  "validity_changes_seconds": {
+    "primary": [
+      [
+        0.13808416699976078,
+        true
+      ]
+    ],
+    "table": [
+      [
+        0.13814296199780074,
+        true
+      ]
+    ],
+    "base": [
+      [
+        0.01353255299909506,
+        true
+      ],
+      [
+        19.740482297998824,
+        false
+      ],
+      [
+        19.740982640996663,
+        true
+      ],
+      [
+        38.23162556599709,
+        false
+      ],
+      [
+        38.25571746999776,
+        true
+      ]
+    ]
+  },
+  "subscribers": {
+    "pose_base": [
+      "marker_handoff_verification"
+    ],
+    "valid": [
+      "marker_handoff_verification"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": "7d952b1e893146d273cea167a5690f32c0242af90de76f92f584ffe80fe460bb",
+  "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+  "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048",
+  "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "b0f47e60b414504a572b14420cacc0d773d989f408392e54283209534a2f2768",
+  "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": "7d952b1e893146d273cea167a5690f32c0242af90de76f92f584ffe80fe460bb",
+  "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+  "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048",
+  "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "b0f47e60b414504a572b14420cacc0d773d989f408392e54283209534a2f2768"
+}

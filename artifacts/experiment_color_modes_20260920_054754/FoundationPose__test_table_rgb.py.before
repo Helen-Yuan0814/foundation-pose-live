@@ -1,0 +1,65 @@
+import json
+import threading
+import time
+import unittest
+import urllib.request
+
+import numpy as np
+from table_rgb import RGBStream, RGBServer, CameraFramePump
+
+
+class RGBTest(unittest.TestCase):
+    def test_copy_color_order_new_frames_timeout_shutdown(self):
+        stream = RGBStream({'frame_id': 'table'})
+        rgb = np.array([[[255, 4, 7]]], np.uint8)
+        stream.submit(rgb, 123, 9)
+        rgb[:] = 0
+        payload, meta = stream.next(0)
+        self.assertEqual(payload, bytes([255, 4, 7]))
+        self.assertEqual(meta['timestamp_ns'], 123)
+        with self.assertRaises(TimeoutError):
+            stream.next(meta['sequence'], .02)
+        threading.Timer(.02, lambda: stream.submit(rgb, 124, 10)).start()
+        self.assertEqual(stream.next(1)[1]['frame_number'], 10)
+        stream.close()
+        with self.assertRaises(RuntimeError):
+            stream.next(0)
+
+    def test_http_frame_and_metadata(self):
+        stream = RGBStream({'frame_id': 'table'})
+        server = RGBServer(stream, port=0)
+        try:
+            stream.submit(np.zeros((3, 4, 3), np.uint8), 123, 3)
+            with urllib.request.urlopen(f'http://127.0.0.1:{server.http.server_port}/frame?after=0') as result:
+                self.assertEqual(len(result.read()), 36)
+                self.assertEqual(json.loads(result.headers['X-Frame-Metadata'])['width'], 4)
+        finally:
+            server.close()
+
+    def test_pump_continues_while_tracking_idle(self):
+        class Frames:
+            def get_color_frame(self): return self
+            def get_data(self): return np.zeros((2, 2, 3), np.uint8)
+            def get_frame_number(self): return 7
+        class Pipeline:
+            stopped = False
+            def wait_for_frames(self, _):
+                time.sleep(.01)
+                return Frames()
+            def stop(self): self.stopped = True
+        pipeline = Pipeline()
+        stream = RGBStream({})
+        pump = CameraFramePump(pipeline, stream)
+        try:
+            pump.wait_for_frames(1000)
+            old = stream.sequence
+            time.sleep(.08)  # Simulates slow inference/mask selection.
+            self.assertGreater(stream.sequence, old+2)
+        finally:
+            pump.stop()
+        self.assertTrue(pipeline.stopped)
+        self.assertFalse(pump.thread.is_alive())
+
+
+if __name__ == '__main__':
+    unittest.main()

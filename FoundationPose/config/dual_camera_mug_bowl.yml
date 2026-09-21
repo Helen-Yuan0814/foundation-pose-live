@@ -10,8 +10,10 @@ cameras:
   - name: table
     serial: "810512060304"
     frame: camera_810512060304_color_optical_frame
-    width: 640
-    height: 480
+    # Wider native view keeps the can away from the left depth-coverage edge.
+    # RGB remains automatic; fixed/dim controls are reserved for the pen test.
+    width: 1280
+    height: 720
     fps: 30
 
 pose_output: output/poses_dual_camera.jsonl
@@ -37,4 +39,6 @@ objects:
 
   - id: meat_can_1
     category: meat_can
+    # Preserve measured support instead of subsampling sparse can depth to 320.
+    depth_check_max_width: 1280
     mesh: ../models/ycb/meat_can/meat_can.obj

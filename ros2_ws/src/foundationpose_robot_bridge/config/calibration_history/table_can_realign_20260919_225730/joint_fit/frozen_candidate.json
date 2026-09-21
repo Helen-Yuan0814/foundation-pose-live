@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "217af19b54d8fe844d5271363ddfffe3b4896cdb03f64b3e007ad534262dc44e",
+  "candidate_created_ns": 1789859212778803867,
+  "validation_seconds": 60,
+  "position_p95_limit_m": 0.03,
+  "rotation_p95_limit_deg": 8,
+  "calibration_applied": false
+}

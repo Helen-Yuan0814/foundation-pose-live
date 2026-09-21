@@ -1,0 +1,10 @@
+{
+  "diagnostic_publisher": "table_rgb_udp_check",
+  "transport": "UDPv4, maxMessageSize=1400, builtin transports disabled",
+  "capture_interface": "lo",
+  "header_only": true,
+  "packets": 52292,
+  "max_ip_packet_bytes": 1428,
+  "fragmented_packets": 0,
+  "scope": "Local UDP test; robot link not yet revalidated."
+}

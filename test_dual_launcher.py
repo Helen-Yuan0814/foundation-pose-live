@@ -9,6 +9,33 @@ import unittest
 
 
 class DualLauncherTest(unittest.TestCase):
+    def test_background_worker_restores_graceful_stop_signals(self):
+        # Exercise the real entry point before loading any camera/CUDA state.
+        # A background shell inherits ignored SIGINT; TERM must also clean up.
+        root = Path(__file__).resolve().parent
+        for stop_signal in ('SIGINT', 'SIGTERM'):
+            script = r"""
+import ast, os, signal, sys
+from pathlib import Path
+signal.signal(signal.SIGINT, signal.SIG_IGN)
+source = ast.parse(Path(sys.argv[1]).read_text())
+main = next(n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == 'main')
+def stop_at_arguments():
+    os.kill(os.getpid(), getattr(signal, sys.argv[2]))
+    raise AssertionError('Shutdown signal was ignored')
+namespace = {'signal': signal, 'parse_args': stop_at_arguments}
+exec(compile(ast.Module(body=[main], type_ignores=[]), 'interactive.py', 'exec'), namespace)
+try:
+    namespace['main']()
+except KeyboardInterrupt:
+    print('graceful stop')
+"""
+            result = subprocess.run(['python3', '-c', script,
+                                     str(root / 'FoundationPose/interactive.py'), stop_signal],
+                                    capture_output=True, text=True, timeout=3)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('graceful stop', result.stdout)
+
     def test_restart_does_not_wait_for_previous_jsonl_size(self):
         root = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory() as temp:
@@ -47,6 +74,12 @@ else:
                 threads = json.loads((work / ('worker-' + serial + '-threads')).read_text())
                 self.assertTrue(all(value == '1' for value in threads.values()))
             self.assertIn('--ready_file', json.loads((work / 'worker-024122061301').read_text()))
+            primary = json.loads((work / 'worker-024122061301').read_text())
+            table = json.loads((work / 'worker-810512060304').read_text())
+            def value(args,name): return args[args.index(name)+1]
+            self.assertEqual(value(primary,'--recovery_state_file'),value(table,'--peer_recovery_state_file'))
+            self.assertEqual(value(table,'--recovery_state_file'),value(primary,'--peer_recovery_state_file'))
+            self.assertEqual(value(primary,'--recovery_lock_file'),value(table,'--recovery_lock_file'))
 
 
 if __name__ == '__main__':

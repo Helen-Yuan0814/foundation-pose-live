@@ -1,48 +1,55 @@
-# ACTIVE: translation-only trial; see trial metadata at the bottom.
-# Trial calibration for RealSense D415 810512060304, with a unique child frame
-# for simultaneous dual-camera operation. The measured result is retained in
-# measured_translation below; translation includes the 2026-09-05 tabletop
-# alignment trial of +20 mm base-x and -10 mm base-y (base-z unchanged),
-# followed by the cross-camera alignment documented below.
+# Saved two-placement alignment plus operator translation correction.
+# Total correction: +0.02 m base Z; historical alignment validation predates it.
+# Latest increment: another +0.01 m base Z (2 cm higher in total), both cameras.
 calibrated: true
 parent_frame: fr3_link0
 child_frame: camera_810512060304_color_optical_frame
-translation: [0.9236664236633314, 0.8512346199359306, 0.5303024841291679]
-quaternion_xyzw: [-0.3012738659167602, -0.8080196348151332, 0.4847464750968875, 0.14614780993888082]
-
-measured_translation: [0.7890281657174951, 0.8963905202646776, 0.5010463141291679]
-manual_base_translation_offset_m: [0.02, -0.01, 0.0]
-manual_adjustment_basis: observed_robot_to_object_xy_error
-
-# T_new_base_camera = T_cross_camera_alignment * T_previous_base_camera.
-# Fitted 2026-09-05 from 300 synchronized samples each of mug_1 and bowl_1,
-# using the accepted primary camera as reference. Median post-fit positional
-# disagreement was below 7 mm for both objects.
-pre_cross_camera_alignment_translation: [0.8090281657174951, 0.8863905202646776, 0.5010463141291679]
-pre_cross_camera_alignment_quaternion_xyzw: [-0.267296217393402, -0.8198868243229611, 0.4904224439802151, 0.1257940933003659]
-cross_camera_alignment_base_yaw_deg: -4.782813467692588
-cross_camera_alignment_translation_m: [0.08054907, -0.04661351, -0.00174383]
-cross_camera_alignment_reference_serial: "024122061301"
-
-method: easy_handeye2_eye_on_base
-calibration_name: fr3_realsense_table_calib
-camera_serial: "810512060304"
-marker_dictionary: DICT_4X4_50
-marker_id: 0
-marker_size_m: 0.04
-tracking_marker_frame: marker_0_filtered
-robot_effector_frame: fr3_hand_tcp
-previous_validation_translation_rms_m: 0.011956
-previous_validation_rotation_rms_deg: 1.995
-
-# 2026-09-06: user-requested translation-only trial toward the NEW primary.
-# Added in fr3_link0 coordinates AFTER all historical adjustments above.
-pre_20260906_trial_translation: [0.9606664236633314, 0.7692346199359306, 0.4993024841291679]
-trial_base_translation_offset_m: [-0.037, 0.082, 0.031]
-trial_reference_calibration: fr3_primary_recalib_20260906.calib
-trial_calibration_id: table-primary-translation-trial-20260906
-trial_status: operator_requested_not_independently_validated
+camera_serial: '810512060304'
+translation:
+- 0.4206370221262128
+- 0.9107049463298142
+- 0.5377206104057827
+quaternion_xyzw:
+- 0.2337802633065319
+- 0.8637802199352407
+- -0.4451965435123678
+- -0.03210230181149208
+method: two_stationary_placement_full_se3_robust_alignment_with_operator_translation
+reference_camera_serial: '024122061301'
+reference_calibration_sha256: 35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd
+calibration_object_id: meat_can_1
+calibration_placement_count: 2
+calibration_status: operator_translation_trial
 independent_validation_completed: false
-# Replay of mostly stationary observations; NOT robot-frame accuracy bounds.
-trial_replay_meat_can_median_disagreement_m: 0.0065
-trial_replay_mug_median_disagreement_m: 0.023
+multi_position_validation_completed: false
+calibration_report: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/both_cameras_z_refinement_20260920_124255/application_report.json
+alignment_validation_position_limit_m: 0.03
+alignment_validation_rotation_limit_deg: 8.0
+calibration_id: table-manual-z-refinement-20260920-124255
+fresh_validation_report: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_realign_20260919_225730/joint_fit/fresh_validation.json
+alignment_validation_position_p95_m: 0.02315870304179473
+alignment_validation_rotation_p95_deg: 2.9971374945392766
+fresh_alignment_validation_pair_count: 434
+strict_20mm_single_placement_checks_passed: false
+live_tf_validation_completed: false
+previous_calibration_id: table-manual-z-refinement-20260920-124100
+translation_before_latest_correction_m:
+- 0.4206370221262128
+- 0.9107049463298142
+- 0.5277206104057827
+incremental_translation_correction_m:
+- 0.0
+- 0.0
+- 0.01
+translation_correction_frame: fr3_link0
+rotation_changed: false
+physical_camera_movement_confirmed: false
+translation_before_correction_m:
+- 0.4206370221262128
+- 0.9107049463298142
+- 0.5177206104057827
+translation_correction_m:
+- 0.0
+- 0.0
+- 0.02
+alignment_calibration_report: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_realign_20260919_225730/joint_fit/report.json

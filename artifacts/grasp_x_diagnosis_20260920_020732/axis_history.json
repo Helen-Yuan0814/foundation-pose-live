@@ -1,0 +1,40 @@
+[
+  {
+    "camera": "primary",
+    "file": "FoundationPose/output/poses_primary.jsonl",
+    "first_time": "2026-09-20T02:01:46.417420+00:00",
+    "last_time": "2026-09-20T02:15:08.926283+00:00",
+    "count": 8544,
+    "first_axis_base": [
+      0.9949317113818326,
+      -0.039911046775182035,
+      0.09229300099209833
+    ],
+    "last_axis_base": [
+      0.99539506424637,
+      -0.03766443634685196,
+      0.0881479228832941
+    ],
+    "flips_over_120_deg": [],
+    "positive_base_x_axis_fraction": 1.0
+  },
+  {
+    "camera": "table",
+    "file": "FoundationPose/output/poses_table.jsonl",
+    "first_time": "2026-09-20T02:02:00.448221+00:00",
+    "last_time": "2026-09-20T02:15:08.950670+00:00",
+    "count": 8392,
+    "first_axis_base": [
+      0.9912959706392396,
+      -0.13159187654652182,
+      0.003984547825469809
+    ],
+    "last_axis_base": [
+      0.9956571340681628,
+      -0.0899375295864338,
+      0.024043962881805242
+    ],
+    "flips_over_120_deg": [],
+    "positive_base_x_axis_fraction": 1.0
+  }
+]

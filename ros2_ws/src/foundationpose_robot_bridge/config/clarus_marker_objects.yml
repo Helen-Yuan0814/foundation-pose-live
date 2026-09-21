@@ -1,0 +1,16 @@
+objects:
+  clarus_marker_1:
+    category: marker
+    trusted_source: primary
+    # Ignore longitudinal roll, preserving position and the directed nib axis.
+    rotation_symmetry: axial_z
+    tf_frame: tracked_clarus_marker_1
+    collision_mesh: ${FOUNDATIONPOSE_REPO}/FoundationPose/models/clarus_marker/clarus_marker_uncapped.obj
+    mesh_scale: [1.0, 1.0, 1.0]
+  clarus_marker_2:
+    category: marker
+    trusted_source: primary
+    rotation_symmetry: axial_z
+    tf_frame: tracked_clarus_marker_2
+    collision_mesh: ${FOUNDATIONPOSE_REPO}/FoundationPose/models/clarus_marker/clarus_marker_uncapped.obj
+    mesh_scale: [1.0, 1.0, 1.0]

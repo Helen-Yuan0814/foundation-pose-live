@@ -1,0 +1,22 @@
+{
+  "camera_serial": "810512060304",
+  "before": {
+    "enable_auto_exposure": 0.0,
+    "exposure": 125.0,
+    "gain": 64.0,
+    "enable_auto_white_balance": 0.0,
+    "white_balance": 4600.0,
+    "brightness": 0.0,
+    "gamma": 300.0
+  },
+  "after": {
+    "enable_auto_exposure": 0.0,
+    "exposure": 166.0,
+    "gain": 96.0,
+    "enable_auto_white_balance": 0.0,
+    "white_balance": 4600.0,
+    "brightness": 0.0,
+    "gamma": 300.0
+  },
+  "changed_timestamp_ns": 1789858816111546125
+}

@@ -1,0 +1,16 @@
+{
+  "change": "Marker bridge lower workspace bound -0.05 m to -0.07 m in fr3_link0",
+  "observed_z_m": [
+    -0.05444361,
+    -0.05482456,
+    -0.0544955,
+    -0.05470936
+  ],
+  "calibration_files_unchanged": true,
+  "source_installed_match": true,
+  "other_launches_workspace_unchanged": true,
+  "robot_motion_limits_unchanged": true,
+  "regression_tests_passed": 14,
+  "runtime_restarted": false,
+  "live_effect_requires_bridge_restart": true
+}

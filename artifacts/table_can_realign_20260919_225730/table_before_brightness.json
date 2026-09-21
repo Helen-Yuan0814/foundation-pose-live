@@ -1,0 +1,30 @@
+{
+  "camera_serial": "810512060304",
+  "frame_id": "camera_810512060304_color_optical_frame",
+  "k": [
+    922.9714965820312,
+    0.0,
+    628.706787109375,
+    0.0,
+    922.0006103515625,
+    369.2453918457031,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "distortion_model": "distortion.inverse_brown_conrady",
+  "d": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "color_controls": {},
+  "sequence": 3744,
+  "timestamp_ns": 1789858791850983130,
+  "frame_number": 3762,
+  "width": 1280,
+  "height": 720,
+  "encoding": "rgb8"
+}

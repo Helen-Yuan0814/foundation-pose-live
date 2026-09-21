@@ -1,0 +1,100 @@
+{
+  "created_at_utc": "2026-09-20T02:23:38.462561+00:00",
+  "calibration_id": "primary-manual-translation-20260920-022310",
+  "requested_correction_base_m": [
+    0.04,
+    0.0,
+    -0.04
+  ],
+  "correction_is_user_specified_not_fitted": true,
+  "correction_frame": "fr3_link0",
+  "pair_count": 622,
+  "first_pair_utc": "2026-09-20T02:19:50.793309+00:00",
+  "last_pair_utc": "2026-09-20T02:20:50.696203+00:00",
+  "max_pair_skew_s": 0.059959825,
+  "median_primary_before_base_m": [
+    0.32279717362231797,
+    -0.44113457757861674,
+    0.018393763265815155
+  ],
+  "median_primary_after_base_m": [
+    0.36279717362231795,
+    -0.44113457757861674,
+    -0.021606236734184846
+  ],
+  "median_table_base_m": [
+    0.3671129114884266,
+    -0.42197094207792474,
+    -0.014114121960179693
+  ],
+  "median_table_minus_primary_before_m": [
+    0.04416211512844204,
+    0.019214486476183623,
+    -0.03270685414246327
+  ],
+  "median_table_minus_primary_after_m": [
+    0.0041621151284420566,
+    0.019214486476183623,
+    0.00729314585753673
+  ],
+  "position_error_before_median_p95_m": [
+    0.058357129697367005,
+    0.06389321316644264
+  ],
+  "position_error_after_median_p95_m": [
+    0.02116470419939375,
+    0.030445609584653182
+  ],
+  "raw_stationary_spread_p95_m": {
+    "primary": 0.005337849691508056,
+    "table": 0.012375383065474897
+  },
+  "primary_translation_before_m": [
+    -0.5640661234954554,
+    -0.9670364820288649,
+    0.6693121916184376
+  ],
+  "primary_translation_after_m": [
+    -0.5240661234954553,
+    -0.9670364820288649,
+    0.6293121916184375
+  ],
+  "primary_rotation_unchanged": true,
+  "table_unchanged": true,
+  "independent_robot_frame_validation_completed": false,
+  "physical_camera_movement_confirmed": false,
+  "live_primary_currently_in_mask_recovery": true,
+  "runtime_applied": false,
+  "before_sha256": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": "6267b39baf6f5d74a036777f8b63ae638007f23d72d55ecfa40c9cf33581eb2f",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": "6267b39baf6f5d74a036777f8b63ae638007f23d72d55ecfa40c9cf33581eb2f",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048"
+  },
+  "saved_files_updated": true,
+  "runtime_note": "No bridge process was restarted or modified. Static publishers read YAML only at startup; user must restart bridge to load trial.",
+  "applied_sha256": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "7eb1b747b0e97b03408585edc44efbe560f63606e5867f444ae6aedd8320811e",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "7eb1b747b0e97b03408585edc44efbe560f63606e5867f444ae6aedd8320811e",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": "2c233ec3b9fc0d47d24a1c4d46b42154ad9545f72ff20afdf1484b8b2b2ab53e",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": "2c233ec3b9fc0d47d24a1c4d46b42154ad9545f72ff20afdf1484b8b2b2ab53e"
+  },
+  "verification": {
+    "calibration_dual_primary.yml": {
+      "requested_base_translation_exact_within_1e_14_m": true,
+      "rotation_and_frames_unchanged": true,
+      "source_installed_identical": true
+    },
+    "calibration_result.yml": {
+      "requested_base_translation_exact_within_1e_14_m": true,
+      "rotation_and_frames_unchanged": true,
+      "source_installed_identical": true
+    },
+    "all_table_files_unchanged": true,
+    "all_622_recorded_primary_poses_shift_by_requested_vector": true
+  }
+}

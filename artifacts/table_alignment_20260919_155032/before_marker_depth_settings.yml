@@ -1,0 +1,47 @@
+# Track the same uncapped Clarus marker in both camera views.
+# User measurements: length = 127 mm; circumference = 54 mm (diameter ~17.19 mm).
+cameras:
+  - name: primary
+    serial: "024122061301"
+    frame: camera_024122061301_color_optical_frame
+    width: 640
+    height: 480
+    fps: 30
+
+  - name: table
+    serial: "810512060304"
+    frame: camera_810512060304_color_optical_frame
+    width: 1280
+    height: 720
+    fps: 30
+    color_controls:
+      exposure: 125
+      gain: 64
+      white_balance: 4600
+
+rgb_stream:
+  enabled: true
+  camera: table
+  host: 127.0.0.1
+  port: 8765
+
+pose_output: output/poses_dual_camera_clarus_marker.jsonl
+mask_dir: output/masks_dual_camera_clarus_marker
+
+validation:
+  min_depth_m: 0.15
+  max_depth_m: 2.0
+  max_translation_jump_m: 0.15
+  max_rotation_jump_deg: 60.0
+  max_rotation_orthogonality_error: 0.05
+
+transport:
+  udp:
+    enabled: false
+    host: 127.0.0.1
+    port: 5005
+
+objects:
+  - id: clarus_marker_1
+    category: marker
+    mesh: ../models/clarus_marker/clarus_marker_uncapped.obj

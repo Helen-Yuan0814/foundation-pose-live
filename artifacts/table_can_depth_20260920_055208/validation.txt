@@ -1,0 +1,6 @@
+18 focused configuration/depth/registration tests passed.
+Real table camera reports 1280x720@30 depth and RGB profiles.
+Primary is unchanged at 640x480@30; table config uses 1280x720@30.
+Can validation preserves native depth up to 1280 wide; support thresholds unchanged.
+Both cameras retain automatic color controls. Saved camera transforms unchanged.
+Running workers still require restart to load the new configuration.

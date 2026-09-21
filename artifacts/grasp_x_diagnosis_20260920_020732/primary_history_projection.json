@@ -1,0 +1,23 @@
+{
+  "observation_count": 316,
+  "uses_identical_recent_primary_camera_observations": true,
+  "old_calibration_source": "fr3_primary_recalib_20260906.calib",
+  "current_calibration_source": "fr3_primary_recalib_20260919.calib",
+  "old_transform_pen_base_m": [
+    0.3323292044499865,
+    -0.296916467114939,
+    0.03061801382809548
+  ],
+  "current_transform_pen_base_m": [
+    0.3214827366246759,
+    -0.4416945702156732,
+    0.01852969255158332
+  ],
+  "current_minus_old_pen_base_m": [
+    -0.01082989436773596,
+    -0.14477806337361943,
+    -0.012087403032978228
+  ],
+  "current_primary_matches_application_hash": true,
+  "not_an_absolute_accuracy_check": true
+}

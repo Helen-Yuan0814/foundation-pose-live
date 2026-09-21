@@ -1,0 +1,90 @@
+{
+  "created_utc": "2026-09-12T23:03:32.575475+00:00",
+  "reference_file": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml",
+  "table_file": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml",
+  "reference_sha256": "9a56334b0dc02850c48e4fb3133d465506b6246dc4721c53b7efb7cf2da26e42",
+  "previous_table_sha256": "76aa16fc74a87f6e64004f61921dba7c03479dd92fa5551a754965673a7e65a6",
+  "source_file": "FoundationPose/output/poses_dual_camera_meat_can_calibration.jsonl",
+  "start_timestamp_ns": 1789254182486133653,
+  "record_count": 934,
+  "pair_count": 467,
+  "placements": [
+    {
+      "primary": [
+        0.2832884192466736,
+        0.31251761317253113,
+        1.1964088678359985
+      ],
+      "table": [
+        -0.458048552274704,
+        -0.19493691623210907,
+        1.3148845434188843
+      ],
+      "p95_jitter_m": [
+        0.0014695337642375975,
+        0.008860460711157233
+      ],
+      "samples": 467,
+      "start_timestamp_ns": 1789254182532657213,
+      "end_timestamp_ns": 1789254212528420202
+    }
+  ],
+  "max_pair_skew_s": 0.039112172,
+  "method": "single_pose_full_se3_alignment",
+  "training_pairs": 311,
+  "validation_pairs": 156,
+  "window_start_timestamp_ns": 1789254182532657213,
+  "window_end_timestamp_ns": 1789254212528420202,
+  "independent_robot_frame_validation_completed": false,
+  "multi_position_validation_completed": false,
+  "transform_equation": "T_base_table = T_base_primary @ T_primary_object @ inverse(T_table_object)",
+  "before_training_position_median_m": 0.11531676808322691,
+  "before_training_position_p95_m": 0.1164684981492706,
+  "before_training_rotation_median_deg": 8.022131145152679,
+  "before_training_rotation_p95_deg": 8.969868249115798,
+  "before_validation_position_median_m": 0.11533595335879832,
+  "before_validation_position_p95_m": 0.11653085574665592,
+  "before_validation_rotation_median_deg": 8.044544809246368,
+  "before_validation_rotation_p95_deg": 9.16152898459402,
+  "after_training_position_median_m": 0.002787367047195515,
+  "after_training_position_p95_m": 0.007102755474475669,
+  "after_training_rotation_median_deg": 0.7510937153653431,
+  "after_training_rotation_p95_deg": 1.425065224828594,
+  "after_validation_position_median_m": 0.0026390692440529384,
+  "after_validation_position_p95_m": 0.007452406201598807,
+  "after_validation_rotation_median_deg": 0.7216315798637158,
+  "after_validation_rotation_p95_deg": 1.4682979404155778,
+  "camera_rotation_change_deg": 8.03826972245513,
+  "camera_position_change_m": [
+    -0.2443413788323332,
+    0.09209802507843312,
+    -0.022632813985663747
+  ],
+  "T_base_table": [
+    [
+      -0.8543416204110656,
+      0.2848443684093895,
+      -0.434699990129805,
+      0.6793250448309982
+    ],
+    [
+      0.5188726857655556,
+      0.41998036202577277,
+      -0.7445721130146775,
+      0.9433326450143638
+    ],
+    [
+      -0.02952171403959504,
+      -0.8616728969267623,
+      -0.5066046654956975,
+      0.5076696701435042
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "accepted": true
+}

@@ -1,0 +1,507 @@
+[
+  {
+    "elapsed": 0.11561597899708431,
+    "valid": false,
+    "stability": 0.0
+  },
+  {
+    "elapsed": 0.2606306309971842,
+    "valid": false,
+    "stability": 0.0
+  },
+  {
+    "elapsed": 0.404506244994991,
+    "valid": false,
+    "stability": 0.25853323168493636
+  },
+  {
+    "elapsed": 0.549539781997737,
+    "valid": false,
+    "stability": 0.3282748125871881
+  },
+  {
+    "elapsed": 0.6995748059998732,
+    "valid": true,
+    "stability": 0.5541334681475987
+  },
+  {
+    "elapsed": 0.8449504489981337,
+    "valid": true,
+    "stability": 0.9689082511511155
+  },
+  {
+    "elapsed": 0.9947883829954662,
+    "valid": true,
+    "stability": 1.336982138492301
+  },
+  {
+    "elapsed": 1.1494820070001879,
+    "valid": true,
+    "stability": 1.082144284860837
+  },
+  {
+    "elapsed": 1.3046804549958324,
+    "valid": true,
+    "stability": 1.018989252241219
+  },
+  {
+    "elapsed": 1.47215299999516,
+    "valid": true,
+    "stability": 0.9417702774893164
+  },
+  {
+    "elapsed": 1.6394267509967904,
+    "valid": true,
+    "stability": 1.0475227063964974
+  },
+  {
+    "elapsed": 1.7907111539971083,
+    "valid": true,
+    "stability": 1.2447284512854138
+  },
+  {
+    "elapsed": 1.9397259350007516,
+    "valid": true,
+    "stability": 1.2836631480306009
+  },
+  {
+    "elapsed": 2.0894947330016294,
+    "valid": true,
+    "stability": 1.1279113010236073
+  },
+  {
+    "elapsed": 2.244753421997302,
+    "valid": true,
+    "stability": 1.2111771895037329
+  },
+  {
+    "elapsed": 2.389543496996339,
+    "valid": true,
+    "stability": 1.3161739993250365
+  },
+  {
+    "elapsed": 2.5394244259950938,
+    "valid": true,
+    "stability": 1.4776320451000293
+  },
+  {
+    "elapsed": 2.6844479169958504,
+    "valid": true,
+    "stability": 1.4825633664275086
+  },
+  {
+    "elapsed": 2.8295510969983297,
+    "valid": true,
+    "stability": 1.50084658735441
+  },
+  {
+    "elapsed": 2.969908105995273,
+    "valid": true,
+    "stability": 1.420609039844854
+  },
+  {
+    "elapsed": 3.1144481509982143,
+    "valid": true,
+    "stability": 1.4143480061087967
+  },
+  {
+    "elapsed": 3.2594648169979337,
+    "valid": true,
+    "stability": 1.26630626461517
+  },
+  {
+    "elapsed": 3.4044513029948575,
+    "valid": true,
+    "stability": 1.1052140535510933
+  },
+  {
+    "elapsed": 3.5443542579960194,
+    "valid": true,
+    "stability": 1.0330563245223736
+  },
+  {
+    "elapsed": 3.6893880579955294,
+    "valid": true,
+    "stability": 1.0328557757716936
+  },
+  {
+    "elapsed": 3.8343656489960267,
+    "valid": true,
+    "stability": 1.3851797796920375
+  },
+  {
+    "elapsed": 3.9794706059983582,
+    "valid": true,
+    "stability": 1.4440278783898717
+  },
+  {
+    "elapsed": 4.124778143996082,
+    "valid": true,
+    "stability": 1.2677562154031563
+  },
+  {
+    "elapsed": 4.269800704001682,
+    "valid": true,
+    "stability": 1.5183655603007704
+  },
+  {
+    "elapsed": 4.414377114000672,
+    "valid": true,
+    "stability": 2.03138969295457
+  },
+  {
+    "elapsed": 4.57448768899485,
+    "valid": true,
+    "stability": 2.2004130276224183
+  },
+  {
+    "elapsed": 4.724458519995096,
+    "valid": true,
+    "stability": 2.2538275055701362
+  },
+  {
+    "elapsed": 4.87440755499847,
+    "valid": true,
+    "stability": 2.0688973672299333
+  },
+  {
+    "elapsed": 5.019387268999708,
+    "valid": true,
+    "stability": 1.8518540232727698
+  },
+  {
+    "elapsed": 5.1696894409978995,
+    "valid": true,
+    "stability": 1.9066793662394863
+  },
+  {
+    "elapsed": 5.320532486999582,
+    "valid": true,
+    "stability": 1.761767634039527
+  },
+  {
+    "elapsed": 5.471148165001068,
+    "valid": true,
+    "stability": 1.7164710219416652
+  },
+  {
+    "elapsed": 5.615048866995494,
+    "valid": true,
+    "stability": 2.1020151193916323
+  },
+  {
+    "elapsed": 5.769911445997423,
+    "valid": true,
+    "stability": 2.0096717638975026
+  },
+  {
+    "elapsed": 5.91534680499899,
+    "valid": true,
+    "stability": 1.6145283029942439
+  },
+  {
+    "elapsed": 6.065613680999377,
+    "valid": true,
+    "stability": 1.4131257111271216
+  },
+  {
+    "elapsed": 6.210571540999808,
+    "valid": true,
+    "stability": 1.367053748827884
+  },
+  {
+    "elapsed": 6.360855756996898,
+    "valid": true,
+    "stability": 1.709372482564956
+  },
+  {
+    "elapsed": 6.504714460999821,
+    "valid": true,
+    "stability": 1.6956845843736328
+  },
+  {
+    "elapsed": 6.654529777995776,
+    "valid": true,
+    "stability": 1.320177859287935
+  },
+  {
+    "elapsed": 6.794484195001132,
+    "valid": true,
+    "stability": 1.2735261765780268
+  },
+  {
+    "elapsed": 6.939715346998128,
+    "valid": true,
+    "stability": 1.6567945019104493
+  },
+  {
+    "elapsed": 7.080142350001552,
+    "valid": true,
+    "stability": 1.6234731277908483
+  },
+  {
+    "elapsed": 7.224595319996297,
+    "valid": true,
+    "stability": 1.5903930898546488
+  },
+  {
+    "elapsed": 7.370008953999786,
+    "valid": true,
+    "stability": 1.3751140298698992
+  },
+  {
+    "elapsed": 7.509578674995282,
+    "valid": true,
+    "stability": 1.8110958696557589
+  },
+  {
+    "elapsed": 7.65952398799709,
+    "valid": true,
+    "stability": 2.625713689325372
+  },
+  {
+    "elapsed": 7.809647586997016,
+    "valid": true,
+    "stability": 2.4688600099381595
+  },
+  {
+    "elapsed": 7.954622197001299,
+    "valid": true,
+    "stability": 1.959998939696002
+  },
+  {
+    "elapsed": 8.09454765299597,
+    "valid": true,
+    "stability": 1.788064236021105
+  },
+  {
+    "elapsed": 8.239959705999354,
+    "valid": true,
+    "stability": 1.7128677233126215
+  },
+  {
+    "elapsed": 8.384705969001516,
+    "valid": true,
+    "stability": 1.3686442539012162
+  },
+  {
+    "elapsed": 8.530847172994982,
+    "valid": true,
+    "stability": 1.65646555521978
+  },
+  {
+    "elapsed": 8.674613953997323,
+    "valid": true,
+    "stability": 1.6858677071335577
+  },
+  {
+    "elapsed": 8.819457017998502,
+    "valid": true,
+    "stability": 1.4244460858602348
+  },
+  {
+    "elapsed": 8.96475729499798,
+    "valid": true,
+    "stability": 1.201892601475285
+  },
+  {
+    "elapsed": 9.109587521001231,
+    "valid": true,
+    "stability": 1.026140092719867
+  },
+  {
+    "elapsed": 9.259823125998082,
+    "valid": true,
+    "stability": 1.3614069061759086
+  },
+  {
+    "elapsed": 9.409577423997689,
+    "valid": true,
+    "stability": 2.0690285392585315
+  },
+  {
+    "elapsed": 9.564542299995082,
+    "valid": true,
+    "stability": 2.0853903942335785
+  },
+  {
+    "elapsed": 9.71428818199638,
+    "valid": true,
+    "stability": 1.6427005037229918
+  },
+  {
+    "elapsed": 9.874486082000658,
+    "valid": true,
+    "stability": 1.7304335927284291
+  },
+  {
+    "elapsed": 10.02557211399835,
+    "valid": true,
+    "stability": 1.96005356523543
+  },
+  {
+    "elapsed": 10.175450960996386,
+    "valid": true,
+    "stability": 1.5834746492283853
+  },
+  {
+    "elapsed": 10.325539517994912,
+    "valid": true,
+    "stability": 1.6995651557964773
+  },
+  {
+    "elapsed": 10.474305980998906,
+    "valid": true,
+    "stability": 1.4732929427863788
+  },
+  {
+    "elapsed": 10.62437883199891,
+    "valid": true,
+    "stability": 1.3167735541766603
+  },
+  {
+    "elapsed": 10.774468834999425,
+    "valid": true,
+    "stability": 1.6465916195628114
+  },
+  {
+    "elapsed": 10.925641089997953,
+    "valid": true,
+    "stability": 1.748974228833721
+  },
+  {
+    "elapsed": 11.07985473699955,
+    "valid": true,
+    "stability": 1.5900960257891077
+  },
+  {
+    "elapsed": 11.22956002799765,
+    "valid": true,
+    "stability": 1.4875013640171777
+  },
+  {
+    "elapsed": 11.389589040998544,
+    "valid": true,
+    "stability": 1.406990647193839
+  },
+  {
+    "elapsed": 11.549425008997787,
+    "valid": true,
+    "stability": 1.4550394048893676
+  },
+  {
+    "elapsed": 11.696057214001485,
+    "valid": true,
+    "stability": 1.6694532099668384
+  },
+  {
+    "elapsed": 11.849398057995131,
+    "valid": true,
+    "stability": 1.5923914635513012
+  },
+  {
+    "elapsed": 11.999488112996914,
+    "valid": true,
+    "stability": 1.6751720873221017
+  },
+  {
+    "elapsed": 12.14445817199885,
+    "valid": true,
+    "stability": 1.5067238138547978
+  },
+  {
+    "elapsed": 12.284512605998316,
+    "valid": true,
+    "stability": 1.3562172772101102
+  },
+  {
+    "elapsed": 12.429690040000423,
+    "valid": true,
+    "stability": 1.2351829157335246
+  },
+  {
+    "elapsed": 12.574504863994662,
+    "valid": true,
+    "stability": 1.151240450831387
+  },
+  {
+    "elapsed": 12.72434764799982,
+    "valid": true,
+    "stability": 1.0011993439622513
+  },
+  {
+    "elapsed": 12.8743572759995,
+    "valid": true,
+    "stability": 1.1099732307199388
+  },
+  {
+    "elapsed": 13.024622063996503,
+    "valid": true,
+    "stability": 0.9371446603169278
+  },
+  {
+    "elapsed": 13.16953332599951,
+    "valid": true,
+    "stability": 1.0241204504160035
+  },
+  {
+    "elapsed": 13.321660547000647,
+    "valid": true,
+    "stability": 1.3352579871311865
+  },
+  {
+    "elapsed": 13.469616012996994,
+    "valid": true,
+    "stability": 1.417480261804441
+  },
+  {
+    "elapsed": 13.61444506800035,
+    "valid": true,
+    "stability": 1.209916513311455
+  },
+  {
+    "elapsed": 13.764515240000037,
+    "valid": true,
+    "stability": 1.2173002096743486
+  },
+  {
+    "elapsed": 13.905631249996077,
+    "valid": true,
+    "stability": 1.2067698272708576
+  },
+  {
+    "elapsed": 14.049587167995924,
+    "valid": true,
+    "stability": 1.29945715260991
+  },
+  {
+    "elapsed": 14.204811563999101,
+    "valid": true,
+    "stability": 1.5535422362708533
+  },
+  {
+    "elapsed": 14.359707247996994,
+    "valid": true,
+    "stability": 1.9913702840802898
+  },
+  {
+    "elapsed": 14.509609627995815,
+    "valid": true,
+    "stability": 2.538056225983108
+  },
+  {
+    "elapsed": 14.649676208995515,
+    "valid": true,
+    "stability": 2.8764422392516384
+  },
+  {
+    "elapsed": 14.794597524996789,
+    "valid": false,
+    "stability": 3.0168209124143015
+  },
+  {
+    "elapsed": 14.939432259001478,
+    "valid": false,
+    "stability": 3.0488471746674346
+  }
+]

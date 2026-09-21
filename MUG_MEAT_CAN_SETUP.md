@@ -4,6 +4,15 @@ For the exact primary and table transforms checked against the running bridge,
 see [Current camera calibrations](CURRENT_CAMERA_CALIBRATIONS.md).
 
 Camera-side tracking and the ROS bridge now use `mug_1` and `meat_can_1`.
+Both cameras use automatic RGB exposure and white balance. Tracker startup
+explicitly restores automatic mode after a pen experiment. Fixed table-camera
+dimming is reserved for the pen configuration; the same startup commands apply.
+The dual-camera config uses primary 640x480 and table 1280x720, both at 30 FPS.
+The wider table profile addresses the can's edge-of-image placement; the can's
+depth validation uses native pixels up to 1280 wide instead of 320-wide
+subsampling. Depth-support rejection thresholds remain unchanged. Restart the
+tracker and select fresh masks to load the table profile. Changing stream
+resolution reads new camera intrinsics without changing the saved camera pose.
 The can model is YCB `010_potted_meat_can`, Google 16k, downloaded from the
 [official dataset](https://ycb-benchmarks.s3.amazonaws.com/index.html).
 The original bowl assets and calibration history have not been deleted.
@@ -199,8 +208,23 @@ The bridge already falls back per object when primary reports invalid, exceeds
 the stability-score limit, or becomes stale. The backup must itself be fresh,
 stable, and within the unchanged 30 mm / 20 degree handoff bounds. With an
 explicit LOST and a ready backup this can occur on the next eligible observation;
-silent camera failure still requires the configured timeout. If both views lose
-the object, the output remains invalid; old poses are not made fresh.
+silent camera failure still requires the configured timeout.
+
+As of 2026-09-20, if that ordinary handoff is blocked and no pose has been
+accepted for 1.0 s, the bridge can reacquire from fresh stationary observations:
+five distinct measurements spanning at least 0.5 s, clustered within 10 mm and
+10 degrees (full orientation for mug/can). This replaces the obsolete reference
+after a tracking gap. Primary remains preferred, with table eligible to recover
+when primary is unavailable. Both objects recover independently. If neither view
+supplies qualifying observations, output remains invalid; old poses are not made
+fresh. This policy requires a bridge restart; tracker workers can remain running.
+
+The reported mug timeout was reproduced from recorded observations: primary was
+occluded and table was blocked by roughly 35 mm / 26 degrees of difference from
+the last accepted reference. Offline replay with the updated policy recovered
+via table after 1.12 s. This verifies recovery logic, not physical calibration
+accuracy or live ROS delivery. See
+[the replay report](artifacts/mug_table_reacquisition_20260920/replay_report.json).
 
 Test with robot execution stopped: ensure both overlays fit, then cover primary's
 view of the can. Watch `/foundationpose/objects/meat_can_1/fusion_source` change to

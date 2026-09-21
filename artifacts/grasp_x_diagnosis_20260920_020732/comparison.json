@@ -1,0 +1,76 @@
+{
+  "pair_count": 314,
+  "max_skew_s": 0.054535437,
+  "pose_origin": "marker mesh midpoint",
+  "median_primary_base_m": [
+    0.3214827366246759,
+    -0.44168974641631176,
+    0.01852456164999583
+  ],
+  "median_table_base_m": [
+    0.3672022776833167,
+    -0.42199071415877487,
+    -0.014129512804300304
+  ],
+  "table_using_previous_calibration_base_m": [
+    0.5449946429283321,
+    -0.43320381125591045,
+    -0.08033439117130486
+  ],
+  "table_calibration_change_effect_xyz_m": [
+    -0.17794671130821066,
+    0.011273596747838566,
+    0.06617618947579296
+  ],
+  "current_table_minus_primary_xyz_m": [
+    0.04569142226339323,
+    0.019742125094690866,
+    -0.03244345191725273
+  ],
+  "current_distance_median_p95_m": [
+    0.05977488129818838,
+    0.06331700399500012
+  ],
+  "previous_table_distance_median_p95_m": [
+    0.2446475585247057,
+    0.2480674174015431
+  ],
+  "source_spread_p95_m": {
+    "primary": 0.002388729212874185,
+    "table": 0.01673658101631074
+  },
+  "files": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": {
+      "sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd"
+    },
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": {
+      "sha256": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8"
+    },
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": {
+      "sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd"
+    },
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": {
+      "sha256": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8"
+    }
+  },
+  "primary_nib_base_m": [
+    0.38477553042321294,
+    -0.44289332975759366,
+    0.02325104769949366
+  ],
+  "primary_axis_base": [
+    0.997087700619788,
+    -0.01871970809189169,
+    0.0738788440758763
+  ],
+  "table_nib_base_m": [
+    0.43045170459345844,
+    -0.42551118206447947,
+    -0.01215228767038505
+  ],
+  "table_axis_base": [
+    0.996642236553642,
+    -0.076217204394534,
+    0.021778910274534116
+  ]
+}

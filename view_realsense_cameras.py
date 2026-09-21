@@ -12,22 +12,30 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("serials", nargs="+", help="RealSense serial numbers")
     parser.add_argument("--width", type=int, default=640)
+    parser.add_argument(
+        "--widths", type=int, nargs="+",
+        help="Width for each camera, in serial order; overrides --width",
+    )
     parser.add_argument("--height", type=int, default=480)
     parser.add_argument("--fps", type=int, default=30)
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.widths is not None and len(args.widths) != len(args.serials):
+        parser.error("--widths requires one width for each camera serial")
+    return args
 
 
 def main():
     args = parse_args()
     pipelines = []
     try:
-        for serial in args.serials:
+        widths = args.widths if args.widths is not None else [args.width] * len(args.serials)
+        for serial, width in zip(args.serials, widths):
             pipeline = rs.pipeline()
             config = rs.config()
             config.enable_device(serial)
             config.enable_stream(
                 rs.stream.color,
-                args.width,
+                width,
                 args.height,
                 rs.format.bgr8,
                 args.fps,

@@ -14,6 +14,7 @@ setup(
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
         (os.path.join("share", package_name, "config"), glob("config/*.yml")),
+        (os.path.join("share", package_name, "config"), glob("config/*.xml")),
         (os.path.join("share", package_name, "config"), glob("config/*.rviz")),
         (os.path.join("share", package_name, "launch"), glob("launch/*.launch.py")),
     ],
@@ -31,6 +32,7 @@ setup(
             "collision_scene = foundationpose_robot_bridge.collision_scene:main",
             "static_calibration_publisher = foundationpose_robot_bridge.static_calibration_publisher:main",
             "stable_marker_tf = foundationpose_robot_bridge.stable_marker_tf:main",
+            "table_rgb_publisher = foundationpose_robot_bridge.table_rgb_publisher:main",
         ],
     },
 )

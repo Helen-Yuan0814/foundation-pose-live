@@ -1,0 +1,66 @@
+# Track two identical uncapped Clarus markers in both camera views.
+# Select the same physical pen as _1 and _2 in each camera and after recovery.
+# User measurements: length = 127 mm; circumference = 54 mm (diameter ~17.19 mm).
+cameras:
+  - name: primary
+    serial: "024122061301"
+    frame: camera_024122061301_color_optical_frame
+    # Retain the primary depth settings verified during table alignment.
+    width: 1280
+    height: 720
+    fps: 30
+    depth_laser_power: 360
+
+  - name: table
+    serial: "810512060304"
+    frame: camera_810512060304_color_optical_frame
+    width: 1280
+    height: 720
+    fps: 30
+    color_controls:
+      exposure: 166
+      gain: 96
+      white_balance: 4600
+
+rgb_stream:
+  enabled: true
+  camera: table
+  host: 127.0.0.1
+  port: 8765
+
+pose_output: output/poses_dual_camera_clarus_marker.jsonl
+mask_dir: output/masks_dual_camera_clarus_marker
+
+recovery:
+  auto_reselect_on_loss: true
+  lost_seconds: 2.0
+  rearm_seconds: 5.0
+  cooldown_seconds: 30.0
+
+validation:
+  min_depth_m: 0.15
+  max_depth_m: 2.0
+  max_translation_jump_m: 0.15
+  max_rotation_jump_deg: 60.0
+  max_rotation_orthogonality_error: 0.05
+
+transport:
+  udp:
+    enabled: false
+    host: 127.0.0.1
+    port: 5005
+
+objects:
+  - id: clarus_marker_1
+    category: marker
+    # Local +Z points toward the nib; roll around it is irrelevant.
+    rotation_symmetry: axial_z
+    # Keep the narrow pen's measured depth; 320-wide checks leave ~3 pixels across it.
+    depth_check_max_width: 1280
+    mesh: ../models/clarus_marker/clarus_marker_uncapped.obj
+
+  - id: clarus_marker_2
+    category: marker
+    rotation_symmetry: axial_z
+    depth_check_max_width: 1280
+    mesh: ../models/clarus_marker/clarus_marker_uncapped.obj

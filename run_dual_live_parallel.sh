@@ -31,6 +31,9 @@ bash "$SCRIPT_DIR/run_live.sh" \
   --camera_serial 024122061301 \
   --pose_output output/poses_primary.jsonl \
   --ready_file "$primary_ready" \
+  --recovery_state_file "$ready_dir/primary.json" \
+  --peer_recovery_state_file "$ready_dir/table.json" \
+  --recovery_lock_file "$ready_dir/reselection.lock" \
   --enable_udp \
   --track_refine_iter 2 &
 primary_pid=$!
@@ -53,6 +56,9 @@ bash "$SCRIPT_DIR/run_live.sh" \
   --config "$CONFIG_PATH" \
   --camera_serial 810512060304 \
   --pose_output output/poses_table.jsonl \
+  --recovery_state_file "$ready_dir/table.json" \
+  --peer_recovery_state_file "$ready_dir/primary.json" \
+  --recovery_lock_file "$ready_dir/reselection.lock" \
   --enable_udp \
   --track_refine_iter 2 &
 table_pid=$!

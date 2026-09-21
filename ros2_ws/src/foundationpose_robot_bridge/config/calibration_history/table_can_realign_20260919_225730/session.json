@@ -1,0 +1,73 @@
+{
+  "session_dir": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730",
+  "capture_config": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/capture.yml",
+  "start_timestamp_ns": 1789858650946048305,
+  "primary_fixed": true,
+  "robot_pose_output_enabled": false,
+  "status": "validating_frozen_two_placement_candidate",
+  "backups": {
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": {
+      "sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_source_calibration_dual_primary.yml"
+    },
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": {
+      "sha256": "6267b39baf6f5d74a036777f8b63ae638007f23d72d55ecfa40c9cf33581eb2f",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_source_calibration_result.yml"
+    },
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": {
+      "sha256": "71f6bde9e0aec94d435e32f078f9951debe0ff0fd7fccac8c3863d3d0b5fc027",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_source_calibration_dual_table.yml"
+    },
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": {
+      "sha256": "8546cc0c4b74c27acbf0387b0098de0f764e24443789a0d05aba96816e8ce726",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_source_calibration_result_table_camera.yml"
+    },
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": {
+      "sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_installed_calibration_dual_primary.yml"
+    },
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": {
+      "sha256": "6267b39baf6f5d74a036777f8b63ae638007f23d72d55ecfa40c9cf33581eb2f",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_installed_calibration_result.yml"
+    },
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": {
+      "sha256": "71f6bde9e0aec94d435e32f078f9951debe0ff0fd7fccac8c3863d3d0b5fc027",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_installed_calibration_dual_table.yml"
+    },
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": {
+      "sha256": "8546cc0c4b74c27acbf0387b0098de0f764e24443789a0d05aba96816e8ce726",
+      "backup": "/home/yuanlf/dev/foundation-pose-live/artifacts/table_can_realign_20260919_225730/before_installed_calibration_result_table_camera.yml"
+    }
+  },
+  "brightness_change": {
+    "camera_serial": "810512060304",
+    "before": {
+      "enable_auto_exposure": 0.0,
+      "exposure": 125.0,
+      "gain": 64.0,
+      "enable_auto_white_balance": 0.0,
+      "white_balance": 4600.0,
+      "brightness": 0.0,
+      "gamma": 300.0
+    },
+    "after": {
+      "enable_auto_exposure": 0.0,
+      "exposure": 166.0,
+      "gain": 96.0,
+      "enable_auto_white_balance": 0.0,
+      "white_balance": 4600.0,
+      "brightness": 0.0,
+      "gamma": 300.0
+    },
+    "changed_timestamp_ns": 1789858816111546125
+  },
+  "fit_start_timestamp_ns": 1789858821111546125,
+  "initial_fit_report": "artifacts/table_can_realign_20260919_225730/robust_report.json",
+  "calibration_applied": false,
+  "closer_placement_start_timestamp_ns": 1789859061611242385,
+  "closer_placement_duration_s": 60,
+  "closer_placement_dir": "artifacts/table_can_realign_20260919_225730/closer_placement",
+  "mask_reselection_requested_ns": 1789859028518015302,
+  "candidate": "artifacts/table_can_realign_20260919_225730/joint_fit/candidate.yml",
+  "candidate_sha256": "217af19b54d8fe844d5271363ddfffe3b4896cdb03f64b3e007ad534262dc44e"
+}

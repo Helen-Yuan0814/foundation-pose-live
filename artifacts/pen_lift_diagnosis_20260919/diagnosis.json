@@ -1,0 +1,30 @@
+{
+  "observation_timestamp_ns": 1789857108152649482,
+  "last_60_seconds": {
+    "primary": {
+      "samples": 1748,
+      "TRACKING": 2,
+      "insufficient_depth_support": 1587,
+      "object_occluded": 97,
+      "RECOVERING": 62
+    },
+    "table": {
+      "samples": 1282,
+      "TRACKING": 276,
+      "object_occluded": 561,
+      "RECOVERING": 445
+    }
+  },
+  "rgb_evidence": "table_rgb.png shows a dark scene with the pen on the table; no captured lift/occlusion sequence.",
+  "projection_caveat": "Nearest available accepted table pose predates saved RGB by 3.325 seconds; do not interpret their offset as a synchronized accuracy measurement.",
+  "software_finding": "Depth validation shrinks both cameras to width 320; the barrel is about 13 pixels across natively, or about 3 pixels after reduction.",
+  "change": "Both marker configs now preserve depth validation detail up to width 1280. Default for other objects remains 320. Support/occlusion/pose gates unchanged.",
+  "restart_required": "Restart Docker tracker command and select both pen masks to load updated code/config. The ROS bridge need not restart.",
+  "tests": {
+    "local_tests_passed": 21,
+    "docker_relevant_tests_passed": 13
+  },
+  "live_lift_test_completed": false,
+  "bridge_or_trackers_restarted_by_assistant": false,
+  "recovery_limitation": "The tracker refines from its previous pose; no global re-detection. Press 1 in each independent worker to reselect a mask after loss."
+}

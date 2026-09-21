@@ -1,0 +1,64 @@
+{
+  "note": "Read-only live comparison; no pose/validity/robot publishers are created.\n\nBoth receiver implementations start with the same simulated stale pre-transport\nreference. Incoming camera poses, validity, and TF are real live subscriptions.\nThis verifies recovery and message freshness, not physical calibration accuracy.\n",
+  "incoming": {
+    "table": 101,
+    "primary": 103
+  },
+  "receivers": {
+    "before": {
+      "outputs": 0,
+      "final_valid": false,
+      "source": "primary",
+      "first_output_sec": null,
+      "age_ms_p50_p95": null,
+      "latest_position": null,
+      "recent_warnings": [
+        "Rejected fused mug pose: translation jump 0.083 m, rotation jump 86.3 deg",
+        "Rejected fused mug pose: translation jump 0.082 m, rotation jump 85.9 deg",
+        "Rejected fused mug pose: translation jump 0.082 m, rotation jump 85.9 deg",
+        "Rejected fused mug pose: translation jump 0.082 m, rotation jump 85.3 deg"
+      ]
+    },
+    "patched": {
+      "outputs": 99,
+      "final_valid": true,
+      "source": "primary",
+      "first_output_sec": 0.7152178670003195,
+      "age_ms_p50_p95": [
+        32.49916,
+        38.831224
+      ],
+      "latest_position": [
+        0.3623326904952756,
+        -0.37792861016877943,
+        -0.02150373370245251
+      ],
+      "recent_warnings": [
+        "Rejected fused mug pose: translation jump 0.083 m, rotation jump 84.4 deg",
+        "Rejected fused mug pose: translation jump 0.083 m, rotation jump 85.9 deg",
+        "Rejected fused mug pose: translation jump 0.083 m, rotation jump 85.9 deg",
+        "Reacquired mug from primary after a gap in accepted poses; fresh stable measurements replace the old position/orientation reference"
+      ]
+    },
+    "patched_table_only": {
+      "outputs": 95,
+      "final_valid": false,
+      "source": "table",
+      "first_output_sec": 0.7005940019953414,
+      "age_ms_p50_p95": [
+        31.892688,
+        37.025672099999994
+      ],
+      "latest_position": [
+        0.3474647348264077,
+        -0.38705506890744124,
+        -0.013025760091909144
+      ],
+      "recent_warnings": [
+        "Blocked mug source switch primary -> table: handoff reference differs by 0.073 m and 90.4 deg",
+        "Blocked mug source switch primary -> table: handoff reference differs by 0.072 m and 90.7 deg",
+        "Reacquired mug from table after a gap in accepted poses; fresh stable measurements replace the old position/orientation reference"
+      ]
+    }
+  }
+}

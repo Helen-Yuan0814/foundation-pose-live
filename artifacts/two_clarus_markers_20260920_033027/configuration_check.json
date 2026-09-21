@@ -1,0 +1,36 @@
+{
+  "configurations": {
+    "clarus_marker.yml": {
+      "objects": [
+        "clarus_marker_1",
+        "clarus_marker_2"
+      ],
+      "cameras": [
+        "primary"
+      ],
+      "mesh": "/home/yuanlf/dev/foundation-pose-live/FoundationPose/models/clarus_marker/clarus_marker_uncapped.obj"
+    },
+    "dual_camera_clarus_marker.yml": {
+      "objects": [
+        "clarus_marker_1",
+        "clarus_marker_2"
+      ],
+      "cameras": [
+        "primary",
+        "table"
+      ],
+      "mesh": "/home/yuanlf/dev/foundation-pose-live/FoundationPose/models/clarus_marker/clarus_marker_uncapped.obj"
+    }
+  },
+  "distinct_tf_frames": true,
+  "tracker_and_registry_match": true,
+  "calibrations_unchanged": true,
+  "runtime_restarted": false,
+  "live_two_pen_tracking_validated": false,
+  "installed_registry_matches_source": true,
+  "targeted_tests": {
+    "ros_relay_receiver_and_handoff_passed": 13,
+    "tracker_validation_publication_and_recovery_passed": 23,
+    "total_passed": 36
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "note": "Offline replay using recorded capture times as arrival times and saved transforms; does not verify live ROS delivery or physical pose accuracy.",
+  "samples": 937,
+  "before": {
+    "reacquisition_enabled": false,
+    "output_count": 44,
+    "table_outputs_after_primary_loss": 0,
+    "table_recovery_delay_sec": null,
+    "final_valid": false,
+    "final_source": "primary",
+    "first_blocked_handoff": "Blocked mug_1 source switch primary -> table: handoff reference differs by 0.035 m and 30.2 deg",
+    "reacquisition_messages": []
+  },
+  "after": {
+    "reacquisition_enabled": true,
+    "output_count": 333,
+    "table_outputs_after_primary_loss": 288,
+    "table_recovery_delay_sec": 1.119861061,
+    "final_valid": true,
+    "final_source": "table",
+    "first_blocked_handoff": "Blocked mug_1 source switch primary -> table: handoff reference differs by 0.035 m and 30.2 deg",
+    "reacquisition_messages": [
+      "Reacquired mug_1 from table after a gap in accepted poses; fresh stable measurements replace the old position/orientation reference"
+    ]
+  }
+}

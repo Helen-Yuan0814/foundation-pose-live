@@ -1,0 +1,131 @@
+{
+  "duration_s": 40.006517342000734,
+  "sources": {
+    "primary": {
+      "fresh_poses": 499,
+      "hz": 12.487406729273804,
+      "max_gap_ms": 185.22742400091374,
+      "age_ms_p50_p95_max": [
+        29.27887,
+        35.4469726,
+        43.097462
+      ],
+      "duplicates": 0
+    },
+    "table": {
+      "fresh_poses": 431,
+      "hz": 10.768804092914568,
+      "max_gap_ms": 110.00649899870041,
+      "age_ms_p50_p95_max": [
+        31.047576,
+        37.420445,
+        41.605186
+      ],
+      "duplicates": 0
+    },
+    "base": {
+      "fresh_poses": 511,
+      "hz": 12.804940872585412,
+      "max_gap_ms": 133.7535909988219,
+      "age_ms_p50_p95_max": [
+        30.578504,
+        39.643097499999996,
+        164.117161
+      ],
+      "duplicates": 0
+    }
+  },
+  "fusion_source_messages": {
+    "primary": 435,
+    "table": 76
+  },
+  "validity_message_counts": {
+    "primary": {
+      "True": 500,
+      "False": 2
+    },
+    "table": {
+      "True": 431
+    },
+    "base": {
+      "True": 510,
+      "False": 4
+    }
+  },
+  "validity_changes_seconds": {
+    "primary": [
+      [
+        0.01720104500054731,
+        true
+      ],
+      [
+        19.73100555700148,
+        false
+      ],
+      [
+        19.82629020600143,
+        true
+      ],
+      [
+        23.855991914999322,
+        false
+      ],
+      [
+        23.96661862900146,
+        true
+      ]
+    ],
+    "table": [
+      [
+        0.017251780001970474,
+        true
+      ]
+    ],
+    "base": [
+      [
+        0.08699945099942852,
+        true
+      ],
+      [
+        0.911821436999162,
+        false
+      ],
+      [
+        0.9221456599989324,
+        true
+      ],
+      [
+        5.88704366499951,
+        false
+      ],
+      [
+        5.888253039000119,
+        true
+      ],
+      [
+        19.731163175998518,
+        false
+      ],
+      [
+        19.737033962999703,
+        true
+      ],
+      [
+        30.35696165799891,
+        false
+      ],
+      [
+        30.36211052499857,
+        true
+      ]
+    ]
+  },
+  "subscribers": {
+    "pose_base": [
+      "marker_handoff_verification"
+    ],
+    "valid": [
+      "marker_handoff_verification"
+    ]
+  }
+}

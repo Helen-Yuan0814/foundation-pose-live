@@ -1,0 +1,25 @@
+{
+  "topic": "/table_camera/color/image_raw",
+  "duration_s": 10.00400252599502,
+  "publisher_count": 1,
+  "image": {
+    "frames": 100,
+    "unique_stamps": 100,
+    "hz": 10.003085355689024,
+    "max_arrival_gap_s": 0.12878735401318409,
+    "max_age_s": 0.059977585,
+    "mean_age_s": 0.027150170270000017,
+    "errors": 0
+  },
+  "camera_info": {
+    "frames": 100,
+    "unique_stamps": 100,
+    "hz": 10.002984418692604,
+    "max_arrival_gap_s": 0.12878315200214274,
+    "max_age_s": 0.06028195,
+    "mean_age_s": 0.02755893533999999,
+    "errors": 0
+  },
+  "source": null,
+  "age_note": "Across computers, age assumes synchronized wall clocks; arrival gaps do not."
+}

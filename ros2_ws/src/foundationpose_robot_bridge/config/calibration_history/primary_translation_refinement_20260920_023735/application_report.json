@@ -1,0 +1,80 @@
+{
+  "created_at_utc": "2026-09-20T02:37:35.805860+00:00",
+  "calibration_id": "primary-manual-translation-refinement-20260920-023735",
+  "confirmed_request": "Additional +1.5 cm X forward and +1.5 mm Z up; robot-base coordinates.",
+  "incremental_correction_base_m": [
+    0.015,
+    0.0,
+    0.0015
+  ],
+  "correction_frame": "fr3_link0",
+  "correction_is_user_specified_not_fitted": true,
+  "table_unchanged": true,
+  "rotation_unchanged": true,
+  "runtime_applied": false,
+  "runtime_note": "Static publisher reads YAML only at startup; bridge not restarted.",
+  "independent_robot_frame_validation_completed": false,
+  "physical_camera_movement_confirmed": false,
+  "before_sha256": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "7eb1b747b0e97b03408585edc44efbe560f63606e5867f444ae6aedd8320811e",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": "2c233ec3b9fc0d47d24a1c4d46b42154ad9545f72ff20afdf1484b8b2b2ab53e",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "7eb1b747b0e97b03408585edc44efbe560f63606e5867f444ae6aedd8320811e",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": "2c233ec3b9fc0d47d24a1c4d46b42154ad9545f72ff20afdf1484b8b2b2ab53e",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048"
+  },
+  "primary_translation_before_m": [
+    -0.5240661234954553,
+    -0.9670364820288649,
+    0.6293121916184375
+  ],
+  "primary_translation_after_m": [
+    -0.5090661234954553,
+    -0.9670364820288649,
+    0.6308121916184375
+  ],
+  "total_correction_from_saved_handeye_m": [
+    0.055,
+    0.0,
+    -0.0385
+  ],
+  "previous_calibration_id": "primary-manual-translation-20260920-022310",
+  "offline_comparison": {
+    "observations": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/primary_translation_trial_20260920_022310/recent_paired_observations.json",
+    "pair_count": 622,
+    "fresh_post_update_validation": false,
+    "remaining_table_minus_primary_median_m": [
+      -0.010837884871558012,
+      0.019214486476183623,
+      0.005793145857536819
+    ],
+    "prior_trial_disagreement_median_p95_m": [
+      0.02116470419939375,
+      0.030445609584653175
+    ],
+    "new_disagreement_median_p95_m": [
+      0.0228787957706912,
+      0.030673463074074273
+    ],
+    "new_primary_median_base_m": [
+      0.377797173622318,
+      -0.44113457757861674,
+      -0.020106236734184935
+    ]
+  },
+  "applied_sha256": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "9e14b8c46c27b53be251cc070d3de14c0497b6bb42ac4a0f902635ed63a2e48e",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "9e14b8c46c27b53be251cc070d3de14c0497b6bb42ac4a0f902635ed63a2e48e",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": "c3ce7f5846b72140dbb423b2dcf3c26644573622c030033a59bc3caa8c05c757",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": "c3ce7f5846b72140dbb423b2dcf3c26644573622c030033a59bc3caa8c05c757"
+  },
+  "verification": {
+    "incremental_and_total_translation_correct": true,
+    "all_622_recorded_primary_poses_shift_by_confirmed_increment": true,
+    "primary_rotation_and_frame_names_unchanged": true,
+    "source_installed_identical": true,
+    "all_four_table_files_unchanged": true
+  }
+}

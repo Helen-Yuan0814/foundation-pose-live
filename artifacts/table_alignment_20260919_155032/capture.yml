@@ -1,0 +1,31 @@
+cameras:
+- name: primary
+  serial: '024122061301'
+  frame: camera_024122061301_color_optical_frame
+  width: 1280
+  height: 720
+  fps: 30
+  depth_laser_power: 360
+- name: table
+  serial: '810512060304'
+  frame: camera_810512060304_color_optical_frame
+  width: 640
+  height: 480
+  fps: 30
+pose_output: /home/yuanlf/dev/foundation-pose-live/artifacts/table_alignment_20260919_155032/poses_depth_fixed.jsonl
+mask_dir: /home/yuanlf/dev/foundation-pose-live/artifacts/table_alignment_20260919_155032/masks_depth_fixed
+validation:
+  min_depth_m: 0.15
+  max_depth_m: 2.0
+  max_translation_jump_m: 0.15
+  max_rotation_jump_deg: 60.0
+  max_rotation_orthogonality_error: 0.05
+transport:
+  udp:
+    enabled: false
+    host: 127.0.0.1
+    port: 5005
+objects:
+- id: meat_can_1
+  category: meat_can
+  mesh: /home/yuanlf/dev/foundation-pose-live/FoundationPose/models/ycb/meat_can/meat_can.obj

@@ -1,0 +1,30 @@
+{
+  "captured_at_ns": 1789858946788396350,
+  "start_timestamp_ns": 1789858821111546125,
+  "brightness_settings": {
+    "enable_auto_exposure": 0.0,
+    "exposure": 166.0,
+    "gain": 96.0,
+    "enable_auto_white_balance": 0.0,
+    "white_balance": 4600.0,
+    "brightness": 0.0,
+    "gamma": 300.0
+  },
+  "camera_statuses": {
+    "primary": {
+      "count": 900,
+      "span_s": 125.529487191,
+      "statuses": {
+        "TRACKING": 900
+      }
+    },
+    "table": {
+      "count": 899,
+      "span_s": 125.388777817,
+      "statuses": {
+        "TRACKING": 899
+      }
+    }
+  },
+  "all_calibrations_unchanged": true
+}

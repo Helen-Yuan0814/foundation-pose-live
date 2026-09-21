@@ -1,0 +1,27 @@
+{
+  "calibration_id": "table-primary-can-alignment-20260912",
+  "primary_unchanged": true,
+  "files": [
+    {
+      "path": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml",
+      "backup": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260912/before_calibration_dual_table.yml",
+      "sha256": "cb0b67fddcb7618447b1efb071a1133ff3643aa97772080582c8cddf6e5086d7"
+    },
+    {
+      "path": "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml",
+      "backup": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260912/before_installed_calibration_dual_table.yml",
+      "sha256": "cb0b67fddcb7618447b1efb071a1133ff3643aa97772080582c8cddf6e5086d7"
+    },
+    {
+      "path": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml",
+      "backup": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260912/before_calibration_result_table_camera.yml",
+      "sha256": "96a6c7ae28b2709dfde4630d205f9e66b20e2e4eeeb53832bfea7821edb7e59f"
+    },
+    {
+      "path": "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml",
+      "backup": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260912/before_installed_calibration_result_table_camera.yml",
+      "sha256": "96a6c7ae28b2709dfde4630d205f9e66b20e2e4eeeb53832bfea7821edb7e59f"
+    }
+  ],
+  "live_tf_publisher_was_running": false
+}

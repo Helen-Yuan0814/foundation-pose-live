@@ -1,0 +1,193 @@
+{
+  "method": "single_pose_full_se3_robust_alignment",
+  "pair_count": 433,
+  "max_pair_skew_s": 0.082808037,
+  "pairing_limit_s": 0.1,
+  "pairing_rationale": "Stationary target; sequential 1280x720 inference. Five-second median centers must stay within 5 mm.",
+  "window_start_timestamp_ns": 1789859061662272477,
+  "window_end_timestamp_ns": 1789859121543068378,
+  "stationarity_method": "five_second_median_centers",
+  "stationarity_limit_m": 0.005,
+  "validation_position_p95_limit_m": 0.02,
+  "validation_rotation_p95_limit_deg": 8.0,
+  "independent_robot_frame_validation_completed": false,
+  "multi_position_validation_completed": false,
+  "standard_fit_rejection": "primary object center is not stationary: p95 spread 19.6 mm",
+  "primary_block_center_max_shift_m": 0.007243793952758343,
+  "primary_raw_position_p95_m": 0.01958007864782573,
+  "primary_block_centers": [
+    [
+      0.09910142421722412,
+      0.339785635471344,
+      1.1725075244903564
+    ],
+    [
+      0.0996619164943695,
+      0.33995306491851807,
+      1.1766794919967651
+    ],
+    [
+      0.0990409106016159,
+      0.33941251039505005,
+      1.17330801486969
+    ],
+    [
+      0.09947824105620384,
+      0.33975669741630554,
+      1.1740202903747559
+    ],
+    [
+      0.09953652322292328,
+      0.3401763588190079,
+      1.180504858493805
+    ],
+    [
+      0.09931690990924835,
+      0.3398401141166687,
+      1.1766643524169922
+    ],
+    [
+      0.09908856451511383,
+      0.33955027163028717,
+      1.1749149560928345
+    ],
+    [
+      0.09914208576083183,
+      0.339685782790184,
+      1.1743074655532837
+    ],
+    [
+      0.0995938889682293,
+      0.34065359830856323,
+      1.176251769065857
+    ],
+    [
+      0.10050677880644798,
+      0.34118957817554474,
+      1.1835067868232727
+    ],
+    [
+      0.09988358989357948,
+      0.3407023549079895,
+      1.1793767213821411
+    ],
+    [
+      0.09942231699824333,
+      0.3403822183609009,
+      1.1809543371200562
+    ]
+  ],
+  "primary_stationarity_passed": false,
+  "table_block_center_max_shift_m": 0.0013195130745574787,
+  "table_raw_position_p95_m": 0.007057778914700746,
+  "table_block_centers": [
+    [
+      -0.3635459691286087,
+      -0.28121569752693176,
+      1.3525766730308533
+    ],
+    [
+      -0.3636723756790161,
+      -0.28109636902809143,
+      1.3524510860443115
+    ],
+    [
+      -0.3636193871498108,
+      -0.28081879019737244,
+      1.3531206846237183
+    ],
+    [
+      -0.36343151330947876,
+      -0.28067509829998016,
+      1.3507128357887268
+    ],
+    [
+      -0.3633093386888504,
+      -0.2810088247060776,
+      1.3522980213165283
+    ],
+    [
+      -0.36340901255607605,
+      -0.280922532081604,
+      1.3513386249542236
+    ],
+    [
+      -0.3634329289197922,
+      -0.28089550137519836,
+      1.3519349098205566
+    ],
+    [
+      -0.3636283725500107,
+      -0.2808444947004318,
+      1.35187828540802
+    ],
+    [
+      -0.3634730726480484,
+      -0.28105734288692474,
+      1.351947009563446
+    ],
+    [
+      -0.36355312168598175,
+      -0.2809886336326599,
+      1.3523302674293518
+    ],
+    [
+      -0.36332520842552185,
+      -0.2808331847190857,
+      1.3511596322059631
+    ],
+    [
+      -0.3636896163225174,
+      -0.2809862792491913,
+      1.352053165435791
+    ]
+  ],
+  "table_stationarity_passed": true,
+  "before_training_position_median_m": 0.1942257219706131,
+  "before_training_position_p95_m": 0.20487703462831627,
+  "before_training_rotation_median_deg": 9.30137631865935,
+  "before_training_rotation_p95_deg": 11.181874037669903,
+  "before_validation_position_median_m": 0.19063409291272937,
+  "before_validation_position_p95_m": 0.20365728380868905,
+  "before_validation_rotation_median_deg": 9.226095176883923,
+  "before_validation_rotation_p95_deg": 10.876441979034759,
+  "after_training_position_median_m": 0.00722500065593809,
+  "after_training_position_p95_m": 0.01993928889627045,
+  "after_training_rotation_median_deg": 1.3076465983137542,
+  "after_training_rotation_p95_deg": 2.6045037653790692,
+  "after_validation_position_median_m": 0.00883952368735623,
+  "after_validation_position_p95_m": 0.02243397247194785,
+  "after_validation_rotation_median_deg": 1.3816371785798927,
+  "after_validation_rotation_p95_deg": 2.745662659316785,
+  "training_pairs": 288,
+  "validation_pairs": 145,
+  "camera_rotation_change_deg": 9.209509412038198,
+  "camera_translation_change_m": 0.06735740258412921,
+  "T_base_table": [
+    [
+      -0.8877702617012981,
+      0.3773279047438738,
+      -0.2636050354989621,
+      0.4186550215284558
+    ],
+    [
+      0.4357513651984346,
+      0.5044881139035319,
+      -0.7453941847490895,
+      0.9060190278947908
+    ],
+    [
+      -0.14827241876529684,
+      -0.7766050445571786,
+      -0.61229069452494,
+      0.5347681617588826
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "accepted": false
+}

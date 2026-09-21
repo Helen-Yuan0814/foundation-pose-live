@@ -1,0 +1,34 @@
+{
+  "primary": {
+    "file_age_sec": 0.005948305130004883,
+    "objects": {
+      "mug_1": {
+        "TRACKING": 218
+      },
+      "meat_can_1": {
+        "TRACKING": 215,
+        "object_occluded": 1,
+        "confirming_recovery": 2
+      }
+    }
+  },
+  "table": {
+    "file_age_sec": 1.0650291442871094,
+    "objects": {
+      "mug_1": {
+        "TRACKING": 239,
+        "object_occluded": 8,
+        "confirming_recovery": 2,
+        "manual_mask_recovery": 1
+      },
+      "meat_can_1": {
+        "insufficient_depth_support": 186,
+        "confirming_recovery": 2,
+        "TRACKING": 4,
+        "object_occluded": 25,
+        "depth_model_mismatch": 32,
+        "manual_mask_recovery": 1
+      }
+    }
+  }
+}

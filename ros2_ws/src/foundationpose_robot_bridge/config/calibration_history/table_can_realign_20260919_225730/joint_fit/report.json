@@ -1,0 +1,82 @@
+{
+  "method": "two_stationary_placement_full_se3_robust_alignment",
+  "created_utc": "2026-09-19T23:06:52.776708+00:00",
+  "position_p95_limit_m": 0.03,
+  "rotation_p95_limit_deg": 8.0,
+  "stationary_block_center_limit_m": 0.01,
+  "acceptance_basis": "User previously accepted 3-6 cm disagreement; use 3 cm raw held-out p95.",
+  "strict_20mm_single_placement_checks_passed": false,
+  "primary_fixed": true,
+  "reference_sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+  "previous_table_sha256": "71f6bde9e0aec94d435e32f078f9951debe0ff0fd7fccac8c3863d3d0b5fc027",
+  "pairing_limit_s": 0.1,
+  "pairing_basis": "Sequential inference; stationary targets only.",
+  "independent_robot_frame_validation_completed": false,
+  "broad_workspace_validation_completed": false,
+  "placements": [
+    {
+      "source": "artifacts/table_can_realign_20260919_225730/capture_window.jsonl",
+      "pair_count": 428,
+      "training_pairs": 285,
+      "validation_pairs": 143,
+      "max_pair_skew_s": 0.081282197,
+      "primary_block_center_max_shift_m": 0.005834882813346473,
+      "table_block_center_max_shift_m": 0.000818021709220314,
+      "before_position_median_m": 0.17332900316318045,
+      "before_position_p95_m": 0.184378388715824,
+      "before_rotation_median_deg": 9.84714662464012,
+      "before_rotation_p95_deg": 12.05929630610058,
+      "after_position_median_m": 0.00845362742634167,
+      "after_position_p95_m": 0.02161463083060827,
+      "after_rotation_median_deg": 1.7060705763499713,
+      "after_rotation_p95_deg": 3.471505902776555
+    },
+    {
+      "source": "artifacts/table_can_realign_20260919_225730/closer_placement/capture_window.jsonl",
+      "pair_count": 433,
+      "training_pairs": 288,
+      "validation_pairs": 145,
+      "max_pair_skew_s": 0.082808037,
+      "primary_block_center_max_shift_m": 0.007243793952758343,
+      "table_block_center_max_shift_m": 0.0013195130745574787,
+      "before_position_median_m": 0.19063409291272937,
+      "before_position_p95_m": 0.20365728380868905,
+      "before_rotation_median_deg": 9.226095176883923,
+      "before_rotation_p95_deg": 10.876441979034759,
+      "after_position_median_m": 0.009983852230136734,
+      "after_position_p95_m": 0.02226944830009876,
+      "after_rotation_median_deg": 1.6475325610169835,
+      "after_rotation_p95_deg": 2.917290228054901
+    }
+  ],
+  "between_placement_translation_difference_m": 0.008624246407088228,
+  "T_base_table": [
+    [
+      -0.8886324614134645,
+      0.3752858669003348,
+      -0.26361499696927465,
+      0.4206370221262128
+    ],
+    [
+      0.43245320212140337,
+      0.49429365226593747,
+      -0.754094167398571,
+      0.9107049463298142
+    ],
+    [
+      -0.15269766369264226,
+      -0.7841137056795164,
+      -0.6015389597260881,
+      0.5177206104057827
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_translation_change_m": 0.07736947377131825,
+  "camera_rotation_change_deg": 9.511047983696297,
+  "accepted": true
+}

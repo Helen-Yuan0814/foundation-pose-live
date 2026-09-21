@@ -1,0 +1,25 @@
+{
+  "topic": "/table_rgb_udp_check/image_raw",
+  "duration_s": 15.027951019001193,
+  "publisher_count": 1,
+  "image": {
+    "frames": 150,
+    "unique_stamps": 150,
+    "hz": 10.000181814039836,
+    "max_arrival_gap_s": 0.11156544199911878,
+    "max_age_s": 0.060880024,
+    "mean_age_s": 0.03340808819999999,
+    "errors": 0
+  },
+  "camera_info": {
+    "frames": 150,
+    "unique_stamps": 150,
+    "hz": 10.00007420659108,
+    "max_arrival_gap_s": 0.11154517099203076,
+    "max_age_s": 0.061406778,
+    "mean_age_s": 0.03384093218666668,
+    "errors": 0
+  },
+  "source": null,
+  "age_note": "Across computers, age assumes synchronized wall clocks; arrival gaps do not."
+}

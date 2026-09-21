@@ -4,6 +4,10 @@ import pyrealsense2 as rs
 import time
 import os
 
+
+class MaskSelectionCancelled(RuntimeError):
+    """The user dismissed a mask dialog without choosing a new object mask."""
+
 def select_camera_serial(requested_serial=None):
     devices = list(rs.context().query_devices())
     if not devices:
@@ -42,7 +46,7 @@ def select_camera_serial(requested_serial=None):
     return serial
 
 
-def create_mask_from_image(image_rgb, object_id="object", output_path=None):
+def create_mask_from_image(image_rgb, object_id="object", output_path=None, refresh_image=None):
     """Interactively select an object mask on an already captured RGB frame."""
     points = []
     window_name = f"Mask: {object_id}"
@@ -63,40 +67,56 @@ def create_mask_from_image(image_rgb, object_id="object", output_path=None):
         cv2.fillPoly(mask, [points_array], 255)
         return mask
 
-    cv2.putText(
-        image_display,
-        f"Select {object_id}: left click polygon, R reset, Enter finish, Esc cancel",
-        (10, 25),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.5,
-        (0, 255, 0),
-        1,
-        cv2.LINE_AA,
-    )
-    original_display = image_display.copy()
+    def reset_display():
+        nonlocal image_display, original_display
+        image_display = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2BGR)
+        refresh_help = ", F fresh image" if refresh_image is not None else ""
+        cv2.putText(image_display,
+                    f"{object_id}: click polygon, R reset{refresh_help}, Enter finish, Esc cancel",
+                    (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1, cv2.LINE_AA)
+        original_display = image_display.copy()
+
+    reset_display()
     cv2.namedWindow(window_name)
     cv2.setMouseCallback(window_name, select_points)
 
     print(
         f"Select mask for {object_id}: left click at least three polygon points, "
         "then press Enter. Press R to reset or Esc to cancel."
+        + (" Press F for a fresh image after returning the object to view." if refresh_image else ""),
+        flush=True,
     )
 
     try:
         while True:
             cv2.imshow(window_name, image_display)
             key = cv2.waitKey(20) & 0xFF
-            if key in (ord("r"), ord("R")):
+            try:
+                visible = cv2.getWindowProperty(window_name, cv2.WND_PROP_VISIBLE)
+            except cv2.error:
+                visible = -1
+            if key == 27 or visible < 1:
+                raise MaskSelectionCancelled(f"Mask selection cancelled for {object_id}")
+            if key in (ord("f"), ord("F")) and refresh_image is not None:
+                try:
+                    image_rgb = refresh_image()
+                except RuntimeError as error:
+                    print(f"Could not refresh {object_id}: {error}. Press F to retry.", flush=True)
+                    continue
+                points.clear()
+                reset_display()
+            elif key in (ord("r"), ord("R")):
                 points.clear()
                 image_display[:] = original_display
             elif key in (10, 13):
                 if len(points) >= 3:
                     break
                 print(f"{object_id}: select at least three points before pressing Enter")
-            elif key == 27:
-                raise RuntimeError(f"Mask selection cancelled for {object_id}")
     finally:
-        cv2.destroyWindow(window_name)
+        try:
+            cv2.destroyWindow(window_name)
+        except cv2.error:
+            pass  # Closing with the window manager may already destroy it.
 
     mask = generate_mask(image_rgb, points)
     if output_path:

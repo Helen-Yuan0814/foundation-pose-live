@@ -1,0 +1,14 @@
+{
+  "applied_utc": "2026-09-19T23:08:02.715148+00:00",
+  "primary_unchanged": true,
+  "ros_bridge_started": false,
+  "live_tf_restarted": false,
+  "original_frozen_candidate_sha256": "217af19b54d8fe844d5271363ddfffe3b4896cdb03f64b3e007ad534262dc44e",
+  "applied_sha256": {
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048",
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "/home/yuanlf/dev/foundation-pose-live/ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048"
+  },
+  "history": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_realign_20260919_225730"
+}

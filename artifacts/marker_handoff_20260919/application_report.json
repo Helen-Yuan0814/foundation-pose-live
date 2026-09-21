@@ -1,0 +1,43 @@
+{
+  "translation_handoff_limit_m": 0.06,
+  "directed_axis_handoff_limit_deg": 20.0,
+  "axial_roll_ignored": true,
+  "default_other_objects_handoff_limit_m": 0.03,
+  "camera_calibrations_changed": false,
+  "automatic_calibration_correction_applied": false,
+  "reason_no_calibration_change": "One local pen placement with primary jitter does not establish a global camera transform correction.",
+  "receiver_fix": "Accept measured handoff agreement before trying noisy motion extrapolation. Publish only measured fresh poses.",
+  "tests": "22 ROS bridge unit tests passed",
+  "installed_receiver_matches_source": true,
+  "relay_fix": "Publish true vision validity with each newly accepted pose; do not replay old poses or refresh true validity for rejected/stale packets.",
+  "runtime_notes": [
+    "Removed assistant duplicate when a terminal bridge was started during measurement.",
+    "Terminal bridge was later stopped with Ctrl+C; interrupted report retained.",
+    "Started one updated bridge after checking no other marker bridge was running."
+  ],
+  "final_verification": {
+    "duration_s": 40.006517342000734,
+    "base_pose": {
+      "fresh_poses": 511,
+      "hz": 12.804940872585412,
+      "max_gap_ms": 133.7535909988219,
+      "age_ms_p50_p95_max": [
+        30.578504,
+        39.643097499999996,
+        164.117161
+      ],
+      "duplicates": 0
+    },
+    "fusion_sources": {
+      "primary": 435,
+      "table": 76
+    },
+    "transient_invalid_intervals_ms": [
+      10.324222999770427,
+      1.2093740006093867,
+      5.870787001185818,
+      5.14886699966155
+    ],
+    "camera_tracker_restart_required": false
+  }
+}

@@ -111,7 +111,11 @@ class PoseRelay(Node):
             self.publish_valid(key, False)
 
     def publish_valid(self, key, valid):
-        if self.valid_state.get(key) == valid:
+        # Accepted fresh packets must refresh validity even when already true.
+        # This lets receivers recover from missed/conflicting invalidation and
+        # lets ordinary late subscribers see the live state. Timers never
+        # publish true or replay an old pose.
+        if not valid and self.valid_state.get(key) is False:
             return
         self.valid_state[key] = valid
         message = Bool()

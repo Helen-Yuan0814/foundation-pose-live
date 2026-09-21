@@ -1,0 +1,40 @@
+{
+  "checked_unix_sec": 1789883655.377573,
+  "note": "After operator centered and reselected can; same worker PIDs and 640x480 mask dimensions. New 1280x720 configuration has not yet been loaded.",
+  "sources": {
+    "primary": {
+      "file_age_sec": 0.013556241989135742,
+      "objects": {
+        "mug_1": {
+          "states": {
+            "TRACKING": 430
+          },
+          "hz": 14.306531053031224
+        },
+        "meat_can_1": {
+          "states": {
+            "TRACKING": 429
+          },
+          "hz": 14.306399606159259
+        }
+      }
+    },
+    "table": {
+      "file_age_sec": 0.00878143310546875,
+      "objects": {
+        "mug_1": {
+          "states": {
+            "TRACKING": 434
+          },
+          "hz": 14.451053081672391
+        },
+        "meat_can_1": {
+          "states": {
+            "TRACKING": 434
+          },
+          "hz": 14.451053081672391
+        }
+      }
+    }
+  }
+}

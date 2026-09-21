@@ -1,0 +1,40 @@
+{
+  "clarus_marker_1": {
+    "valid_true_after_pose_ms_p50_p95": [
+      0.1577635,
+      0.5981876
+    ],
+    "position_spread_about_median_p95_mm": 2.572912613575202,
+    "first_callback_sequence": [
+      "valid",
+      "base",
+      "valid",
+      "base",
+      "valid",
+      "base",
+      "valid",
+      "base",
+      "valid",
+      "base"
+    ]
+  },
+  "clarus_marker_2": {
+    "valid_true_after_pose_ms_p50_p95": [
+      0.1438555,
+      0.59479815
+    ],
+    "position_spread_about_median_p95_mm": 2.4858731767370603,
+    "first_callback_sequence": [
+      "valid",
+      "base",
+      "valid",
+      "base",
+      "valid",
+      "base",
+      "valid",
+      "base",
+      "valid",
+      "base"
+    ]
+  }
+}

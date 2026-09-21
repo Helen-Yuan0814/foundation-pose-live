@@ -1,0 +1,34 @@
+{
+  "camera_serial": "810512060304",
+  "resolution": [
+    1280,
+    720
+  ],
+  "color_controls": {
+    "exposure": 125,
+    "gain": 64,
+    "white_balance": 4600,
+    "enable_auto_exposure": false,
+    "enable_auto_white_balance": false
+  },
+  "ros_domain_id": 42,
+  "qos": "reliable, volatile, keep last 1",
+  "live_ros_check": {
+    "raw_images": 12,
+    "png_images": 12,
+    "camera_info_messages": 12,
+    "raw_hz": 6.126468069948834,
+    "png_matches_raw": true,
+    "clipped_white_fraction": 0.0
+  },
+  "tracking_status": {
+    "primary": "TRACKING",
+    "table": "TRACKING"
+  },
+  "unit_tests_passed": 11,
+  "limitations": [
+    "Frame rate depends on tracking load, PNG encoding, and network.",
+    "Verified locally; robot-side subscription was not tested.",
+    "Fixed settings verified under current lighting; no automatic writing-success classifier."
+  ]
+}

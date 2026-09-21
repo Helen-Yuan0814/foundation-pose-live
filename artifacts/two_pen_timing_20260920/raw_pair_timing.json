@@ -1,0 +1,10 @@
+{
+  "primary": {
+    "same_frame_paired_count": 1000,
+    "same_frame_pen_acquisition_stamp_skew_max_ms": 0.0
+  },
+  "table": {
+    "same_frame_paired_count": 999,
+    "same_frame_pen_acquisition_stamp_skew_max_ms": 0.0
+  }
+}

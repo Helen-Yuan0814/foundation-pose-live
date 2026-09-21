@@ -4,7 +4,7 @@ import os
 import re
 import socket
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import yaml
@@ -16,6 +16,8 @@ class ObjectSpec:
     object_id: str
     category: str
     mesh_path: str
+    rotation_symmetry: str = "none"
+    depth_check_max_width: int = 320
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,8 @@ class CameraSpec:
     width: int = 640
     height: int = 480
     fps: int = 30
+    color_controls: dict = field(default_factory=dict)
+    depth_laser_power: float | None = None
 
 
 def should_track_camera(is_preferred, preferred_healthy, stride_cycle):
@@ -83,7 +87,21 @@ def load_pose_source_config(config_path):
             raise FileNotFoundError(
                 f"Mesh for {object_id} was not found: {mesh_path}"
             )
-        specs.append(ObjectSpec(object_id, category, mesh_path))
+        # Preserve the legacy bowl behavior; other objects opt in explicitly.
+        rotation_symmetry = item.get(
+            "rotation_symmetry", "axial_z" if category == "bowl" else "none"
+        )
+        if rotation_symmetry not in ("none", "axial_z"):
+            raise ValueError(
+                f"Unsupported rotation_symmetry '{rotation_symmetry}' for {object_id}"
+            )
+        depth_check_max_width = item.get("depth_check_max_width", 320)
+        if (isinstance(depth_check_max_width, bool)
+                or not isinstance(depth_check_max_width, int)
+                or depth_check_max_width < 32):
+            raise ValueError(f"depth_check_max_width for {object_id} must be an integer >= 32")
+        specs.append(ObjectSpec(object_id, category, mesh_path, rotation_symmetry,
+                                depth_check_max_width))
 
     camera_items = config.get("cameras")
     if camera_items is None:
@@ -113,6 +131,18 @@ def load_pose_source_config(config_path):
         width = int(item.get("width", 640))
         height = int(item.get("height", 480))
         fps = int(item.get("fps", 30))
+        depth_laser_power = item.get("depth_laser_power")
+        if depth_laser_power is not None:
+            depth_laser_power = float(depth_laser_power)
+            if not math.isfinite(depth_laser_power) or depth_laser_power < 0:
+                raise ValueError("depth_laser_power must be finite and nonnegative")
+        color_controls = item.get("color_controls", {}) or {}
+        if color_controls:
+            if not isinstance(color_controls, dict) or set(color_controls) != {"exposure", "gain", "white_balance"}:
+                raise ValueError("color_controls requires exposure, gain, and white_balance")
+            color_controls = {k: float(v) for k, v in color_controls.items()}
+            if not all(math.isfinite(v) and v >= 0 for v in color_controls.values()):
+                raise ValueError("color_controls must contain finite, nonnegative values")
         if not name or not frame:
             raise ValueError(f"cameras[{index}] requires non-empty name and frame")
         if width <= 0 or height <= 0 or fps <= 0:
@@ -141,10 +171,24 @@ def load_pose_source_config(config_path):
                 width=width,
                 height=height,
                 fps=fps,
+                color_controls=color_controls,
+                depth_laser_power=depth_laser_power,
             )
         )
 
     validation = config.get("validation", {}) or {}
+    recovery = config.get("recovery", {})
+    if not isinstance(recovery, dict):
+        raise ValueError("recovery must be a mapping")
+    auto_reselect = recovery.get("auto_reselect_on_loss", False)
+    if not isinstance(auto_reselect, bool):
+        raise ValueError("recovery.auto_reselect_on_loss must be a boolean")
+    recovery_settings = {"auto_reselect_on_loss": auto_reselect}
+    for name, default in (("lost_seconds", 2.), ("rearm_seconds", 5.), ("cooldown_seconds", 30.)):
+        value = recovery.get(name, default)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+            raise ValueError(f"recovery.{name} must be a finite positive number")
+        recovery_settings[name] = float(value)
     udp = (config.get("transport", {}) or {}).get("udp", {}) or {}
 
     return {
@@ -155,6 +199,8 @@ def load_pose_source_config(config_path):
         "pose_output": config.get("pose_output", "output/poses.jsonl"),
         "mask_dir": config.get("mask_dir", "output/masks"),
         "objects": specs,
+        "rgb_stream": config.get("rgb_stream", {}) or {},
+        "recovery": recovery_settings,
         "validation": {
             "min_depth_m": float(validation.get("min_depth_m", 0.15)),
             "max_depth_m": float(validation.get("max_depth_m", 2.0)),
@@ -352,7 +398,7 @@ class PoseValidator:
 
             relative_rotation = self.last_accepted_pose[:3, :3].T @ rotation
             if self.rotation_symmetry == "axial_z":
-                # Yaw of a round bowl is unobservable, but tilt still matters.
+                # Ignore spin about local Z, retaining the directed axis tilt.
                 cosine = np.clip(relative_rotation[2, 2], -1.0, 1.0)
             else:
                 cosine = np.clip((np.trace(relative_rotation) - 1.0) / 2.0, -1.0, 1.0)

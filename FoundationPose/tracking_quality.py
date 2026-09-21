@@ -3,6 +3,17 @@
 import numpy as np
 
 
+class InsufficientRegistrationDepth(RuntimeError):
+    """Registration has no measured depth support; no pose was initialized."""
+
+
+def registration_depth_count(depth, mask):
+    depth, mask = np.asarray(depth), np.asarray(mask)
+    if depth.shape != mask.shape:
+        raise ValueError("Registration mask and depth dimensions differ")
+    return int(np.count_nonzero((mask > 0) & np.isfinite(depth) & (depth >= 0.1)))
+
+
 def depth_support(rendered, observed, tolerance_m=0.025):
     """Check measured depth against the model, without treating holes as matches.
 

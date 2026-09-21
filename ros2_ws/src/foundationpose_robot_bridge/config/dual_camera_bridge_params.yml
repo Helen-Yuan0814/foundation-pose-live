@@ -42,3 +42,13 @@ foundationpose_pose_receiver:
     # A source handoff is allowed only after the calibrated poses agree.
     source_switch_translation_m: 0.03
     source_switch_rotation_deg: 20.0
+
+    # After an output gap, the pre-occlusion pose can be obsolete (e.g. a poke).
+    # Let either eligible camera establish a new stationary reference instead
+    # of blocking fallback forever against the last accepted primary pose.
+    # This is reacquisition after loss, not a relaxed continuous handoff.
+    reacquire_after_sec: 1.0
+    reacquire_min_samples: 5
+    reacquire_min_span_sec: 0.5
+    reacquire_translation_m: 0.01
+    reacquire_rotation_deg: 10.0

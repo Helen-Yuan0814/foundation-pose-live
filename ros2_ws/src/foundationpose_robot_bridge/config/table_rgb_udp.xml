@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Image publisher only. Keep UDP datagrams below a 1500-byte Ethernet MTU
+     so a lost IP fragment cannot hold the receiver's reassembly buffer.
+     Full-resolution RGB is fragmented/reassembled by reliable DDS instead. -->
+<dds xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <profiles>
+    <transport_descriptors>
+      <transport_descriptor>
+        <transport_id>table_rgb_udp</transport_id>
+        <type>UDPv4</type>
+        <maxMessageSize>1400</maxMessageSize>
+        <sendBufferSize>4194304</sendBufferSize>
+        <receiveBufferSize>4194304</receiveBufferSize>
+      </transport_descriptor>
+    </transport_descriptors>
+    <participant profile_name="table_rgb_participant" is_default_profile="true">
+      <rtps>
+        <userTransports>
+          <transport_id>table_rgb_udp</transport_id>
+        </userTransports>
+        <useBuiltinTransports>false</useBuiltinTransports>
+      </rtps>
+    </participant>
+  </profiles>
+</dds>

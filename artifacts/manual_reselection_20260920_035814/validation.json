@@ -1,0 +1,11 @@
+{
+  "feature": "Per-camera clickable per-pen/all reselection controls and A/S/R shortcuts in single-camera workers",
+  "host_tests_passed": 28,
+  "docker_unittest_passed": 28,
+  "docker_gui_synthetic_render_and_callback_passed": true,
+  "preview": "controls_preview.png",
+  "calibration_hashes_unchanged": true,
+  "tracking_or_bridge_restarted": false,
+  "live_camera_reselection_validated": false,
+  "validation_notes": "Recovery flow tested with mocked estimators/cameras; synthetic Docker OpenCV display check uses no cameras."
+}

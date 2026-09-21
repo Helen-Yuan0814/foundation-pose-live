@@ -1,0 +1,58 @@
+{
+  "duration_s": 15.000181713003258,
+  "clock_note": "Cross-host age requires synchronized clocks.",
+  "coverage_note": "Three unique acquisition timestamps in 350 ms, sampled at 100 Hz after first three messages; not the robot validity/IK/motion checks.",
+  "sources": {
+    "primary": {
+      "fresh_poses": 188,
+      "hz": 12.524829625792972,
+      "age_ms_p50_p95_max": [
+        28.82472,
+        34.35956685000001,
+        39.222742
+      ],
+      "max_arrival_gap_ms": 155.25191299821017,
+      "duplicates_or_out_of_order": 0,
+      "three_samples_in_350ms_fraction": 1.0
+    },
+    "table": {
+      "fresh_poses": 161,
+      "hz": 10.72024095218905,
+      "age_ms_p50_p95_max": [
+        31.243012,
+        36.701085,
+        42.84824
+      ],
+      "max_arrival_gap_ms": 110.24891600027331,
+      "duplicates_or_out_of_order": 0,
+      "three_samples_in_350ms_fraction": 1.0
+    },
+    "base": {
+      "fresh_poses": 188,
+      "hz": 12.524936076076974,
+      "age_ms_p50_p95_max": [
+        29.860302,
+        35.50014335,
+        96.469499
+      ],
+      "max_arrival_gap_ms": 259.7030880024249,
+      "duplicates_or_out_of_order": 0,
+      "three_samples_in_350ms_fraction": 0.9790398918187965
+    }
+  },
+  "connection_check_utc": "2026-09-19T18:57:24Z",
+  "connections_after_probe_exit": {
+    "/foundationpose/objects/clarus_marker_1/pose_base": {
+      "publishers": [
+        "foundationpose_pose_receiver"
+      ],
+      "subscribers": []
+    },
+    "/foundationpose/objects/clarus_marker_1/valid": {
+      "publishers": [
+        "foundationpose_pose_receiver"
+      ],
+      "subscribers": []
+    }
+  }
+}

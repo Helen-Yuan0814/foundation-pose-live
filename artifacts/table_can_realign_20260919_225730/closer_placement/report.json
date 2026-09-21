@@ -1,0 +1,7 @@
+{
+  "pair_count": 433,
+  "max_pair_skew_s": 0.082808037,
+  "pairing_limit_s": 0.1,
+  "accepted": false,
+  "reason": "primary object center is not stationary: p95 spread 19.6 mm"
+}

@@ -1,0 +1,27 @@
+# Saved 2026-09-19 hand-eye result plus user's 2026-09-20 translation trial.
+# Add +0.04 m X and -0.04 m Z in fr3_link0; this is not a new hand-eye fit.
+# The saved result does not include sample count or fit residuals.
+calibrated: true
+parent_frame: fr3_link0
+child_frame: camera_color_optical_frame
+translation: [-0.5240661234954553, -0.9670364820288649, 0.6293121916184375]
+quaternion_xyzw: [-0.7591335842243334, 0.2931589154810671, -0.26726795820233856, 0.5160832201254315]
+
+method: easy_handeye2_eye_on_base_with_operator_translation
+calibration_source: fr3_primary_recalib_20260919.calib
+camera_serial: "024122061301"
+marker_dictionary: DICT_4X4_50
+marker_id: 0
+marker_size_m: 0.04
+tracking_marker_frame: marker_0_filtered
+robot_effector_frame: fr3_hand_tcp
+independent_validation_completed: false
+calibration_id: primary-manual-translation-20260920-022310
+calibration_status: operator_translation_trial
+translation_correction_frame: fr3_link0
+translation_correction_m: [0.04, 0.0, -0.04]
+translation_before_correction_m: [-0.5640661234954554, -0.9670364820288649, 0.6693121916184376]
+rotation_changed: false
+physical_camera_movement_confirmed: false
+live_tf_validation_completed: false
+calibration_report: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/primary_translation_trial_20260920_022310/application_report.json

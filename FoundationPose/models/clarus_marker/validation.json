@@ -1,0 +1,21 @@
+{
+  "mesh": "clarus_marker_uncapped.obj",
+  "trimesh_version": "4.6.13",
+  "triangles": 53376,
+  "vertices_with_uv_seams": 27158,
+  "extents_m": [
+    0.0176700184,
+    0.0176700184,
+    0.127
+  ],
+  "texture_size": [
+    1024,
+    2048
+  ],
+  "closed_connected_exterior": true,
+  "outward_winding": true,
+  "finite_unit_normals": true,
+  "texture_loaded": true,
+  "physical_accuracy_verified": false,
+  "live_tracking_tested": false
+}

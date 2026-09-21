@@ -1,24 +1,48 @@
-# Primary camera recalibrated 2026-09-06; enabled at user's request.
-# Unique child frame for simultaneous dual-camera operation.
-# Sample-fit residuals below are not independent accuracy validation.
+# Saved hand-eye result plus operator translation corrections.
+# Total in fr3_link0: +0.055 m X, +0.0302 m Y, -0.0158 m Z.
+# Latest increment: another +0.01 m base Z (2 cm higher in total), both cameras.
 calibrated: true
 parent_frame: fr3_link0
 child_frame: camera_024122061301_color_optical_frame
-translation: [-0.48814964724000054, -0.99227884183286, 0.6024746611773779]
-quaternion_xyzw: [-0.7441839259505636, 0.25745972017819463, -0.22464514412238643, 0.5739680618856804]
-
-method: easy_handeye2_eye_on_base
-algorithm: Tsai-Lenz
-calibration_source: fr3_primary_recalib_20260906.calib
-camera_serial: "024122061301"
+translation:
+- -0.5090661234954553
+- -0.9368364820288649
+- 0.6535121916184374
+quaternion_xyzw:
+- -0.7591335842243334
+- 0.2931589154810671
+- -0.26726795820233856
+- 0.5160832201254315
+method: easy_handeye2_eye_on_base_with_operator_translation
+calibration_source: fr3_primary_recalib_20260919.calib
+camera_serial: '024122061301'
 marker_dictionary: DICT_4X4_50
 marker_id: 0
 marker_size_m: 0.04
 tracking_marker_frame: marker_0_filtered
 robot_effector_frame: fr3_hand_tcp
-calibration_sample_count: 22
-sample_fit_translation_rms_m: 0.012310073211062617
-sample_fit_translation_max_m: 0.01905635928372242
-sample_fit_rotation_rms_deg: 1.8853601383951903
-sample_fit_rotation_max_deg: 5.127431396293487
 independent_validation_completed: false
+calibration_id: primary-manual-z-refinement-20260920-124255
+calibration_status: operator_translation_trial
+translation_correction_frame: fr3_link0
+translation_correction_m:
+- 0.055
+- 0.0302
+- -0.0158
+translation_before_correction_m:
+- -0.5640661234954554
+- -0.9670364820288649
+- 0.6693121916184376
+rotation_changed: false
+physical_camera_movement_confirmed: false
+live_tf_validation_completed: false
+calibration_report: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/both_cameras_z_refinement_20260920_124255/application_report.json
+previous_calibration_id: primary-manual-z-refinement-20260920-124100
+incremental_translation_correction_m:
+- 0.0
+- 0.0
+- 0.01
+translation_before_latest_correction_m:
+- -0.5090661234954553
+- -0.9368364820288649
+- 0.6435121916184374

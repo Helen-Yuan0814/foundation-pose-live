@@ -1,0 +1,14 @@
+{
+  "depth_valid_fraction": 0.7899652777777778,
+  "raw_valid_mask_pixels": 1819,
+  "mask_pixels": 2296,
+  "color_controls": {
+    "exposure": 125.0,
+    "gain": 64.0,
+    "white_balance": 4600.0,
+    "enable_auto_exposure": 0.0,
+    "enable_auto_white_balance": 0.0
+  },
+  "filtered_valid_mask_pixels": 2035,
+  "filtered_mask_depth_median_m": 1.349555253982544
+}

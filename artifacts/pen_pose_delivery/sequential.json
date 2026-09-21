@@ -1,0 +1,43 @@
+{
+  "duration_s": 15.000198109992198,
+  "clock_note": "Cross-host age requires synchronized clocks.",
+  "coverage_note": "Three unique acquisition timestamps in 350 ms, sampled at 100 Hz after first three messages; not the robot validity/IK/motion checks.",
+  "sources": {
+    "primary": {
+      "fresh_poses": 126,
+      "hz": 8.411601028840643,
+      "age_ms_p50_p95_max": [
+        21.212041999999997,
+        25.0172095,
+        141.074198
+      ],
+      "max_arrival_gap_ms": 139.39890499750618,
+      "duplicates_or_out_of_order": 0,
+      "three_samples_in_350ms_fraction": 0.7466124661246613
+    },
+    "table": {
+      "fresh_poses": 125,
+      "hz": 8.347528849742181,
+      "age_ms_p50_p95_max": [
+        25.913082,
+        29.7754308,
+        37.007082
+      ],
+      "max_arrival_gap_ms": 135.16752800205722,
+      "duplicates_or_out_of_order": 0,
+      "three_samples_in_350ms_fraction": 0.7146739130434783
+    },
+    "base": {
+      "fresh_poses": 126,
+      "hz": 8.410543694415555,
+      "age_ms_p50_p95_max": [
+        22.8635065,
+        26.678594,
+        140.724184
+      ],
+      "max_arrival_gap_ms": 139.80252599867526,
+      "duplicates_or_out_of_order": 0,
+      "three_samples_in_350ms_fraction": 0.7215447154471545
+    }
+  }
+}

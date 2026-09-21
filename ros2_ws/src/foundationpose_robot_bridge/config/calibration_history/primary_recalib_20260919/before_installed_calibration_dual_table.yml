@@ -1,0 +1,36 @@
+# Table camera realigned to the unchanged primary on 2026-09-12 using meat_can_1.
+# Full parent-from-child transform; translation in meters, quaternion XYZW.
+# Validated on later samples at one stationary can pose, not independent
+# robot-frame ground truth or multiple workspace positions.
+# Old hand-eye/manual offsets are archived; do not add them again.
+calibrated: true
+parent_frame: fr3_link0
+child_frame: camera_810512060304_color_optical_frame
+camera_serial: '810512060304'
+translation:
+- 0.6793250448309982
+- 0.9433326450143638
+- 0.5076696701435042
+quaternion_xyzw:
+- -0.24097856909840545
+- -0.8338055300746892
+- 0.48160061069562493
+- 0.12148464524273281
+method: single_pose_full_se3_alignment
+reference_camera_serial: '024122061301'
+reference_calibration_sha256: 9a56334b0dc02850c48e4fb3133d465506b6246dc4721c53b7efb7cf2da26e42
+calibration_object_id: meat_can_1
+calibration_report: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260912/report.json
+independent_validation_completed: false
+calibration_status: single_pose_alignment_temporally_validated
+multi_position_validation_completed: false
+calibration_placement_count: 1
+alignment_validation_position_p95_m: 0.007452406201598807
+alignment_validation_rotation_p95_deg: 1.4682979404155778
+calibration_id: table-primary-can-alignment-20260912
+calibration_created_utc: '2026-09-12T23:03:32.575475+00:00'
+alignment_training_sample_count: 311
+alignment_validation_sample_count: 156
+alignment_validation_position_median_m: 0.0026390692440529384
+alignment_validation_rotation_median_deg: 0.7216315798637158
+previous_calibration_backup: ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260912/before_calibration_dual_table.yml

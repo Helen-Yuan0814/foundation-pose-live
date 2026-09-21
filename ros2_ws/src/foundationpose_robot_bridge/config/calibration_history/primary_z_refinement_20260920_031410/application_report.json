@@ -1,0 +1,52 @@
+{
+  "created_at_utc": "2026-09-20T03:14:10.197796+00:00",
+  "calibration_id": "primary-manual-z-refinement-20260920-031410",
+  "user_request": "Additional 0.02 cm up on Z = +0.2 mm = +0.0002 m.",
+  "incremental_correction_base_m": [
+    0.0,
+    0.0,
+    0.0002
+  ],
+  "total_correction_from_saved_handeye_m": [
+    0.055,
+    0.03,
+    -0.0358
+  ],
+  "correction_frame": "fr3_link0",
+  "correction_is_user_specified_not_fitted": true,
+  "runtime_applied": false,
+  "runtime_note": "Bridge not restarted; static publishers read calibration at startup.",
+  "independent_robot_frame_validation_completed": false,
+  "before_sha256": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "3e5fe6702c5cb4a2398f405386358d280d41b512c4cb8b3f40b766cd2ce9aecb",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "3e5fe6702c5cb4a2398f405386358d280d41b512c4cb8b3f40b766cd2ce9aecb",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": "2d9ac9be2b5a3d5a8eeb6622abd509809feedf8ab52808051a37b07a47593b1f",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": "2d9ac9be2b5a3d5a8eeb6622abd509809feedf8ab52808051a37b07a47593b1f",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": "81320c9f6f18323f9ef4c42e8ab7a32ccf19ebcaf9e3a836e03f972d8b4d55b8",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "0e748e4e44e6e4903deece04e1ffef70ee1afb7861be8250fc47723696176048"
+  },
+  "applied_sha256": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "c7e092110eaf4e74f310486b3178e569a6eedf1e3497234b9a396de1a4846e65",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_primary.yml": "c7e092110eaf4e74f310486b3178e569a6eedf1e3497234b9a396de1a4846e65",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result.yml": "a138a8f1ffe39fd7fb724315209165eebf5702c3d1df4ab7bbb296cb81b4654c",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result.yml": "a138a8f1ffe39fd7fb724315209165eebf5702c3d1df4ab7bbb296cb81b4654c"
+  },
+  "primary_translation_before_m": [
+    -0.5090661234954553,
+    -0.9370364820288649,
+    0.6333121916184374
+  ],
+  "primary_translation_after_m": [
+    -0.5090661234954553,
+    -0.9370364820288649,
+    0.6335121916184374
+  ],
+  "verification": {
+    "incremental_and_total_translation_correct": true,
+    "primary_xy_rotation_frames_unchanged": true,
+    "table_unchanged": true,
+    "source_installed_identical": true
+  }
+}

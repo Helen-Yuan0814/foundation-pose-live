@@ -1,0 +1,185 @@
+{
+  "fr3_hand_tcp": {
+    "stamp": {
+      "sec": 1789870560,
+      "nanosec": 46493123
+    },
+    "position": [
+      0.28231294368037324,
+      -0.4393355578785913,
+      0.13025229539700853
+    ],
+    "quaternion": [
+      0.014081838556166192,
+      0.9987529881643398,
+      -0.0009649024768409145,
+      0.04788777943160926
+    ]
+  },
+  "fr3_hand": {
+    "stamp": {
+      "sec": 1789870560,
+      "nanosec": 46493123
+    },
+    "position": [
+      0.27242491020839843,
+      -0.43899680971539745,
+      0.23317786094677406
+    ],
+    "quaternion": [
+      0.014081838556166192,
+      0.9987529881643398,
+      -0.0009649024768409145,
+      0.04788777943160926
+    ]
+  },
+  "fr3_link8": {
+    "stamp": {
+      "sec": 1789870560,
+      "nanosec": 46493123
+    },
+    "position": [
+      0.27242491020839843,
+      -0.43899680971539745,
+      0.23317786094677406
+    ],
+    "quaternion": [
+      0.39521614401779004,
+      0.9173385574868359,
+      0.01743440615200791,
+      0.04461179146601379
+    ]
+  },
+  "fr3_leftfinger": {
+    "stamp": {
+      "sec": 1789870560,
+      "nanosec": 46493123
+    },
+    "position": [
+      0.279136604174234,
+      -0.3992705055581501,
+      0.17502271041634726
+    ],
+    "quaternion": [
+      0.014081838556166192,
+      0.9987529881643398,
+      -0.0009649024768409145,
+      0.04788777943160926
+    ]
+  },
+  "fr3_rightfinger": {
+    "stamp": {
+      "sec": 1789870560,
+      "nanosec": 46493123
+    },
+    "position": [
+      0.2768826776499774,
+      -0.47910576170108826,
+      0.17506892969564747
+    ],
+    "quaternion": [
+      0.9987529881643398,
+      -0.01408183855616622,
+      0.04788777943160925,
+      0.0009649024768408887
+    ]
+  },
+  "relevant_topics": [
+    [
+      "/FK3_01/dynamic_joint_states",
+      [
+        "control_msgs/msg/DynamicJointState"
+      ]
+    ],
+    [
+      "/FK3_01/franka/joint_states",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/FK3_01/franka_gripper/joint_states",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/current_pose",
+      [
+        "geometry_msgs/msg/PoseStamped"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/desired_end_effector_twist",
+      [
+        "geometry_msgs/msg/TwistStamped"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/desired_joint_states",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/external_joint_torques",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/external_wrench_in_base_frame",
+      [
+        "geometry_msgs/msg/WrenchStamped"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/external_wrench_in_stiffness_frame",
+      [
+        "geometry_msgs/msg/WrenchStamped"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/last_desired_pose",
+      [
+        "geometry_msgs/msg/PoseStamped"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/measured_joint_states",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/robot_state",
+      [
+        "franka_msgs/msg/FrankaRobotState"
+      ]
+    ],
+    [
+      "/FK3_01/franka_robot_state_broadcaster/transition_event",
+      [
+        "lifecycle_msgs/msg/TransitionEvent"
+      ]
+    ],
+    [
+      "/FK3_01/joint_states",
+      [
+        "sensor_msgs/msg/JointState"
+      ]
+    ],
+    [
+      "/tf",
+      [
+        "tf2_msgs/msg/TFMessage"
+      ]
+    ],
+    [
+      "/tf_static",
+      [
+        "tf2_msgs/msg/TFMessage"
+      ]
+    ]
+  ]
+}

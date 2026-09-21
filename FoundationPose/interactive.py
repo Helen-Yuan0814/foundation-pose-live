@@ -1,6 +1,8 @@
 import argparse
 import os
+import signal
 import time
+from dataclasses import replace
 
 import cv2
 import nvdiffrast.torch as dr
@@ -10,7 +12,7 @@ import trimesh
 import torch
 
 from estimater import FoundationPose, PoseRefinePredictor, ScorePredictor
-from mask import create_mask_from_image, select_camera_serial
+from mask import create_mask_from_image, select_camera_serial, MaskSelectionCancelled
 from pose_source import (
     CameraSpec,
     JsonlPosePublisher,
@@ -22,7 +24,11 @@ from pose_source import (
     should_track_camera,
 )
 from Utils import draw_posed_3d_box, draw_xyz_axis, nvdiffrast_render, set_logging_format, set_seed
-from tracking_quality import depth_support, validated_track
+from tracking_quality import (depth_support, validated_track,
+                              InsufficientRegistrationDepth, registration_depth_count)
+from table_rgb import RGBServer, RGBStream, CameraFramePump, apply_color_controls, read_color_controls
+from tracking_recovery import LossPromptState, RecoverySignals
+from reselection_controls import ReselectionControls
 
 
 def parse_args():
@@ -38,6 +44,9 @@ def parse_args():
     parser.add_argument("--est_refine_iter", type=int, default=4)
     parser.add_argument("--track_refine_iter", type=int, default=2)
     parser.add_argument("--ready_file", help="Create this launcher marker after fresh tracking is ready")
+    parser.add_argument("--recovery_state_file", help="Session-local tracker status for the other worker")
+    parser.add_argument("--peer_recovery_state_file", help="Other worker's session-local tracker status")
+    parser.add_argument("--recovery_lock_file", help="Shared session lock/cooldown for recovery dialogs")
     parser.add_argument(
         "--preferred_camera",
         help="Track this camera every cycle and use adaptive secondary scheduling",
@@ -154,9 +163,10 @@ def prepare_tracker(spec, mesh, scorer, refiner, glctx, validation_config):
         "validation_reason": None,
         "validator": PoseValidator(
             **validation_config,
-            rotation_symmetry="axial_z" if spec.category == "bowl" else "none",
+            rotation_symmetry=spec.rotation_symmetry,
         ),
         "recovery_count": 0,
+        "loss_prompt": LossPromptState(),
     }
 
 
@@ -258,17 +268,30 @@ def start_camera(spec):
         try:
             profile = pipeline.start(rs_config)
             started = True
+            if spec.depth_laser_power is not None:
+                sensor = profile.get_device().first_depth_sensor()
+                option = rs.option.laser_power
+                if not sensor.supports(option):
+                    raise ValueError(f"{spec.name} does not support depth_laser_power")
+                limits = sensor.get_option_range(option)
+                if not limits.min <= spec.depth_laser_power <= limits.max:
+                    raise ValueError(
+                        f"{spec.name} depth_laser_power must be between "
+                        f"{limits.min} and {limits.max}"
+                    )
+                sensor.set_option(option, spec.depth_laser_power)
+                print(f"{spec.name} depth laser power: {sensor.get_option(option)}", flush=True)
             frames = pipeline.wait_for_frames(5000)
             if not frames.get_depth_frame() or not frames.get_color_frame():
                 raise RuntimeError("initial synchronized RGB-D frame is incomplete")
             break
-        except RuntimeError as error:
+        except (RuntimeError, ValueError) as error:
             if started:
                 try:
                     pipeline.stop()
                 except RuntimeError:
                     pass
-            if not started or attempt == 1:
+            if isinstance(error, ValueError) or not started or attempt == 1:
                 raise
             print(
                 f"{spec.name} opened but sent no usable frame; resetting "
@@ -276,19 +299,22 @@ def start_camera(spec):
                 flush=True,
             )
             hardware_reset_camera(serial)
+    try:
+        color_sensor = apply_color_controls(profile, spec.color_controls)
+        for _ in range(12):
+            pipeline.wait_for_frames(5000)
+        color_mode = "fixed" if spec.color_controls else "automatic"
+        print(f"{spec.name} {color_mode} RGB controls: {read_color_controls(color_sensor)}", flush=True)
+    except Exception:
+        pipeline.stop()
+        raise
     print(
         f"Started {spec.name} at {spec.width}x{spec.height}@{spec.fps} FPS",
         flush=True,
     )
     return {
-        "spec": CameraSpec(
-            name=spec.name,
-            serial=serial,
-            frame=spec.frame,
-            width=spec.width,
-            height=spec.height,
-            fps=spec.fps,
-        ),
+        "spec": replace(spec, serial=serial),
+        "color_sensor": color_sensor,
         "pipeline": pipeline,
         "align": rs.align(rs.stream.color),
         "depth_scale": profile.get_device().first_depth_sensor().get_depth_scale(),
@@ -321,11 +347,6 @@ def initialize_camera_trackers(
     camera_mask_dir = os.path.join(mask_dir, camera["spec"].name)
     for spec in source_config["objects"]:
         mask_path = os.path.join(camera_mask_dir, f"{spec.object_id}.png")
-        mask = create_mask_from_image(
-            initial_frame["color"],
-            object_id=f'{camera["spec"].name}/{spec.object_id}',
-            output_path=mask_path,
-        ).astype(bool).astype(np.uint8)
         mesh = load_mesh(spec.mesh_path)
         tracker = prepare_tracker(
             spec,
@@ -335,30 +356,68 @@ def initialize_camera_trackers(
             glctx,
             source_config["validation"],
         )
-        initial_pose = tracker["estimator"].register(
-            K=camera["cam_K"],
-            rgb=initial_frame["color"],
-            depth=initial_frame["depth"],
-            ob_mask=mask,
-            iteration=refine_iterations,
+        initial_pose, initial_frame = register_selected_object(
+            camera, tracker, initial_frame, mask_path, refine_iterations
         )
-        valid, reason = tracker["validator"].validate(initial_pose)
-        if not valid:
-            raise RuntimeError(
-                f'Initial pose for {camera["spec"].name}/{spec.object_id} '
-                f"failed validation: {reason}"
-            )
         tracker["pose"] = initial_pose
         tracker["status"] = "TRACKING"
         camera["trackers"].append(tracker)
     return initial_frame
 
 
+def register_selected_object(camera, tracker, initial_frame, mask_path, refine_iterations):
+    """Reselect on a fresh RGB-D pair when initialization lacks valid depth."""
+    label = f'{camera["spec"].name}/{tracker["spec"].object_id}'
+
+    def refresh_image():
+        nonlocal initial_frame
+        initial_frame = capture_aligned_frame(
+            camera["pipeline"], camera["align"], camera["depth_scale"]
+        )
+        return initial_frame["color"]
+
+    while True:
+        mask = create_mask_from_image(
+            initial_frame["color"], object_id=label, output_path=mask_path,
+            refresh_image=refresh_image,
+        ).astype(bool).astype(np.uint8)
+        count = registration_depth_count(initial_frame["depth"], mask)
+        reason = f"Only {count} usable raw depth pixels inside the selected mask (need at least 4)"
+        if count >= 4:
+            try:
+                pose = tracker["estimator"].register(
+                    K=camera["cam_K"], rgb=initial_frame["color"],
+                    depth=initial_frame["depth"], ob_mask=mask,
+                    iteration=refine_iterations,
+                )
+                valid, reason = tracker["validator"].validate(pose)
+                if valid:
+                    return pose, initial_frame
+            except InsufficientRegistrationDepth as error:
+                reason = str(error)
+        depth = initial_frame["depth"]
+        depth_fraction = float(np.mean(np.isfinite(depth) & (depth >= 0.1)))
+        print(
+            f"Cannot initialize {label}: {reason}. "
+            f"Whole-frame depth coverage: {depth_fraction:.1%}. "
+            "Retrying mask selection on a fresh frame. Select the marker body, "
+            "keep it still, and ensure it has visible depth; change its angle "
+            "or move it closer if needed. If depth is missing across the whole "
+            "image, reset/reconnect the camera. Esc cancels.", flush=True,
+        )
+        initial_frame = capture_aligned_frame(
+            camera["pipeline"], camera["align"], camera["depth_scale"]
+        )
+
+
 def check_tracker_depth(camera, tracker, frame):
     """Render the centered mesh in its internal pose and check RGB-D support."""
     estimator = tracker["estimator"]
     height, width = frame["depth"].shape
-    small_width = min(320, width)
+    # Thin objects can lose most measured support when nearest-neighbor depth
+    # sampling shrinks their silhouette to a few pixels. Preserve detail using
+    # their configured resolution without changing visibility thresholds.
+    small_width = min(tracker["spec"].depth_check_max_width, width)
     small_height = int(round(height * small_width / width))
     K = camera["cam_K"].copy()
     K[0, :] *= small_width / width
@@ -368,8 +427,8 @@ def check_tracker_depth(camera, tracker, frame):
         ob_in_cams=estimator.pose_last.reshape(1, 4, 4),
         glctx=estimator.glctx, mesh_tensors=estimator.mesh_tensors, extra={},
     )
-    observed = cv2.resize(frame["depth"], (small_width, small_height),
-                          interpolation=cv2.INTER_NEAREST)
+    observed = frame["depth"] if small_width == width else cv2.resize(
+        frame["depth"], (small_width, small_height), interpolation=cv2.INTER_NEAREST)
     return depth_support(rendered[0].detach().cpu().numpy(), observed)
 
 
@@ -399,6 +458,8 @@ def track_camera(camera, frame, refine_iterations, publisher=None):
             # Publish this measurement immediately; a second object's inference
             # or recovery must not add latency to the first object's timestamp.
             publish_tracker_pose(publisher, tracker, frame, camera)
+    if camera.get("recovery_signals"):
+        camera["recovery_signals"].publish([camera])
 
 
 def camera_is_healthy(camera):
@@ -420,9 +481,101 @@ def publish_camera_lost(publisher, camera, reason):
         tracker["recovery_count"] = 0
         tracker["validation_reason"] = reason
         publish_tracker_pose(publisher, tracker, frame, camera)
+    if camera.get("recovery_signals"):
+        camera["recovery_signals"].publish([camera])
+
+
+def reselect_trackers(camera, cameras, mask_dir, refine_iterations, publisher, trackers=None):
+    """Pause only this process; registration frames never become live output."""
+    selected = list(camera["trackers"] if trackers is None else trackers)
+    for paused in cameras:
+        for tracker in paused["trackers"]:
+            tracker.setdefault("loss_prompt", LossPromptState()).prompted(time.monotonic())
+        publish_camera_lost(publisher, paused, "manual_mask_recovery")
+    for tracker in selected:
+        estimator, validator = tracker["estimator"], tracker["validator"]
+        previous_seed = estimator.pose_last.clone()
+        previous_accepted = validator.last_accepted_pose
+        previous_accepted = None if previous_accepted is None else previous_accepted.copy()
+        completed = False
+        try:
+            frame = capture_aligned_frame(camera["pipeline"], camera["align"], camera["depth_scale"])
+            # A deliberate new mask may be far from the pre-occlusion pose.
+            # Fresh registration establishes a new seed; normal tracking gates
+            # and three-frame confirmation apply to its subsequent frames.
+            validator.last_accepted_pose = None
+            mask_path = os.path.join(mask_dir, camera["spec"].name,
+                                     f'{tracker["spec"].object_id}.png')
+            register_selected_object(camera, tracker, frame, mask_path, refine_iterations)
+            completed = True
+        except MaskSelectionCancelled:
+            print(f'{camera["spec"].name}: reselection dismissed; local recovery continues. '
+                  'Use the numbered camera key to reopen.', flush=True)
+            break
+        except RuntimeError as error:
+            print(f'{camera["spec"].name}: reselection failed: {error}. '
+                  'Use the numbered camera key to retry.', flush=True)
+            break
+        finally:
+            if not completed:
+                estimator.pose_last = previous_seed
+                validator.last_accepted_pose = previous_accepted
+    for paused in cameras:
+        publish_camera_lost(publisher, paused, "awaiting_fresh_tracking")
+        for tracker in paused["trackers"]:
+            tracker["loss_prompt"].prompted(time.monotonic())
+
+
+def maybe_reselect_lost(camera, cameras, source_config, mask_dir, refine_iterations, publisher):
+    settings = source_config["recovery"]
+    if not settings["auto_reselect_on_loss"]:
+        return False
+    now = time.monotonic()
+    signals = camera.get("recovery_signals") or RecoverySignals()
+    lost = []
+    for tracker in camera["trackers"]:
+        state = tracker.setdefault("loss_prompt", LossPromptState())
+        state.observe(tracker["status"], now, settings.get("rearm_seconds", 5.))
+        if state.due(now, settings.get("lost_seconds", 2.), settings.get("cooldown_seconds", 30.)):
+            lost.append(tracker)
+    if not lost:
+        return False
+    with signals.prompt_slot(settings.get("cooldown_seconds", 30.)) as available:
+        if not available:
+            return False
+        print(f'{camera["spec"].name}: sustained tracking loss; opening mask reselection. '
+              'Keep the object still; F refreshes the image, Esc dismisses.', flush=True)
+        reselect_trackers(camera, cameras, mask_dir, refine_iterations, publisher, trackers=lost)
+        return True
+
+
+def maybe_reselect_requested(cameras, mask_dir, refine_iterations, publisher):
+    """Honor manual requests even for TRACKING objects and during cooldown."""
+    for camera in cameras:
+        controls = camera.get('reselection_controls')
+        if controls is None or not controls.pending:
+            continue
+        signals = camera.get('recovery_signals') or RecoverySignals()
+        # Skip the automatic cooldown, but never overlap another worker's dialog.
+        with signals.prompt_slot(0.) as available:
+            if not available:
+                continue  # Keep the request queued while tracking continues.
+            requested = controls.take()
+            selected = [tracker for tracker in camera['trackers']
+                        if tracker['spec'].object_id in requested]
+            print(f'{camera["spec"].name}: manual reselection of {", ".join(requested)}. '
+                  'Keep the pens still; F refreshes, Esc dismisses.', flush=True)
+            reselect_trackers(camera, cameras, mask_dir, refine_iterations,
+                              publisher, trackers=selected)
+            return True
+    return False
 
 
 def main():
+    # Background workers inherit SIGINT ignored from the launching shell.
+    # Restore graceful cleanup so the parallel launcher can release cameras.
+    signal.signal(signal.SIGINT, signal.default_int_handler)
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     args = parse_args()
     cpu_threads = int(os.environ.get("FOUNDATIONPOSE_CPU_THREADS", "1"))
     if cpu_threads < 1:
@@ -435,6 +588,10 @@ def main():
         raise ValueError("--secondary_track_stride must be at least 1")
     code_dir = os.path.dirname(os.path.realpath(__file__))
     source_config = load_pose_source_config(args.config)
+    recovery_paths = (args.recovery_state_file, args.peer_recovery_state_file, args.recovery_lock_file)
+    if any(recovery_paths) and not all(recovery_paths):
+        raise ValueError("Provide all three recovery state/peer/lock paths together")
+    recovery_signals = RecoverySignals(*recovery_paths)
     camera_specs = source_config["cameras"]
     if args.camera_serial:
         configured_match = next(
@@ -452,6 +609,8 @@ def main():
                     width=first.width,
                     height=first.height,
                     fps=first.fps,
+                    color_controls=first.color_controls,
+                    depth_laser_power=first.depth_laser_power,
                 )
             ]
         else:
@@ -483,6 +642,7 @@ def main():
     set_logging_format()
     set_seed(0)
     cameras = []
+    rgb_server = None
     try:
         # The inference networks and CUDA rasterizer are shared across all
         # camera/object trackers to avoid duplicating their GPU memory. Load
@@ -493,11 +653,28 @@ def main():
         glctx = dr.RasterizeCudaContext()
 
         initial_frames = {}
-        # Open and initialize each camera immediately. This avoids leaving the
-        # second pipeline idle while the first camera's masks are selected.
+        rgb_config = source_config["rgb_stream"]
+        rgb_camera = None
+        # Start the continuously drained RGB camera before any mask dialogs,
+        # so image consumers do not depend on interactive tracking setup.
+        if rgb_config.get("enabled", False):
+            rgb_spec = next((s for s in camera_specs if s.name == rgb_config.get("camera", "table")), None)
+            if rgb_spec is not None:
+                rgb_camera = start_camera(rgb_spec)
+                cameras.append(rgb_camera)  # Also clean it up if initialization fails.
+                intrinsics = rgb_camera["pipeline"].get_active_profile().get_stream(rs.stream.color).as_video_stream_profile().get_intrinsics()
+                stream = RGBStream({"camera_serial": rgb_camera["spec"].serial,
+                    "frame_id": rgb_spec.frame, "k": rgb_camera["cam_K"].reshape(-1).tolist(),
+                    "distortion_model": str(intrinsics.model), "d": list(intrinsics.coeffs),
+                    "color_controls": read_color_controls(rgb_camera["color_sensor"]) if rgb_camera["color_sensor"] else {}})
+                rgb_server = RGBServer(stream, rgb_config.get("host", "127.0.0.1"), rgb_config.get("port", 8765))
+                rgb_camera["pipeline"] = CameraFramePump(rgb_camera["pipeline"], stream)
         for spec in camera_specs:
-            camera = start_camera(spec)
-            cameras.append(camera)
+            if rgb_camera is not None and spec.name == rgb_camera["spec"].name:
+                camera = rgb_camera
+            else:
+                camera = start_camera(spec)
+                cameras.append(camera)
             initial_frames[camera["spec"].name] = initialize_camera_trackers(
                 camera,
                 source_config,
@@ -508,6 +685,14 @@ def main():
                 args.est_refine_iter,
             )
 
+        cameras.sort(key=lambda c: [s.name for s in camera_specs].index(c["spec"].name))
+        for camera in cameras:
+            camera["recovery_signals"] = recovery_signals
+            camera['reselection_controls'] = ReselectionControls(
+                [tracker['spec'].object_id for tracker in camera['trackers']],
+                keyboard=len(cameras) == 1,
+            )
+            camera['preview_color'] = initial_frames[camera['spec'].name]['color']
         jsonl_publisher = JsonlPosePublisher(pose_output, args.pose_stdout)
         udp_publisher = UdpPosePublisher(udp_host, udp_port) if udp_enabled else None
         with PosePublisherGroup([jsonl_publisher, udp_publisher]) as publisher:
@@ -518,6 +703,13 @@ def main():
                                       for i, camera in enumerate(cameras))
             print(f"Reselect masks: {recovery_keys}. "
                   "Keep objects stationary during mask selection.", flush=True)
+            print('Manual reselection: click the buttons below each camera view. '
+                  'In a single-camera worker: A=first pen, S=second pen, R=all. '
+                  'Works even when tracking reports TRACKING.', flush=True)
+            if source_config["recovery"]["auto_reselect_on_loss"]:
+                print(f"Automatic mask reselection after {source_config['recovery']['lost_seconds']:g}s "
+                      "of loss in that camera is enabled, even when the other camera tracks. "
+                      "F refreshes the selection image; Esc dismisses without stopping tracking.", flush=True)
             for camera in cameras:
                 # Mask selection can take minutes. Never publish those old
                 # registration frames as if they were current observations.
@@ -534,6 +726,8 @@ def main():
                 None,
             )
             while not stop_requested:
+                if maybe_reselect_requested(cameras, mask_dir, args.est_refine_iter, publisher):
+                    continue
                 preferred_healthy = (
                     camera_is_healthy(preferred_camera)
                     if preferred_camera is not None
@@ -559,35 +753,33 @@ def main():
                         publish_camera_lost(publisher, camera, "camera_frame_unavailable")
                         if camera is preferred_camera:
                             preferred_healthy = False
-                        continue
-                    track_camera(camera, frame, args.track_refine_iter, publisher=publisher)
+                    else:
+                        camera['preview_color'] = frame['color']
+                        track_camera(camera, frame, args.track_refine_iter, publisher=publisher)
                     if camera is preferred_camera:
                         # A failure immediately promotes secondary cameras in
                         # this same cycle; recovery restores preferred-camera
                         # priority on the following cycle.
                         preferred_healthy = camera_is_healthy(camera)
                     vis = draw_trackers(
-                        frame["color"], camera["cam_K"], camera["trackers"]
+                        camera['preview_color'], camera["cam_K"], camera["trackers"]
                     )
-                    cv2.imshow(
-                        f'FoundationPose {camera["spec"].name}', vis[..., ::-1]
-                    )
+                    controls = camera['reselection_controls']
+                    window = f'FoundationPose {camera["spec"].name}'
+                    cv2.imshow(window, controls.draw(vis)[..., ::-1])
+                    cv2.setMouseCallback(window, controls.on_mouse)
                     key = cv2.waitKey(1) & 0xFF
                     if ord("1") <= key < ord("1") + len(cameras):
                         selected = cameras[key - ord("1")]
-                        # Mask selection blocks this process, so invalidate all
-                        # its sources immediately rather than rely on timeout.
-                        for paused in cameras:
-                            publish_camera_lost(publisher, paused, "manual_mask_recovery")
-                        selected["trackers"].clear()
-                        initialize_camera_trackers(
-                            selected, source_config, mask_dir, scorer, refiner,
-                            glctx, args.est_refine_iter,
-                        )
-                        publish_camera_lost(publisher, selected, "awaiting_fresh_tracking")
-                        break
+                        selected['reselection_controls'].request()
+                    controls.handle_key(key)
                     if key in (10, 13, 27, ord("q"), ord("Q")):
                         stop_requested = True
+                        break
+                    if maybe_reselect_requested(cameras, mask_dir, args.est_refine_iter, publisher):
+                        break
+                    if maybe_reselect_lost(camera, cameras, source_config, mask_dir,
+                                           args.est_refine_iter, publisher):
                         break
                 tracking_cycle += 1
                 if args.ready_file and all(camera_is_healthy(c) for c in cameras):
@@ -599,6 +791,8 @@ def main():
     except KeyboardInterrupt:
         print("Stopping FoundationPose...", flush=True)
     finally:
+        if rgb_server:
+            rgb_server.close()
         for camera in reversed(cameras):
             try:
                 camera["pipeline"].stop()

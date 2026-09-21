@@ -13,6 +13,7 @@ import itertools
 from learning.training.predict_score import *
 from learning.training.predict_pose_refine import *
 import yaml
+from tracking_quality import InsufficientRegistrationDepth, registration_depth_count
 
 
 class FoundationPose:
@@ -181,12 +182,11 @@ class FoundationPose:
       cv2.imwrite(f'{self.debug_dir}/ob_mask.png', (ob_mask*255.0).clip(0,255))
 
     normal_map = None
-    valid = (depth>=0.1) & (ob_mask>0)
-    if valid.sum()<4:
-      logging.info(f'valid too small, return')
-      pose = np.eye(4)
-      pose[:3,3] = self.guess_translation(depth=depth, mask=ob_mask, K=K)
-      return pose
+    count = registration_depth_count(depth, ob_mask)
+    if count < 4:
+      raise InsufficientRegistrationDepth(
+        f"Only {count} usable depth pixels remain inside the mask after depth filtering (need at least 4)"
+      )
 
     if self.debug>=2:
       imageio.imwrite(f'{self.debug_dir}/color.png', rgb)

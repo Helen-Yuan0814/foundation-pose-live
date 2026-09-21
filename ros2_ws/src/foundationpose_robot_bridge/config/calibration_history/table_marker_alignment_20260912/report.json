@@ -1,0 +1,91 @@
+{
+  "created_utc": "2026-09-12T22:58:42.050643+00:00",
+  "reference_file": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml",
+  "table_file": "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml",
+  "reference_sha256": "9a56334b0dc02850c48e4fb3133d465506b6246dc4721c53b7efb7cf2da26e42",
+  "previous_table_sha256": "76aa16fc74a87f6e64004f61921dba7c03479dd92fa5551a754965673a7e65a6",
+  "source_file": "FoundationPose/output/poses_dual_camera_clarus_marker.jsonl",
+  "start_timestamp_ns": 1789253861910054901,
+  "record_count": 1799,
+  "pair_count": 899,
+  "placements": [
+    {
+      "primary": [
+        0.2426479458808899,
+        0.319336861371994,
+        1.162053108215332
+      ],
+      "table": [
+        -0.40114516019821167,
+        -0.22437140345573425,
+        1.3319218158721924
+      ],
+      "p95_jitter_m": [
+        0.003266966289444967,
+        0.007574033965255342
+      ],
+      "samples": 869,
+      "start_timestamp_ns": 1789253861945651790,
+      "end_timestamp_ns": 1789253921895998629
+    }
+  ],
+  "max_pair_skew_s": 0.043172013,
+  "method": "single_pose_center_axis_alignment_with_rotation_prior",
+  "unobservable_degree_of_freedom": "Rotation about the marker long axis",
+  "rotation_prior": "Minimum rotation from previous table camera calibration",
+  "training_pairs": 599,
+  "validation_pairs": 300,
+  "window_start_timestamp_ns": 1789253861945651790,
+  "window_end_timestamp_ns": 1789253921895998629,
+  "independent_robot_frame_validation_completed": false,
+  "multi_position_validation_completed": false,
+  "before_training_position_median_m": 0.11095941730807624,
+  "before_training_position_p95_m": 0.1118896298323809,
+  "before_training_axis_median_deg": 14.46505600840042,
+  "before_training_axis_p95_deg": 18.00576480122943,
+  "before_validation_position_median_m": 0.11101146634909986,
+  "before_validation_position_p95_m": 0.11200629633813573,
+  "before_validation_axis_median_deg": 14.55514818477106,
+  "before_validation_axis_p95_deg": 18.147579821645245,
+  "after_training_position_median_m": 0.003605442638224806,
+  "after_training_position_p95_m": 0.008771869871647206,
+  "after_training_axis_median_deg": 1.7479439344486003,
+  "after_training_axis_p95_deg": 4.341092570417183,
+  "after_validation_position_median_m": 0.0036024491930798687,
+  "after_validation_position_p95_m": 0.009979488549040006,
+  "after_validation_axis_median_deg": 1.6326666343206704,
+  "after_validation_axis_p95_deg": 4.122248142248251,
+  "camera_rotation_change_deg": 14.441458206303958,
+  "camera_position_change_m": [
+    -0.40869873330948736,
+    0.12174924246059093,
+    -0.05534032060909699
+  ],
+  "T_base_table": [
+    [
+      -0.8891475942368725,
+      0.34201305111747815,
+      -0.30404543826226926,
+      0.514967690353844
+    ],
+    [
+      0.4344526637776713,
+      0.42215854534424546,
+      -0.79563373830508,
+      0.9729838623965216
+    ],
+    [
+      -0.1437617424743723,
+      -0.8395291748701437,
+      -0.5239497360840907,
+      0.4749621635200709
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "accepted": true
+}

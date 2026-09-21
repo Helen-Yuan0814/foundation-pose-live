@@ -1,0 +1,18 @@
+# Primary camera recalibrated 2026-09-19; enabled at user's request.
+# Unique child frame for simultaneous dual-camera operation.
+# The saved result does not include sample count or fit residuals.
+calibrated: true
+parent_frame: fr3_link0
+child_frame: camera_024122061301_color_optical_frame
+translation: [-0.5640661234954554, -0.9670364820288649, 0.6693121916184376]
+quaternion_xyzw: [-0.7591335842243334, 0.2931589154810671, -0.26726795820233856, 0.5160832201254315]
+
+method: easy_handeye2_eye_on_base
+calibration_source: fr3_primary_recalib_20260919.calib
+camera_serial: "024122061301"
+marker_dictionary: DICT_4X4_50
+marker_id: 0
+marker_size_m: 0.04
+tracking_marker_frame: marker_0_filtered
+robot_effector_frame: fr3_hand_tcp
+independent_validation_completed: false

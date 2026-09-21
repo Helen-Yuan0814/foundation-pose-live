@@ -1,0 +1,42 @@
+{
+  "uses_earlier_user_pasted_grasp_offset_not_verified_current": true,
+  "snapshots_not_synchronized_but_pen_appears_stationary": true,
+  "measured_tcp_position_m": [
+    0.28231294368037324,
+    -0.4393355578785913,
+    0.13025229539700853
+  ],
+  "published_pen_center_m": [
+    0.32176741192896086,
+    -0.4417631448774796,
+    0.0185156386285098
+  ],
+  "measured_tcp_minus_published_center_m": [
+    -0.039454468248587615,
+    0.002427586998888287,
+    0.11173665676849873
+  ],
+  "composed_grasp_position_from_old_config_m": [
+    0.2903877589472982,
+    -0.4350530471437301,
+    0.03897419338080932
+  ],
+  "measured_tcp_minus_composed_grasp_m": [
+    -0.00807481526692494,
+    -0.004282510734861189,
+    0.09127810201619921
+  ],
+  "negative_tcp_z_axis": [
+    -0.09562895040594648,
+    0.0032760944216025075,
+    0.9954116590886395
+  ],
+  "distance_along_negative_tcp_z_m": 0.09161744316557595,
+  "residual_perpendicular_to_approach_m": [
+    0.0006864646618755434,
+    -0.004582658129337417,
+    8.103091329411671e-05
+  ],
+  "residual_norm_m": 0.004634496226268342,
+  "interpretation": "Consistent with an approximately 9.17 cm tool-axis pregrasp above the earlier configured grasp, within about 4.6 mm transversely. Current grasp settings and intended pregrasp clearance remain unverified."
+}

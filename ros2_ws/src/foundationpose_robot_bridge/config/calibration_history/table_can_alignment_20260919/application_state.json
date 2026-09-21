@@ -1,0 +1,18 @@
+{
+  "primary_sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+  "capture_end_timestamp_ns": 1789838824147645013,
+  "capture_start_timestamp_ns": 1789838764147645013,
+  "applied": true,
+  "applied_utc": "2026-09-19T17:29:42.842602+00:00",
+  "validation_method": "single_pose_full_se3_robust_alignment",
+  "fresh_validation_passed": true,
+  "primary_unchanged": true,
+  "applied_sha256": {
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml": "71f6bde9e0aec94d435e32f078f9951debe0ff0fd7fccac8c3863d3d0b5fc027",
+    "ros2_ws/src/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "8546cc0c4b74c27acbf0387b0098de0f764e24443789a0d05aba96816e8ce726",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_dual_table.yml": "71f6bde9e0aec94d435e32f078f9951debe0ff0fd7fccac8c3863d3d0b5fc027",
+    "ros2_ws/install/foundationpose_robot_bridge/share/foundationpose_robot_bridge/config/calibration_result_table_camera.yml": "8546cc0c4b74c27acbf0387b0098de0f764e24443789a0d05aba96816e8ce726"
+  },
+  "live_primary_tf_matches": true,
+  "live_table_tf_matches": true
+}

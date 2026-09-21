@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-09-19T17:27:04.319344+00:00",
+  "reference_file": "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_primary.yml",
+  "table_file": "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_dual_table.yml",
+  "reference_sha256": "35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd",
+  "previous_table_sha256": "cb0b67fddcb7618447b1efb071a1133ff3643aa97772080582c8cddf6e5086d7",
+  "source_file": "/home/yuanlf/dev/foundation-pose-live/ros2_ws/src/foundationpose_robot_bridge/config/calibration_history/table_can_alignment_20260919/capture_window.jsonl",
+  "start_timestamp_ns": 1789838764147645013,
+  "record_count": 1210,
+  "pair_count": 605,
+  "placements": [],
+  "max_pair_skew_s": 0.039989539,
+  "accepted": false,
+  "reason": "primary object center is not stationary: p95 spread 18.5 mm"
+}

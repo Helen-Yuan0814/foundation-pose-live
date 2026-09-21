@@ -1,0 +1,4 @@
+Four focused tests passed (persistent RGB sensor mode switching and object configurations).
+All pose configs load; only the pen table camera has fixed RGB controls.
+Changed Python files pass syntax compilation without writing the root-owned bytecode cache.
+No running tracker was found during the process check; no camera pipeline or bridge was restarted.

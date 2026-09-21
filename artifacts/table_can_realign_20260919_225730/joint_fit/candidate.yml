@@ -1,0 +1,24 @@
+calibrated: true
+parent_frame: fr3_link0
+child_frame: camera_810512060304_color_optical_frame
+camera_serial: '810512060304'
+translation:
+- 0.4206370221262128
+- 0.9107049463298142
+- 0.5177206104057827
+quaternion_xyzw:
+- 0.2337802633065319
+- 0.8637802199352407
+- -0.4451965435123678
+- -0.03210230181149208
+method: two_stationary_placement_full_se3_robust_alignment
+reference_camera_serial: '024122061301'
+reference_calibration_sha256: 35f2120fe7ad80cc4b424ea31ce0d6f3fe99afccebdef3079a1651a6517177bd
+calibration_object_id: meat_can_1
+calibration_placement_count: 2
+calibration_status: two_placement_alignment_awaiting_fresh_validation
+independent_validation_completed: false
+multi_position_validation_completed: false
+calibration_report: artifacts/table_can_realign_20260919_225730/joint_fit/report.json
+alignment_validation_position_limit_m: 0.03
+alignment_validation_rotation_limit_deg: 8.0

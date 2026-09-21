@@ -1,0 +1,8 @@
+{
+  "pair_count": 428,
+  "max_pair_skew_s": 0.081282197,
+  "pairing_limit_s": 0.1,
+  "pairing_rationale": "Sequential full-resolution inference yields 65-80 ms between cameras; this static-target fit also requires five-second median centers to stay within 5 mm. Not suitable for moving targets.",
+  "accepted": false,
+  "reason": "primary object center is not stationary: p95 spread 19.5 mm"
+}
